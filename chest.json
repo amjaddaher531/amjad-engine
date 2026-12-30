@@ -1,200 +1,418 @@
 {
- "cpt_by_views": {
-  "1": "71045",
-  "2": "71046",
-  "3": "71047",
-  "4": "71048"
- },
- "symptoms": {
-  "cough": {
-   "code": "R05.9",
-   "ar": "سعال"
+  "organ": "chest",
+  "version": "2.0.0",
+  "description": "Comprehensive chest imaging coding reference covering CPT views, ICD-10-CM symptoms, anatomical/lobar findings, integral symptom suppression rules, and extraction synonyms.",
+  "coding_system_notes": {
+    "cpt_scope": "Diagnostic radiography (X-ray) chest view counts; verify modifiers (26, TC, RT/LT where applicable) against payer rules.",
+    "icd10_scope": "ICD-10-CM codes for general reference; confirm exact laterality, episode/encounter, and payer edits before claim submission."
   },
-  "acute_cough": {
-   "code": "R05.1",
-   "ar": "سعال حاد (مكتوب من الطبيب)"
+  "exam": "(?:chest (?:x-?ray|radiograph)|cxr|plain chest film)",
+  "cpt_by_views": {
+    "1": "71045",
+    "2": "71046",
+    "3": "71047",
+    "4": "71048"
   },
-  "chronic_cough": {
-   "code": "R05.3",
-   "ar": "سعال مزمن (مكتوب من الطبيب)"
+  "views": {
+    "pa and lateral": 2,
+    "pa & lateral": 2,
+    "ap and lateral": 2,
+    "pa/lateral": 2,
+    "ap/lateral": 2,
+    "pa view": 1,
+    "ap view": 1,
+    "ap portable": 1,
+    "portable ap": 1,
+    "pa": 1,
+    "1 view": 1,
+    "one view": 1,
+    "single view": 1,
+    "2 views": 2,
+    "two views": 2,
+    "3 views": 3,
+    "three views": 3,
+    "4 views": 4,
+    "four views": 4
   },
-  "fever": {
-   "code": "R50.9",
-   "ar": "حرارة"
+  "symptoms": {
+    "cough": {
+      "code": "R05.9",
+      "ar": "سعال",
+      "en": "Cough, unspecified"
+    },
+    "acute_cough": {
+      "code": "R05.1",
+      "ar": "سعال حاد (مكتوب من الطبيب)",
+      "en": "Acute cough"
+    },
+    "chronic_cough": {
+      "code": "R05.3",
+      "ar": "سعال مزمن (مكتوب من الطبيب)",
+      "en": "Chronic cough"
+    },
+    "fever": {
+      "code": "R50.9",
+      "ar": "حرارة",
+      "en": "Fever, unspecified"
+    },
+    "shortness_of_breath": {
+      "code": "R06.02",
+      "ar": "ضيق نفس",
+      "en": "Shortness of breath"
+    },
+    "wheezing": {
+      "code": "R06.2",
+      "ar": "صفير",
+      "en": "Wheezing"
+    },
+    "chest_pain": {
+      "code": "R07.9",
+      "ar": "ألم صدر",
+      "en": "Chest pain, unspecified"
+    },
+    "pleuritic_chest_pain": {
+      "code": "R07.1",
+      "ar": "ألم صدر جنبي مع التنفس",
+      "en": "Chest pain on breathing"
+    },
+    "hemoptysis": {
+      "code": "R04.2",
+      "ar": "دم مع السعال",
+      "en": "Hemoptysis"
+    },
+    "tachypnea": {
+      "code": "R06.82",
+      "ar": "تسارع التنفس",
+      "en": "Tachypnea"
+    },
+    "hypoxia": {
+      "code": "R09.02",
+      "ar": "نقص تأكسج الدم",
+      "en": "Hypoxemia"
+    },
+    "fatigue": {
+      "code": "R53.83",
+      "ar": "إرهاق عام",
+      "en": "Other fatigue"
+    },
+    "weight_loss": {
+      "code": "R63.4",
+      "ar": "نقص وزن غير مفسر",
+      "en": "Abnormal weight loss"
+    },
+    "night_sweats": {
+      "code": "R61",
+      "ar": "تعرق ليلي",
+      "en": "Generalized hyperhidrosis"
+    },
+    "tb_screening": {
+      "code": "Z11.1",
+      "ar": "فحص تحري السل",
+      "en": "Encounter for screening for respiratory tuberculosis",
+      "alone": true
+    }
   },
-  "shortness_of_breath": {
-   "code": "R06.02",
-   "ar": "ضيق نفس"
+  "synonyms": {
+    "cough": "cough",
+    "coughing": "cough",
+    "acute cough": "acute_cough",
+    "chronic cough": "chronic_cough",
+    "fever": "fever",
+    "febrile": "fever",
+    "pyrexia": "fever",
+    "shortness of breath": "shortness_of_breath",
+    "sob": "shortness_of_breath",
+    "dyspnea": "shortness_of_breath",
+    "difficulty breathing": "shortness_of_breath",
+    "wheezing": "wheezing",
+    "wheeze": "wheezing",
+    "chest pain": "chest_pain",
+    "chest discomfort": "chest_pain",
+    "pleuritic chest pain": "pleuritic_chest_pain",
+    "hemoptysis": "hemoptysis",
+    "coughing up blood": "hemoptysis",
+    "tachypnea": "tachypnea",
+    "hypoxia": "hypoxia",
+    "hypoxemia": "hypoxia",
+    "low oxygen": "hypoxia",
+    "fatigue": "fatigue",
+    "weight loss": "weight_loss",
+    "night sweats": "night_sweats",
+    "tb screening": "tb_screening",
+    "tuberculosis screening": "tb_screening"
   },
-  "wheezing": {
-   "code": "R06.2",
-   "ar": "صفير"
-  },
-  "chest_pain": {
-   "code": "R07.9",
-   "ar": "ألم صدر"
-  },
-  "hemoptysis": {
-   "code": "R04.2",
-   "ar": "دم مع السعال"
-  },
-  "tb_screening": {
-   "code": "Z11.1",
-   "ar": "فحص تحري السل",
-   "alone": true
+  "findings": {
+    "pneumonia": {
+      "code": "J18.9",
+      "ar": "التهاب رئوي غير محدد",
+      "terms": [
+        "pneumonia",
+        "right lower lobe pneumonia",
+        "left lower lobe pneumonia",
+        "right upper lobe pneumonia",
+        "left upper lobe pneumonia",
+        "right middle lobe pneumonia",
+        "lingular pneumonia",
+        "multilobar pneumonia",
+        "bilateral pneumonia"
+      ],
+      "lobar_variants": {
+        "right_lower_lobe": {
+          "code": "J18.9",
+          "icd10_note": "ICD-10-CM does not have a lobe-specific code for unspecified organism; J18.1 applies only if lobar pneumonia is explicitly documented.",
+          "lobar_pneumonia_if_specified": "J18.1",
+          "terms": [
+            "right lower lobe pneumonia",
+            "rll pneumonia",
+            "right base pneumonia"
+          ]
+        },
+        "left_lower_lobe": {
+          "code": "J18.9",
+          "lobar_pneumonia_if_specified": "J18.1",
+          "terms": [
+            "left lower lobe pneumonia",
+            "lll pneumonia",
+            "left base pneumonia"
+          ]
+        },
+        "right_upper_lobe": {
+          "code": "J18.9",
+          "lobar_pneumonia_if_specified": "J18.1",
+          "terms": [
+            "right upper lobe pneumonia",
+            "rul pneumonia"
+          ]
+        },
+        "left_upper_lobe": {
+          "code": "J18.9",
+          "lobar_pneumonia_if_specified": "J18.1",
+          "terms": [
+            "left upper lobe pneumonia",
+            "lul pneumonia"
+          ]
+        },
+        "right_middle_lobe": {
+          "code": "J18.9",
+          "lobar_pneumonia_if_specified": "J18.1",
+          "terms": [
+            "right middle lobe pneumonia",
+            "rml pneumonia"
+          ]
+        }
+      },
+      "integral": [
+        "cough",
+        "acute_cough",
+        "chronic_cough",
+        "fever",
+        "shortness_of_breath",
+        "tachypnea",
+        "pleuritic_chest_pain"
+      ]
+    },
+    "lobar_pneumonia": {
+      "code": "J18.1",
+      "ar": "التهاب رئوي فصي غير محدد العامل",
+      "terms": [
+        "lobar pneumonia",
+        "right lower lobe lobar pneumonia",
+        "left lower lobe lobar pneumonia"
+      ],
+      "integral": [
+        "cough",
+        "fever",
+        "shortness_of_breath",
+        "pleuritic_chest_pain"
+      ]
+    },
+    "bronchopneumonia": {
+      "code": "J18.0",
+      "ar": "التهاب قصبي رئوي غير محدد",
+      "terms": [
+        "bronchopneumonia",
+        "broncho-pneumonia"
+      ],
+      "integral": [
+        "cough",
+        "fever",
+        "shortness_of_breath"
+      ]
+    },
+    "pleural_effusion": {
+      "code": "J90",
+      "ar": "انصباب جنبي",
+      "terms": [
+        "pleural effusion",
+        "effusion",
+        "right pleural effusion",
+        "left pleural effusion",
+        "bilateral pleural effusion"
+      ],
+      "integral": [
+        "shortness_of_breath",
+        "pleuritic_chest_pain"
+      ]
+    },
+    "pneumothorax": {
+      "code": "J93.9",
+      "ar": "استرواح صدري",
+      "terms": [
+        "pneumothorax",
+        "right pneumothorax",
+        "left pneumothorax",
+        "spontaneous pneumothorax"
+      ],
+      "integral": [
+        "shortness_of_breath",
+        "chest_pain",
+        "pleuritic_chest_pain"
+      ]
+    },
+    "atelectasis": {
+      "code": "J98.11",
+      "ar": "انخماص رئوي",
+      "terms": [
+        "atelectasis",
+        "plate atelectasis",
+        "subsegmental atelectasis",
+        "lobar atelectasis",
+        "right lower lobe atelectasis",
+        "left lower lobe atelectasis"
+      ],
+      "integral": []
+    },
+    "cardiomegaly": {
+      "code": "I51.7",
+      "ar": "تضخم القلب",
+      "terms": [
+        "cardiomegaly",
+        "enlarged heart",
+        "cardiac enlargement"
+      ],
+      "integral": []
+    },
+    "pulmonary_edema": {
+      "code": "J81.1",
+      "ar": "وذمة رئوية",
+      "terms": [
+        "pulmonary edema",
+        "vascular congestion",
+        "interstitial edema",
+        "alveolar edema"
+      ],
+      "integral": [
+        "shortness_of_breath",
+        "hypoxia"
+      ]
+    },
+    "solitary_lung_nodule": {
+      "code": "R91.1",
+      "ar": "عقيدة رئوية مفردة",
+      "terms": [
+        "solitary pulmonary nodule",
+        "lung nodule",
+        "pulmonary nodule",
+        "spn"
+      ],
+      "integral": []
+    },
+    "lung_opacity": {
+      "code": "R91.8",
+      "ar": "عتامة / كثافة رئوية",
+      "terms": [
+        "lung opacity",
+        "opacity",
+        "consolidation",
+        "infiltrate",
+        "multiple lung nodules",
+        "pulmonary nodules"
+      ],
+      "integral": []
+    },
+    "COPD": {
+      "code": "J44.9",
+      "ar": "داء الانسداد الرئوي المزمن",
+      "terms": [
+        "copd",
+        "chronic obstructive pulmonary disease"
+      ],
+      "integral": [
+        "cough",
+        "acute_cough",
+        "chronic_cough",
+        "shortness_of_breath",
+        "wheezing"
+      ]
+    },
+    "emphysema": {
+      "code": "J43.9",
+      "ar": "نفاخ رئوي",
+      "terms": [
+        "emphysema",
+        "hyperinflation",
+        "air trapping"
+      ],
+      "integral": [
+        "cough",
+        "acute_cough",
+        "chronic_cough",
+        "shortness_of_breath",
+        "wheezing"
+      ]
+    },
+    "bronchitis": {
+      "code": "J40",
+      "ar": "التهاب قصبات",
+      "terms": [
+        "bronchitis",
+        "acute bronchitis",
+        "chronic bronchitis"
+      ],
+      "integral": [
+        "cough",
+        "acute_cough",
+        "chronic_cough",
+        "wheezing"
+      ]
+    },
+    "pulmonary_fibrosis": {
+      "code": "J84.10",
+      "ar": "تليف رئوي",
+      "terms": [
+        "pulmonary fibrosis",
+        "interstitial lung disease",
+        "ild",
+        "reticular opacities"
+      ],
+      "integral": [
+        "shortness_of_breath",
+        "chronic_cough"
+      ]
+    },
+    "bronchiectasis": {
+      "code": "J47.9",
+      "ar": "توسع القصبات",
+      "terms": [
+        "bronchiectasis",
+        "tram-tracking",
+        "bronchial wall thickening"
+      ],
+      "integral": [
+        "chronic_cough",
+        "hemoptysis"
+      ]
+    },
+    "normal_chest_xray": {
+      "code": "Z01.89",
+      "ar": "فحص تصويري طبيعي آخر محدد",
+      "terms": [
+        "normal chest x-ray",
+        "no acute cardiopulmonary process",
+        "clear lungs",
+        "normal cxr"
+      ],
+      "integral": []
+    }
   }
- },
- "organ": "chest",
- "exam": "(?:chest (?:x-?ray|radiograph)|cxr)",
- "views": {
-  "pa and lateral": 2,
-  "pa & lateral": 2,
-  "ap and lateral": 2,
-  "pa/lateral": 2,
-  "pa view": 1,
-  "ap view": 1,
-  "ap portable": 1,
-  "pa": 1,
-  "1 view": 1,
-  "one view": 1,
-  "single view": 1,
-  "2 views": 2,
-  "two views": 2,
-  "3 views": 3,
-  "three views": 3,
-  "4 views": 4,
-  "four views": 4
- },
- "synonyms": {
-  "cough": "cough",
-  "coughing": "cough",
-  "acute cough": "acute_cough",
-  "chronic cough": "chronic_cough",
-  "fever": "fever",
-  "shortness of breath": "shortness_of_breath",
-  "sob": "shortness_of_breath",
-  "dyspnea": "shortness_of_breath",
-  "difficulty breathing": "shortness_of_breath",
-  "wheezing": "wheezing",
-  "wheeze": "wheezing",
-  "chest pain": "chest_pain",
-  "hemoptysis": "hemoptysis",
-  "tb screening": "tb_screening"
- },
- "findings": {
-  "pneumonia": {
-   "code": "J18.9",
-   "terms": [
-    "pneumonia"
-   ],
-   "integral": [
-    "cough",
-    "acute_cough",
-    "chronic_cough",
-    "fever",
-    "shortness_of_breath"
-   ]
-  },
-  "pleural effusion": {
-   "code": "J90",
-   "terms": [
-    "pleural effusion",
-    "effusion"
-   ],
-   "integral": [
-    "shortness_of_breath"
-   ]
-  },
-  "pneumothorax": {
-   "code": "J93.9",
-   "terms": [
-    "pneumothorax"
-   ],
-   "integral": [
-    "shortness_of_breath",
-    "chest_pain"
-   ]
-  },
-  "atelectasis": {
-   "code": "J98.11",
-   "terms": [
-    "atelectasis"
-   ],
-   "integral": []
-  },
-  "cardiomegaly": {
-   "code": "I51.7",
-   "terms": [
-    "cardiomegaly",
-    "enlarged heart"
-   ],
-   "integral": []
-  },
-  "pulmonary edema": {
-   "code": "J81.1",
-   "terms": [
-    "pulmonary edema"
-   ],
-   "integral": [
-    "shortness_of_breath"
-   ]
-  },
-  "solitary lung nodule": {
-   "code": "R91.1",
-   "terms": [
-    "solitary pulmonary nodule",
-    "lung nodule",
-    "pulmonary nodule"
-   ],
-   "integral": []
-  },
-  "lung opacity": {
-   "code": "R91.8",
-   "terms": [
-    "lung opacity",
-    "opacity",
-    "multiple lung nodules",
-    "pulmonary nodules"
-   ],
-   "integral": []
-  },
-  "COPD": {
-   "code": "J44.9",
-   "terms": [
-    "copd"
-   ],
-   "integral": [
-    "cough",
-    "acute_cough",
-    "chronic_cough",
-    "shortness_of_breath",
-    "wheezing"
-   ]
-  },
-  "emphysema": {
-   "code": "J43.9",
-   "terms": [
-    "emphysema"
-   ],
-   "integral": [
-    "cough",
-    "acute_cough",
-    "chronic_cough",
-    "shortness_of_breath",
-    "wheezing"
-   ]
-  },
-  "bronchitis": {
-   "code": "J40",
-   "terms": [
-    "bronchitis"
-   ],
-   "integral": [
-    "cough",
-    "acute_cough",
-    "chronic_cough",
-    "wheezing"
-   ]
-  }
- }
 }
