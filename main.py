@@ -2,6 +2,7 @@ import os, secrets
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 from engine import DATA, code_chest
+from reader import read
 
 app = FastAPI(title="Amjad Engine")
 
@@ -22,9 +23,25 @@ def symptoms():
     return DATA["symptoms"]
 
 
-@app.post("/code/chest")
-def chest(req: ChestRequest, x_api_key: str = Header("")):
+class ReadRequest(BaseModel):
+    texts: list[str] = Field(max_length=20)
+    procedure_codes: list[str] = Field(default_factory=list, max_length=20)
+    procedure_descriptions: list[str] = Field(default_factory=list, max_length=20)
+
+
+def check(x_api_key: str):
     key = os.getenv("ENGINE_KEY", "")
     if not key or not secrets.compare_digest(x_api_key.encode(), key.encode()):
         raise HTTPException(401, "bad or missing key")
+
+
+@app.post("/read")
+def read_text(req: ReadRequest, x_api_key: str = Header("")):
+    check(x_api_key)
+    return read([t[:5000] for t in req.texts], req.procedure_codes, req.procedure_descriptions)
+
+
+@app.post("/code/chest")
+def chest(req: ChestRequest, x_api_key: str = Header("")):
+    check(x_api_key)
     return code_chest(req.views, req.symptoms, req.impression)

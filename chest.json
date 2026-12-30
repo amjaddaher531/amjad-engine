@@ -1,14 +1,200 @@
 {
-  "cpt_by_views": {"1": "71045", "2": "71046", "3": "71047", "4": "71048"},
-  "symptoms": {
-    "cough": {"code": "R05.9", "ar": "سعال"},
-    "acute_cough": {"code": "R05.1", "ar": "سعال حاد (مكتوب من الطبيب)"},
-    "chronic_cough": {"code": "R05.3", "ar": "سعال مزمن (مكتوب من الطبيب)"},
-    "fever": {"code": "R50.9", "ar": "حرارة"},
-    "shortness_of_breath": {"code": "R06.02", "ar": "ضيق نفس"},
-    "wheezing": {"code": "R06.2", "ar": "صفير"},
-    "chest_pain": {"code": "R07.9", "ar": "ألم صدر"},
-    "hemoptysis": {"code": "R04.2", "ar": "دم مع السعال"},
-    "tb_screening": {"code": "Z11.1", "ar": "فحص تحري السل", "alone": true}
+ "cpt_by_views": {
+  "1": "71045",
+  "2": "71046",
+  "3": "71047",
+  "4": "71048"
+ },
+ "symptoms": {
+  "cough": {
+   "code": "R05.9",
+   "ar": "سعال"
+  },
+  "acute_cough": {
+   "code": "R05.1",
+   "ar": "سعال حاد (مكتوب من الطبيب)"
+  },
+  "chronic_cough": {
+   "code": "R05.3",
+   "ar": "سعال مزمن (مكتوب من الطبيب)"
+  },
+  "fever": {
+   "code": "R50.9",
+   "ar": "حرارة"
+  },
+  "shortness_of_breath": {
+   "code": "R06.02",
+   "ar": "ضيق نفس"
+  },
+  "wheezing": {
+   "code": "R06.2",
+   "ar": "صفير"
+  },
+  "chest_pain": {
+   "code": "R07.9",
+   "ar": "ألم صدر"
+  },
+  "hemoptysis": {
+   "code": "R04.2",
+   "ar": "دم مع السعال"
+  },
+  "tb_screening": {
+   "code": "Z11.1",
+   "ar": "فحص تحري السل",
+   "alone": true
   }
+ },
+ "organ": "chest",
+ "exam": "(?:chest (?:x-?ray|radiograph)|cxr)",
+ "views": {
+  "pa and lateral": 2,
+  "pa & lateral": 2,
+  "ap and lateral": 2,
+  "pa/lateral": 2,
+  "pa view": 1,
+  "ap view": 1,
+  "ap portable": 1,
+  "pa": 1,
+  "1 view": 1,
+  "one view": 1,
+  "single view": 1,
+  "2 views": 2,
+  "two views": 2,
+  "3 views": 3,
+  "three views": 3,
+  "4 views": 4,
+  "four views": 4
+ },
+ "synonyms": {
+  "cough": "cough",
+  "coughing": "cough",
+  "acute cough": "acute_cough",
+  "chronic cough": "chronic_cough",
+  "fever": "fever",
+  "shortness of breath": "shortness_of_breath",
+  "sob": "shortness_of_breath",
+  "dyspnea": "shortness_of_breath",
+  "difficulty breathing": "shortness_of_breath",
+  "wheezing": "wheezing",
+  "wheeze": "wheezing",
+  "chest pain": "chest_pain",
+  "hemoptysis": "hemoptysis",
+  "tb screening": "tb_screening"
+ },
+ "findings": {
+  "pneumonia": {
+   "code": "J18.9",
+   "terms": [
+    "pneumonia"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "fever",
+    "shortness_of_breath"
+   ]
+  },
+  "pleural effusion": {
+   "code": "J90",
+   "terms": [
+    "pleural effusion",
+    "effusion"
+   ],
+   "integral": [
+    "shortness_of_breath"
+   ]
+  },
+  "pneumothorax": {
+   "code": "J93.9",
+   "terms": [
+    "pneumothorax"
+   ],
+   "integral": [
+    "shortness_of_breath",
+    "chest_pain"
+   ]
+  },
+  "atelectasis": {
+   "code": "J98.11",
+   "terms": [
+    "atelectasis"
+   ],
+   "integral": []
+  },
+  "cardiomegaly": {
+   "code": "I51.7",
+   "terms": [
+    "cardiomegaly",
+    "enlarged heart"
+   ],
+   "integral": []
+  },
+  "pulmonary edema": {
+   "code": "J81.1",
+   "terms": [
+    "pulmonary edema"
+   ],
+   "integral": [
+    "shortness_of_breath"
+   ]
+  },
+  "solitary lung nodule": {
+   "code": "R91.1",
+   "terms": [
+    "solitary pulmonary nodule",
+    "lung nodule",
+    "pulmonary nodule"
+   ],
+   "integral": []
+  },
+  "lung opacity": {
+   "code": "R91.8",
+   "terms": [
+    "lung opacity",
+    "opacity",
+    "multiple lung nodules",
+    "pulmonary nodules"
+   ],
+   "integral": []
+  },
+  "COPD": {
+   "code": "J44.9",
+   "terms": [
+    "copd"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "shortness_of_breath",
+    "wheezing"
+   ]
+  },
+  "emphysema": {
+   "code": "J43.9",
+   "terms": [
+    "emphysema"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "shortness_of_breath",
+    "wheezing"
+   ]
+  },
+  "bronchitis": {
+   "code": "J40",
+   "terms": [
+    "bronchitis"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "wheezing"
+   ]
+  }
+ }
 }
