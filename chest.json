@@ -1,0 +1,14 @@
+{
+  "cpt_by_views": {"1": "71045", "2": "71046", "3": "71047", "4": "71048"},
+  "symptoms": {
+    "cough": {"code": "R05.9", "ar": "سعال"},
+    "acute_cough": {"code": "R05.1", "ar": "سعال حاد (مكتوب من الطبيب)"},
+    "chronic_cough": {"code": "R05.3", "ar": "سعال مزمن (مكتوب من الطبيب)"},
+    "fever": {"code": "R50.9", "ar": "حرارة"},
+    "shortness_of_breath": {"code": "R06.02", "ar": "ضيق نفس"},
+    "wheezing": {"code": "R06.2", "ar": "صفير"},
+    "chest_pain": {"code": "R07.9", "ar": "ألم صدر"},
+    "hemoptysis": {"code": "R04.2", "ar": "دم مع السعال"},
+    "tb_screening": {"code": "Z11.1", "ar": "فحص تحري السل", "alone": true}
+  }
+}
