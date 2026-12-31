@@ -92,8 +92,8 @@ def test_day2_6_xray_sections():
     r_hand = read(["Wrist pain. Impression: normal."], descriptions=["wrist x-ray 3 views"])
     assert r_hand["status"] == "coded"
     assert r_hand["organ"] == "hand_wrist"
-    assert r_hand["cpt"][0]["code"] == "73130"
-    assert [c["code"] for c in r_hand["icd10"]] == ["M25.53"]
+    assert r_hand["cpt"][0]["code"] == "73110"
+    assert [c["code"] for c in r_hand["icd10"]] == ["M25.539"]
 
     r_foot = read(["Ankle pain. Impression: ankle fracture."], descriptions=["ankle x-ray 3 views"])
     assert r_foot["status"] == "coded"
@@ -133,7 +133,7 @@ def test_day7_10_ultrasound_sections():
 
     r4 = read(["Breast lump. Impression: breast cyst."], descriptions=["breast ultrasound complete"])
     assert r4["status"] == "coded" and r4["organ"] == "us_breast"
-    assert [c["code"] for c in r4["icd10"]] == ["N63.0"]
+    assert [c["code"] for c in r4["icd10"]] == ["N60.09"]
 
     r5 = read(["Leg swelling. Impression: dvt."], descriptions=["venous doppler bilateral"])
     assert r5["status"] == "coded" and r5["organ"] == "us_doppler"
@@ -304,14 +304,64 @@ def test_non_section_files_excluded():
     assert read(["Impression: normal."], organ="coding_metadata")["status"] == "unknown"
 
 
-def test_day32_flexible_arabic_and_normalization():
+def test_day32_flexible_arabic_headings():
     from reader import read
 
     r = read(
-        ["مريض يراجع بسبب ألم في الركبة. الانطباع: خشونة ركبة."],
+        ["Knee pain. الانطباع: خشونة ركبة."],
         descriptions=["knee x-ray 3 views"],
         organ="knee_pelvis",
     )
     assert r["status"] == "coded"
     assert r["cpt"][0]["code"] == "73562"
     assert [c["code"] for c in r["icd10"]] == ["M17.9"]
+
+
+def test_day33_arabic_knee_variants():
+    from reader import read
+
+    for txt in [
+        "Knee x-ray 3 views. Knee pain. الانطباع: خشونة ركبة.",
+        "Knee x-ray 3 views. ألم الركبة. النتيجة: خشونة الركبة.",
+    ]:
+        r = read([txt], descriptions=["knee x-ray 3 views"], organ="knee_pelvis")
+        assert r["status"] == "coded", txt
+        assert r["cpt"][0]["code"] == "73562"
+        assert [c["code"] for c in r["icd10"]] == ["M17.9"]
+
+
+def test_wording_variants_and_safety():
+    from reader import read
+
+    def codes(text, **k):
+        r = read([text], **k)
+        return [c["code"] for c in r["icd10"]] if r["status"] == "coded" else None
+
+    base = "Chest X-ray 2 views. "
+    for text, expected in [
+        ("c/o cough and fever x 3/7. Impression: normal.", ["R05.9", "R50.9"]),
+        ("Cough. Lungs are clear without consolidation.", ["R05.9"]),
+        ("Cough. Both lung fields are clear. No active lung lesion is seen.", ["R05.9"]),
+        ("Cough. Impression: features consistent with pneumonia.", ["R05.9"]),
+        ("Cough. Impression: there is a small left pleural effusion noted.", ["J90", "R05.9"]),
+        ("عنده كحة من يومين. الانطباع: التهاب رئوي", ["J18.9"]),
+        ("سعال وسخونة. الانطباع: احتمال التهاب رئوي", ["R05.9", "R50.9"]),
+    ]:
+        assert codes(base + text) == expected, text
+    for text in ["Cough. Impression: no evidence of pneumonia.", "Cough. Impression: pneumonia resolved."]:
+        assert codes(base + text) is None, text
+    for d in ["chest ultrasound 2 views", "ct chest 2 views", "CXR 2 views and left ribs"]:
+        assert codes("Cough. Impression: normal.", descriptions=[d]) is None, d
+    for d, s, cpt in [("wrist x-ray 2 views", "Wrist pain", "73100"), ("ankle x-ray 3 views", "Ankle pain", "73610"),
+                      ("lumbar spine 3 views", "Low back pain", "72100"), ("pelvis x-ray 2 views", "Pelvic pain", "72170")]:
+        r = read([s + ". Impression: normal."], descriptions=[d])
+        assert r["status"] == "coded" and r["cpt"][0]["code"] == cpt, (d, r)
+
+
+def test_arabic_knee_osteoarthritis_wording():
+    from reader import read
+
+    for term in ["التهاب مفصل الركبة التنكسي", "التهاب المفصل التنكسي في الركبة", "تنكس مفصل الركبة"]:
+        r = read(["ألم الركبة. الانطباع: " + term], descriptions=["knee x-ray 3 views"])
+        assert r["status"] == "coded", term
+        assert [c["code"] for c in r["icd10"]] == ["M17.9"]

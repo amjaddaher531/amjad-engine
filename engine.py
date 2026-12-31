@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from phrases import fold
+
 KNOWLEDGE_DIR = Path(__file__).parent / "knowledge"
 COUGHS = {"cough", "acute_cough", "chronic_cough", "subacute_cough"}
 
@@ -67,12 +69,12 @@ def list_sections() -> list[dict]:
 
 def detect_section(texts: list[str], descriptions: list[str] | tuple[str, ...] = ()) -> str | None:
     import re
-    desc_hay = " ".join(descriptions or ()).lower()
-    text_hay = " ".join(texts or ()).lower()
+    desc_hay = fold(" ".join(descriptions or ()))
+    text_hay = fold(" ".join(texts or ()))
     scored: list[tuple[int, str]] = []
     for organ, sec in SECTIONS.items():
-        aliases = [a.lower() for a in sec.get("aliases", [])]
-        exam_pat = sec.get("exam")
+        aliases = [fold(a) for a in sec.get("aliases", [])]
+        exam_pat = fold(sec["exam"]) if sec.get("exam") else None
         best = 0
         for alias in aliases:
             if alias in desc_hay:

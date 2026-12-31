@@ -1,4 +1,5 @@
 import os, secrets
+from typing import Annotated
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 from engine import DATA, code_chest, list_sections
@@ -29,7 +30,7 @@ def symptoms():
 
 
 class ReadRequest(BaseModel):
-    texts: list[str] = Field(max_length=20)
+    texts: list[Annotated[str, Field(max_length=5000)]] = Field(max_length=20)
     procedure_codes: list[str] = Field(default_factory=list, max_length=20)
     procedure_descriptions: list[str] = Field(default_factory=list, max_length=20)
     organ: str | None = None
@@ -45,7 +46,7 @@ def check(x_api_key: str):
 def read_text(req: ReadRequest, x_api_key: str = Header("")):
     check(x_api_key)
     return read(
-        [t[:5000] for t in req.texts],
+        req.texts,
         req.procedure_codes,
         req.procedure_descriptions,
         organ=req.organ,

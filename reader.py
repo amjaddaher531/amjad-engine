@@ -1,6 +1,7 @@
 """Reads short report sentences using a section knowledge file. A sentence it does not know means 'unknown'."""
 import re
 from engine import COUGHS, DATA, detect_section, evaluate_billing, get_section, unknown
+from phrases import fold, fold_section, rewrite
 
 UNSURE = r"(?:possible|possibly|probable|probably|suspected|suspicious for|likely|rule out|r/o|cannot exclude|suggestive of|\?)"
 MODIFIER = (r"(?:(?:a|an|the|mild|moderate|severe|small|large|minimal|right|left|bilateral|basal|basilar|bibasilar|upper|middle|lower|"
@@ -9,31 +10,12 @@ PLACE = r"(?: (?:in|of|at) the (?:right|left|both)(?: (?:upper|middle|lower))?(?
 IGNORE = re.compile(r"^(?:patient|name|age|sex|gender|dob|mrn|file no|date) ?:")
 
 
-
-_AR_DIACRITICS = re.compile(r"[\u064b-\u065f\u0670]")
-_AR_HEADINGS = re.compile(r"(?:^|\b)(?:الانطباع|النتيجة|النتائج|الخلاصة|التوصية|الشكوى|الأعراض)\s*[:：]", re.UNICODE)
-
-
-def normalize_text(text: str) -> str:
-    t = _AR_DIACRITICS.sub("", text.lower())
-    t = t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ة", "ه").replace("ى", "ي")
-    t = _AR_HEADINGS.sub(lambda m: {
-        "الانطباع": "impression:",
-        "النتيجة": "findings:",
-        "النتائج": "findings:",
-        "الخلاصة": "conclusion:",
-        "التوصية": "impression:",
-        "الشكوى": "indication:",
-        "الأعراض": "indication:",
-    }.get(m.group(0).rstrip(":：").strip(), "impression:"), t)
-    return re.sub(r"\s+", " ", t).strip()
-
-
 def alt(words):
     return "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True))
 
 
 def _build_section_context(sec: dict) -> dict:
+    sec = fold_section(sec)
     terms = {t: name for name, f in sec["findings"].items() for t in f["terms"]}
     negatable = set(terms) | set(sec["synonyms"]) | set(sec["negatable"])
     views_map = {k.lower(): v for k, v in sec["views"].items()}
@@ -73,16 +55,25 @@ def _match_procedure_description(desc: str, ctx: dict) -> int | None:
     if m:
         v = m.group("a") or m.group("b")
         return ctx["views_map"].get(v) if v else None
-    # Fallback: check explicit view count tokens inside known exam phrasing
-    aliases = [a.lower() for a in ctx["sec"].get("aliases", [])]
-    if any(a in norm for a in aliases) or re.search(ctx["sec"]["exam"], norm):
-        for token, views in sorted(ctx["views_map"].items(), key=lambda x: len(x[0]), reverse=True):
-            if re.search(rf"(?<!\w){re.escape(token)}(?!\w)", norm):
-                return views
-    return None
+    # Fallback: known exam + view count, and nothing else (so "chest ultrasound 2 views" is refused)
+    rest, found = norm, set()
+    for token, views in sorted(ctx["views_map"].items(), key=lambda x: len(x[0]), reverse=True):
+        pattern = rf"(?<!\w){re.escape(token)}(?!\w)"
+        if re.search(pattern, rest):
+            found.add(views)
+            rest = re.sub(pattern, " ", rest)
+    known = [a.lower() for a in ctx["sec"].get("aliases", [])]
+    matched = bool(re.search(ctx["sec"]["exam"], norm)) or any(a in norm for a in known)
+    rest = re.sub(ctx["sec"]["exam"], " ", rest)
+    for alias in sorted(known, key=len, reverse=True):
+        rest = re.sub(rf"(?<!\w){re.escape(alias)}(?!\w)", " ", rest)
+    rest = re.sub(r"(?<!\w)(?:x-?ray|xr|radiograph|views?|left|right|lt|rt|of|the)(?!\w)|[^\w]", "", rest)
+    return found.pop() if matched and len(found) == 1 and not rest else None
 
 
 def read(texts, codes=(), descriptions=(), organ=None):
+    texts = [fold(t) for t in texts]
+    descriptions = [fold(d) for d in descriptions]
     target_organ = organ
     if target_organ is None:
         detected = detect_section(texts, descriptions)
@@ -95,28 +86,30 @@ def read(texts, codes=(), descriptions=(), organ=None):
         return unknown(f"unknown section: {target_organ}")
 
     ctx = _build_section_context(sec)
+    sec = ctx["sec"]
     terms = ctx["terms"]
     negatable = ctx["negatable"]
     views_map = ctx["views_map"]
 
     def sentences(text):
-        for line in re.split(r"[.;\n]+", text.lower()):
+        for line in re.split(r"(?<!\d)\.|\.(?!\d)|[;\n؛]+", text):
             line = " ".join(line.split())
             line = ctx["title_re"].sub(lambda m: m.group(1) + "\n", line)
-            yield from ctx["heading_re"].sub("\n", line).split("\n")
+            for piece in ctx["heading_re"].sub("\n", line).split("\n"):
+                yield rewrite(piece)
 
     def symptom_list(part):
         part = ctx["lead_in_re"].sub("", part)
         part = re.sub(r"^history of (?=.* (?:for|x|since) ?\d+ ?(?:days?|weeks?|months?|d|w)$)", "", part)
         part = re.sub(r" (?:for|x|since) ?\d+ ?(?:days?|weeks?|months?|d|w)$", "", part)
-        words = [w for w in re.split(r" ?(?:,|،| and |&|\+) ?| و ?(?=(?:حمى|حرارة|كحة|سعال|ضيق|ألم|صفير))", part) if w]
+        words = [w for w in re.split(fold(r" ?(?:,|،| and |&|\+) ?| و ?(?=(?:حمى|حرارة|سخونة|كحة|سعال|ضيق|ألم|وجع|صفير))"), part) if w]
         return [sec["synonyms"][w] for w in words] if words and all(w in sec["synonyms"] for w in words) else None
 
     views, symptoms, denied, sure, unsure, normal = set(), [], set(), [], [], False
     partial = set()
 
     for desc in descriptions:
-        matched_views = _match_procedure_description(normalize_text(desc), ctx)
+        matched_views = _match_procedure_description(desc, ctx)
         if matched_views is None:
             res = unknown(f"procedure description not understood: {desc}")
             res["category"] = "unsupported_procedure"
@@ -124,8 +117,7 @@ def read(texts, codes=(), descriptions=(), organ=None):
         views.add(matched_views)
 
     for text in texts:
-        norm_text = normalize_text(text)
-        for part in sentences(norm_text):
+        for part in sentences(text):
             if not part or IGNORE.match(part):
                 continue
             if m := ctx["exam_re"].match(part):
@@ -133,7 +125,11 @@ def read(texts, codes=(), descriptions=(), organ=None):
                 if v:
                     views.add(views_map[v])
                 continue
-            body = re.sub(r"^(?:impression|conclusion|findings?) ?: ?", "", part)
+            body = re.sub(fold(r"^(?:impression|conclusion|findings?|الانطباع|النتيجة|النتائج|الخلاصة|الشكوى|الأعراض)\s*[:：]?\s*"), "", part)
+            body = rewrite(body)
+            if (m := re.match(r"^(.+?) without (.+)$", body)) and m.group(1) in sec["normal"] and m.group(2) in negatable:
+                denied.add(m.group(2))
+                body = m.group(1)
             if body in sec["normal"]:
                 normal = True
                 continue
@@ -171,7 +167,15 @@ def read(texts, codes=(), descriptions=(), organ=None):
     if alone and (len(symptoms) > 1 or sure or unsure):
         return unknown("screening mixed with symptoms or findings")
     v = views.pop()
-    cpt = sec["cpt_by_views"][str(v)]
+    by_part = sec.get("cpt_by_part")
+    if by_part:
+        haystack = " ".join(descriptions or texts)
+        parts = [p for p, cfg in by_part.items() if re.search(cfg["match"], haystack)]
+        cpt = by_part[parts[0]]["views"].get(str(v)) if len(parts) == 1 else None
+    else:
+        cpt = sec["cpt_by_views"].get(str(v))
+    if not cpt:
+        return unknown("no procedure code for this body part and number of views")
     if len(codes) > 1 or any(c != cpt for c in codes):
         return unknown("procedure code does not match the number of views")
     icd, keep = [], symptoms
