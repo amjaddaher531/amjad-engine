@@ -1,0 +1,124 @@
+{
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "organ": "ct_sinus",
+ "exam": "(?:ct (?:of )?(?:the )?(?:paranasal )?sinus(?:es)?|ct pns|طبقي محوري للجيوب|أشعة مقطعية للجيوب)",
+ "aliases": [
+  "ct sinus",
+  "ct sinuses",
+  "ct paranasal sinuses",
+  "ct pns",
+  "طبقي محوري للجيوب",
+  "أشعة مقطعية للجيوب"
+ ],
+ "cpt_by_views": {
+  "1": "70486"
+ },
+ "views": {},
+ "procedure_descriptions": {
+  "ct sinus": 1,
+  "ct sinuses": 1,
+  "ct sinus without contrast": 1,
+  "ct paranasal sinuses": 1,
+  "ct paranasal sinuses without contrast": 1,
+  "ct pns": 1,
+  "أشعة مقطعية للجيوب": 1
+ },
+ "symptoms": {
+  "headache": {
+   "code": "R51.9",
+   "ar": "صداع"
+  },
+  "nasal_congestion": {
+   "code": "R09.81",
+   "ar": "احتقان الأنف"
+  }
+ },
+ "synonyms": {
+  "headache": "headache",
+  "صداع": "headache",
+  "nasal congestion": "nasal_congestion",
+  "nasal obstruction": "nasal_congestion",
+  "blocked nose": "nasal_congestion",
+  "احتقان الأنف": "nasal_congestion",
+  "انسداد الأنف": "nasal_congestion"
+ },
+ "findings": {
+  "chronic_sinusitis": {
+   "code": "J32.9",
+   "terms": [
+    "chronic sinusitis",
+    "sinusitis",
+    "التهاب الجيوب",
+    "التهاب الجيوب المزمن"
+   ],
+   "integral": [
+    "headache",
+    "nasal_congestion"
+   ]
+  },
+  "acute_sinusitis": {
+   "code": "J01.90",
+   "terms": [
+    "acute sinusitis",
+    "التهاب الجيوب الحاد"
+   ],
+   "integral": [
+    "headache",
+    "nasal_congestion"
+   ]
+  },
+  "deviated_septum": {
+   "code": "J34.2",
+   "terms": [
+    "deviated nasal septum",
+    "dns",
+    "انحراف الوتيرة"
+   ],
+   "integral": []
+  },
+  "nasal_polyp": {
+   "code": "J33.9",
+   "terms": [
+    "nasal polyp",
+    "nasal polyps"
+   ],
+   "integral": []
+  }
+ },
+ "negatable": [
+  "fracture",
+  "mass"
+ ]
+}

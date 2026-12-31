@@ -39,7 +39,12 @@
   "breast lump": "breast_lump",
   "mastodynia": "breast_pain",
   "ألم ثدي": "breast_pain",
-  "كتلة ثدي": "breast_lump"
+  "كتلة ثدي": "breast_lump",
+  "lump in the breast": "breast_lump",
+  "lump in breast": "breast_lump",
+  "كتلة في الثدي": "breast_lump",
+  "mastalgia": "breast_pain",
+  "ألم بالثدي": "breast_pain"
  },
  "findings": {
   "breast_cyst": {
@@ -82,7 +87,14 @@
   "clinical history",
   "الشكوى",
   "الأعراض",
-  "يشكو من"
+  "يشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
  ],
  "review_status": "draft_for_coder_review"
 }

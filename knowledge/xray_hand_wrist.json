@@ -62,7 +62,8 @@
    "terms": [
     "distal radius fracture",
     "wrist fracture",
-    "كسر معصم"
+    "كسر معصم",
+    "fracture of the distal radius"
    ],
    "integral": [
     "wrist_pain"
@@ -96,7 +97,11 @@
   "fracture",
   "dislocation",
   "كسر",
-  "خلع"
+  "خلع",
+  "acute fracture",
+  "acute bony abnormality",
+  "bony injury",
+  "joint effusion"
  ],
  "lead_ins": [
   "patient complains of",

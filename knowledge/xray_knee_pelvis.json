@@ -12,8 +12,12 @@
    "ar": "ألم في الركبة"
   },
   "hip_pain": {
-   "code": "R10.20",
+   "code": "M25.559",
    "ar": "ألم حوض غير محدد"
+  },
+  "pelvic_pain": {
+   "code": "R10.20",
+   "ar": "ألم حوض"
   }
  },
  "exam": "(?:knee|pelvis) (?:x-?ray|radiograph)|xr (?:knee|pelvis)|أشعة (?:ركبة|حوض)",
@@ -46,12 +50,15 @@
   "ألم ركبة": "knee_pain",
   "ألم في الركبة": "knee_pain",
   "hip pain": "hip_pain",
-  "pelvic pain": "hip_pain",
-  "ألم حوض": "hip_pain",
+  "pelvic pain": "pelvic_pain",
+  "ألم حوض": "pelvic_pain",
   "ألم ورك": "hip_pain",
   "ألم الركبة": "knee_pain",
   "الم الركبة": "knee_pain",
-  "الم في الركبة": "knee_pain"
+  "الم في الركبة": "knee_pain",
+  "painful knee": "knee_pain",
+  "knee arthralgia": "knee_pain",
+  "painful hip": "hip_pain"
  },
  "findings": {
   "knee_osteoarthritis": {
@@ -68,7 +75,9 @@
     "التهاب المفصل التنكسي في الركبة",
     "التهاب مفاصل الركبة التنكسي",
     "الفصال العظمي في الركبة",
-    "تنكس مفصل الركبة"
+    "تنكس مفصل الركبة",
+    "oa knee",
+    "tricompartmental osteoarthritis"
    ],
    "integral": [
     "knee_pain"
@@ -97,11 +106,20 @@
   "سليم",
   "الصورة طبيعية"
  ],
- "partial_normal": {},
+ "partial_normal": {
+  "joint spaces are preserved": [
+   "knee_osteoarthritis"
+  ]
+ },
  "negatable": [
   "fracture",
   "effusion",
-  "كسر"
+  "كسر",
+  "acute fracture",
+  "dislocation",
+  "acute bony abnormality",
+  "bony injury",
+  "joint effusion"
  ],
  "lead_ins": [
   "patient complains of",
@@ -115,7 +133,14 @@
   "الأعراض",
   "الشكوى",
   "يشكو من",
-  "تشكو من"
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
  ],
  "review_status": "draft_for_coder_review",
  "cpt_by_part": {

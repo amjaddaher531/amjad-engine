@@ -67,6 +67,22 @@
   [
    "(?<![\\w.])\\d+(?:\\.\\d+)? ?(?:mm|cm) (?=(?:(?:right|left|upper|lower|middle|lobe) )*(?:(?:solitary )?(?:pulmonary |lung )?nodule|(?:pulmonary |lung )?mass))",
    ""
+  ],
+  [
+   "(?<!\\w)وجع(?!\\w)",
+   "الم"
+  ],
+  [
+   "(?<!\\w)pain (?:in|of) (?:the )?(?:(?:right|left|rt|lt) )?(knee|hip|shoulder|wrist|hand|ankle|foot|neck|breast|leg)(?!\\w)",
+   "\\1 pain"
+  ],
+  [
+   "(?<!\\w)(?:right|left|rt|lt|bilateral|both) (knee|hip|shoulder|wrist|hand|ankle|foot|leg|breast) (?=pain|swelling|lump|arthralgia)",
+   "\\1 "
+  ],
+  [
+   " (?:اليمنى|اليسرى|اليمين|اليسار|الأيمن|الأيسر)(?= |$)",
+   ""
   ]
  ]
 }

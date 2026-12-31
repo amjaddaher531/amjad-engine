@@ -1,90 +1,103 @@
 {
-  "organ": "ct_mri_joints",
-  "cpt_by_views": {
-    "1": "73721",
-    "2": "73221",
-    "3": "73700",
-    "4": "73200"
+ "organ": "ct_mri_joints",
+ "cpt_by_views": {
+  "1": "73721",
+  "2": "73221",
+  "3": "73700",
+  "4": "73200"
+ },
+ "symptoms": {
+  "joint_pain": {
+   "code": "M25.50",
+   "ar": "ألم مفصل"
   },
-  "symptoms": {
-    "joint_pain": {
-      "code": "M25.50",
-      "ar": "ألم مفصل"
-    },
-    "instability": {
-      "code": "M25.30",
-      "ar": "عدم ثبات المفصل"
-    }
+  "instability": {
+   "code": "M25.30",
+   "ar": "عدم ثبات المفصل"
+  }
+ },
+ "exam": "(?:knee|shoulder|hip|joint) (?:ct|mri)|mri knee|mri shoulder|رنين (?:ركبة|كتف|مفصل)|أشعة مقطعية (?:ركبة|كتف|مفصل)",
+ "aliases": [
+  "mri knee",
+  "mri shoulder",
+  "ct joint",
+  "joint mri",
+  "رنين ركبة",
+  "رنين كتف"
+ ],
+ "views": {
+  "mri knee": 1,
+  "mri shoulder": 2,
+  "ct lower joint": 3,
+  "ct upper joint": 4
+ },
+ "procedure_descriptions": {
+  "mri knee": 1,
+  "mri shoulder": 2,
+  "رنين ركبة": 1
+ },
+ "synonyms": {
+  "knee pain": "joint_pain",
+  "shoulder pain": "joint_pain",
+  "ألم ركبة": "joint_pain",
+  "ألم كتف": "joint_pain",
+  "painful knee": "joint_pain",
+  "painful shoulder": "joint_pain",
+  "ألم الركبة": "joint_pain",
+  "ألم الكتف": "joint_pain",
+  "ألم في الركبة": "joint_pain",
+  "ألم في الكتف": "joint_pain"
+ },
+ "findings": {
+  "meniscal_tear": {
+   "code": "S83.209A",
+   "terms": [
+    "meniscal tear",
+    "meniscus tear",
+    "قطع غضروف"
+   ],
+   "integral": [
+    "joint_pain"
+   ]
   },
-  "exam": "(?:knee|shoulder|hip|joint) (?:ct|mri)|mri knee|mri shoulder|رنين (?:ركبة|كتف|مفصل)|أشعة مقطعية (?:ركبة|كتف|مفصل)",
-  "aliases": [
-    "mri knee",
-    "mri shoulder",
-    "ct joint",
-    "joint mri",
-    "رنين ركبة",
-    "رنين كتف"
-  ],
-  "views": {
-    "mri knee": 1,
-    "mri shoulder": 2,
-    "ct lower joint": 3,
-    "ct upper joint": 4
-  },
-  "procedure_descriptions": {
-    "mri knee": 1,
-    "mri shoulder": 2,
-    "رنين ركبة": 1
-  },
-  "synonyms": {
-    "knee pain": "joint_pain",
-    "shoulder pain": "joint_pain",
-    "ألم ركبة": "joint_pain",
-    "ألم كتف": "joint_pain"
-  },
-  "findings": {
-    "meniscal_tear": {
-      "code": "S83.209A",
-      "terms": [
-        "meniscal tear",
-        "meniscus tear",
-        "قطع غضروف"
-      ],
-      "integral": [
-        "joint_pain"
-      ]
-    },
-    "rotator_cuff_tear": {
-      "code": "M75.100",
-      "terms": [
-        "rotator cuff tear",
-        "قطع الكفة المدورة"
-      ],
-      "integral": []
-    }
-  },
-  "normal": [
-    "normal",
-    "normal study",
-    "unremarkable",
-    "no acute abnormality",
-    "طبيعي",
-    "سليم"
-  ],
-  "partial_normal": {},
-  "negatable": [
-    "tear",
-    "fracture",
-    "effusion",
-    "قطع"
-  ],
-  "lead_ins": [
-    "complains of",
-    "indication",
-    "clinical history",
-    "الشكوى",
-    "الأعراض",
-    "يشكو من"
-  ],
-  "review_status": "draft_for_coder_review"
+  "rotator_cuff_tear": {
+   "code": "M75.100",
+   "terms": [
+    "rotator cuff tear",
+    "قطع الكفة المدورة"
+   ],
+   "integral": []
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "unremarkable",
+  "no acute abnormality",
+  "طبيعي",
+  "سليم"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "tear",
+  "fracture",
+  "effusion",
+  "قطع"
+ ],
+ "lead_ins": [
+  "complains of",
+  "indication",
+  "clinical history",
+  "الشكوى",
+  "الأعراض",
+  "يشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
 }

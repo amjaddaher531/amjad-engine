@@ -1,99 +1,112 @@
 {
-  "organ": "ct_mri_spine",
-  "cpt_by_views": {
-    "1": "72131",
-    "2": "72148",
-    "3": "72141",
-    "4": "72158"
+ "organ": "ct_mri_spine",
+ "cpt_by_views": {
+  "1": "72131",
+  "2": "72148",
+  "3": "72141",
+  "4": "72158"
+ },
+ "symptoms": {
+  "radiculopathy": {
+   "code": "M54.16",
+   "ar": "ألم جذري"
   },
-  "symptoms": {
-    "radiculopathy": {
-      "code": "M54.16",
-      "ar": "ألم جذري"
-    },
-    "low_back_pain": {
-      "code": "M54.50",
-      "ar": "ألم أسفل الظهر"
-    }
+  "low_back_pain": {
+   "code": "M54.50",
+   "ar": "ألم أسفل الظهر"
+  }
+ },
+ "exam": "(?:cervical|thoracic|lumbar|spine) (?:ct|mri)|mri lumbar|ct lumbar|رنين فقرات|أشعة مقطعية فقرات",
+ "aliases": [
+  "mri lumbar spine",
+  "ct lumbar spine",
+  "mri cervical spine",
+  "spine mri",
+  "رنين فقرات قطنية",
+  "رنين عمود فقري"
+ ],
+ "views": {
+  "ct lumbar": 1,
+  "mri lumbar": 2,
+  "mri cervical": 3,
+  "mri without and with": 4
+ },
+ "procedure_descriptions": {
+  "mri lumbar": 2,
+  "ct lumbar": 1,
+  "رنين فقرات قطنية": 2
+ },
+ "synonyms": {
+  "sciatica": "radiculopathy",
+  "back pain": "low_back_pain",
+  "ألم ظهر": "low_back_pain",
+  "عرق النسا": "radiculopathy",
+  "low back pain": "low_back_pain",
+  "lower back pain": "low_back_pain",
+  "lbp": "low_back_pain",
+  "lumbago": "low_back_pain",
+  "ألم أسفل الظهر": "low_back_pain",
+  "lumbar radiculopathy": "radiculopathy"
+ },
+ "findings": {
+  "disc_herniation": {
+   "code": "M51.26",
+   "terms": [
+    "disc herniation",
+    "herniated disc",
+    "انزلاق غضروفي"
+   ],
+   "integral": [
+    "radiculopathy",
+    "low_back_pain"
+   ]
   },
-  "exam": "(?:cervical|thoracic|lumbar|spine) (?:ct|mri)|mri lumbar|ct lumbar|رنين فقرات|أشعة مقطعية فقرات",
-  "aliases": [
-    "mri lumbar spine",
-    "ct lumbar spine",
-    "mri cervical spine",
-    "spine mri",
-    "رنين فقرات قطنية",
-    "رنين عمود فقري"
-  ],
-  "views": {
-    "ct lumbar": 1,
-    "mri lumbar": 2,
-    "mri cervical": 3,
-    "mri without and with": 4
+  "spinal_stenosis": {
+   "code": "M48.061",
+   "terms": [
+    "spinal stenosis",
+    "تضيق القناة الشوكية"
+   ],
+   "integral": []
   },
-  "procedure_descriptions": {
-    "mri lumbar": 2,
-    "ct lumbar": 1,
-    "رنين فقرات قطنية": 2
-  },
-  "synonyms": {
-    "sciatica": "radiculopathy",
-    "back pain": "low_back_pain",
-    "ألم ظهر": "low_back_pain",
-    "عرق النسا": "radiculopathy"
-  },
-  "findings": {
-    "disc_herniation": {
-      "code": "M51.26",
-      "terms": [
-        "disc herniation",
-        "herniated disc",
-        "انزلاق غضروفي"
-      ],
-      "integral": [
-        "radiculopathy",
-        "low_back_pain"
-      ]
-    },
-    "spinal_stenosis": {
-      "code": "M48.061",
-      "terms": [
-        "spinal stenosis",
-        "تضيق القناة الشوكية"
-      ],
-      "integral": []
-    },
-    "cervical_disc_herniation": {
-      "code": "M50.20",
-      "terms": [
-        "cervical disc herniation",
-        "انزلاق غضروفي عنقي"
-      ],
-      "integral": []
-    }
-  },
-  "normal": [
-    "normal",
-    "normal study",
-    "unremarkable",
-    "no acute abnormality",
-    "طبيعي",
-    "سليم"
-  ],
-  "partial_normal": {},
-  "negatable": [
-    "herniation",
-    "fracture",
-    "cord compression",
-    "انزلاق"
-  ],
-  "lead_ins": [
-    "complains of",
-    "indication",
-    "clinical history",
-    "الشكوى",
-    "الأعراض",
-    "يشكو من"
-  ],
-  "review_status": "draft_for_coder_review"
+  "cervical_disc_herniation": {
+   "code": "M50.20",
+   "terms": [
+    "cervical disc herniation",
+    "انزلاق غضروفي عنقي"
+   ],
+   "integral": []
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "unremarkable",
+  "no acute abnormality",
+  "طبيعي",
+  "سليم"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "herniation",
+  "fracture",
+  "cord compression",
+  "انزلاق"
+ ],
+ "lead_ins": [
+  "complains of",
+  "indication",
+  "clinical history",
+  "الشكوى",
+  "الأعراض",
+  "يشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
 }

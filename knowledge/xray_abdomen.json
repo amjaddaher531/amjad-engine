@@ -1,106 +1,154 @@
 {
-  "organ": "abdomen",
-  "cpt_by_views": {
-    "1": "74018",
-    "2": "74019",
-    "3": "74021",
-    "4": "74021"
+ "organ": "abdomen",
+ "cpt_by_views": {
+  "1": "74018",
+  "2": "74019",
+  "3": "74021",
+  "4": "74021"
+ },
+ "symptoms": {
+  "abdominal_pain": {
+   "code": "R10.9",
+   "ar": "ألم بطن"
   },
-  "symptoms": {
-    "abdominal_pain": {
-      "code": "R10.9",
-      "ar": "ألم بطن"
-    },
-    "constipation": {
-      "code": "K59.00",
-      "ar": "إمساك"
-    }
+  "constipation": {
+   "code": "K59.00",
+   "ar": "إمساك"
   },
-  "exam": "(?:abdominal|abdomen|kub) (?:x-?ray|radiograph)|xr abdomen|أشعة بطن",
-  "aliases": [
-    "abdomen x-ray",
-    "abdominal x-ray",
-    "kub",
-    "xr abdomen",
-    "أشعة بطن",
-    "أشعة عادية للبطن"
-  ],
-  "views": {
-    "1 view": 1,
-    "2 views": 2,
-    "3 views": 3,
-    "kub": 1,
-    "وضعية واحدة": 1,
-    "وضعيتين": 2,
-    "ثلاث وضعيات": 3
+  "epigastric_pain": {
+   "code": "R10.13",
+   "ar": "ألم شرسوفي"
   },
-  "procedure_descriptions": {
-    "abdomen x-ray 1 view": 1,
-    "abdomen x-ray 2 views": 2,
-    "kub": 1,
-    "أشعة بطن وضعيتين": 2
+  "right_upper_quadrant_pain": {
+   "code": "R10.11",
+   "ar": "ألم الربع العلوي الأيمن"
   },
-  "synonyms": {
-    "abdominal pain": "abdominal_pain",
-    "stomach pain": "abdominal_pain",
-    "ألم بطن": "abdominal_pain",
-    "ألم في البطن": "abdominal_pain",
-    "constipation": "constipation",
-    "إمساك": "constipation"
+  "right_lower_quadrant_pain": {
+   "code": "R10.31",
+   "ar": "ألم الربع السفلي الأيمن"
   },
-  "findings": {
-    "bowel_obstruction": {
-      "code": "K56.7",
-      "terms": [
-        "bowel obstruction",
-        "ileus",
-        "انسداد معوي"
-      ],
-      "integral": [
-        "abdominal_pain"
-      ]
-    },
-    "renal_calculus": {
-      "code": "N20.0",
-      "terms": [
-        "renal calculus",
-        "kidney stone",
-        "حصوة كلى"
-      ],
-      "integral": []
-    }
+  "left_lower_quadrant_pain": {
+   "code": "R10.32",
+   "ar": "ألم الربع السفلي الأيسر"
+  }
+ },
+ "exam": "(?:abdominal|abdomen|kub) (?:x-?ray|radiograph)|xr abdomen|أشعة بطن",
+ "aliases": [
+  "abdomen x-ray",
+  "abdominal x-ray",
+  "kub",
+  "xr abdomen",
+  "أشعة بطن",
+  "أشعة عادية للبطن"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "kub": 1,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3
+ },
+ "procedure_descriptions": {
+  "abdomen x-ray 1 view": 1,
+  "abdomen x-ray 2 views": 2,
+  "kub": 1,
+  "أشعة بطن وضعيتين": 2
+ },
+ "synonyms": {
+  "abdominal pain": "abdominal_pain",
+  "stomach pain": "abdominal_pain",
+  "ألم بطن": "abdominal_pain",
+  "ألم في البطن": "abdominal_pain",
+  "constipation": "constipation",
+  "إمساك": "constipation",
+  "epigastric pain": "epigastric_pain",
+  "ruq pain": "right_upper_quadrant_pain",
+  "right upper quadrant pain": "right_upper_quadrant_pain",
+  "rlq pain": "right_lower_quadrant_pain",
+  "right lower quadrant pain": "right_lower_quadrant_pain",
+  "right iliac fossa pain": "right_lower_quadrant_pain",
+  "rif pain": "right_lower_quadrant_pain",
+  "llq pain": "left_lower_quadrant_pain",
+  "left lower quadrant pain": "left_lower_quadrant_pain",
+  "left iliac fossa pain": "left_lower_quadrant_pain",
+  "lif pain": "left_lower_quadrant_pain",
+  "abdomen pain": "abdominal_pain",
+  "stomach ache": "abdominal_pain",
+  "stomachache": "abdominal_pain",
+  "ألم معدة": "abdominal_pain",
+  "ألم بالبطن": "abdominal_pain"
+ },
+ "findings": {
+  "bowel_obstruction": {
+   "code": "K56.7",
+   "terms": [
+    "bowel obstruction",
+    "ileus",
+    "انسداد معوي"
+   ],
+   "integral": [
+    "abdominal_pain",
+    "epigastric_pain",
+    "right_upper_quadrant_pain",
+    "right_lower_quadrant_pain",
+    "left_lower_quadrant_pain"
+   ]
   },
-  "normal": [
-    "normal",
-    "normal study",
-    "normal examination",
-    "unremarkable",
-    "no acute osseous abnormality",
-    "no acute fracture",
-    "طبيعي",
-    "سليم",
-    "الصورة طبيعية"
-  ],
-  "partial_normal": {},
-  "negatable": [
-    "free air",
-    "obstruction",
-    "calcification",
-    "انسداد"
-  ],
-  "lead_ins": [
-    "patient complains of",
-    "complains of",
-    "presented with",
-    "presents with",
-    "c/o",
-    "indication",
-    "clinical history",
-    "trauma",
-    "الأعراض",
-    "الشكوى",
-    "يشكو من",
-    "تشكو من"
-  ],
-  "review_status": "draft_for_coder_review"
+  "renal_calculus": {
+   "code": "N20.0",
+   "terms": [
+    "renal calculus",
+    "kidney stone",
+    "حصوة كلى",
+    "renal stone"
+   ],
+   "integral": []
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {
+  "nonobstructive bowel gas pattern": [
+   "bowel_obstruction"
+  ]
+ },
+ "negatable": [
+  "free air",
+  "obstruction",
+  "calcification",
+  "انسداد"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
 }

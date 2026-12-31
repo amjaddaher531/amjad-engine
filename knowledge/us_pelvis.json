@@ -1,91 +1,123 @@
 {
-  "organ": "us_pelvis",
-  "cpt_by_views": {
-    "1": "76857",
-    "2": "76856",
-    "3": "76830"
+ "organ": "us_pelvis",
+ "cpt_by_views": {
+  "1": "76857",
+  "2": "76856",
+  "3": "76830"
+ },
+ "symptoms": {
+  "pelvic_pain": {
+   "code": "R10.2",
+   "ar": "ألم حوض"
   },
-  "symptoms": {
-    "pelvic_pain": {
-      "code": "R10.2",
-      "ar": "ألم حوض"
-    },
-    "bleeding": {
-      "code": "N93.9",
-      "ar": "نزيف رحمي"
-    }
+  "bleeding": {
+   "code": "N93.9",
+   "ar": "نزيف رحمي"
   },
-  "exam": "(?:pelvic|pelvis) (?:ultrasound|us|sonogram)|us pelvis|سونار حوض",
-  "aliases": [
-    "pelvic ultrasound",
-    "pelvis us",
-    "us pelvis",
-    "سونار حوض",
-    "أشعة تلفزيونية للحوض"
-  ],
-  "views": {
-    "complete": 2,
-    "limited": 1,
-    "transvaginal": 3,
-    "1 view": 1,
-    "2 views": 2,
-    "كامل": 2,
-    "محدود": 1
+  "menorrhagia": {
+   "code": "N92.0",
+   "ar": "غزارة الطمث"
   },
-  "procedure_descriptions": {
-    "pelvic ultrasound complete": 2,
-    "pelvis us limited": 1,
-    "سونار حوض كامل": 2
+  "irregular_menses": {
+   "code": "N92.6",
+   "ar": "عدم انتظام الدورة"
   },
-  "synonyms": {
-    "pelvic pain": "pelvic_pain",
-    "ألم حوض": "pelvic_pain",
-    "bleeding": "bleeding",
-    "نزيف": "bleeding"
+  "amenorrhea": {
+   "code": "N91.2",
+   "ar": "انقطاع الطمث"
+  }
+ },
+ "exam": "(?:pelvic|pelvis) (?:ultrasound|us|sonogram)|us pelvis|سونار حوض",
+ "aliases": [
+  "pelvic ultrasound",
+  "pelvis us",
+  "us pelvis",
+  "سونار حوض",
+  "أشعة تلفزيونية للحوض"
+ ],
+ "views": {
+  "complete": 2,
+  "limited": 1,
+  "transvaginal": 3,
+  "1 view": 1,
+  "2 views": 2,
+  "كامل": 2,
+  "محدود": 1
+ },
+ "procedure_descriptions": {
+  "pelvic ultrasound complete": 2,
+  "pelvis us limited": 1,
+  "سونار حوض كامل": 2
+ },
+ "synonyms": {
+  "pelvic pain": "pelvic_pain",
+  "ألم حوض": "pelvic_pain",
+  "bleeding": "bleeding",
+  "نزيف": "bleeding",
+  "lower pelvic pain": "pelvic_pain",
+  "ألم بالحوض": "pelvic_pain",
+  "menorrhagia": "menorrhagia",
+  "heavy menstrual bleeding": "menorrhagia",
+  "غزارة الدورة": "menorrhagia",
+  "irregular periods": "irregular_menses",
+  "irregular menses": "irregular_menses",
+  "irregular menstruation": "irregular_menses",
+  "عدم انتظام الدورة": "irregular_menses",
+  "amenorrhea": "amenorrhea",
+  "amenorrhoea": "amenorrhea",
+  "missed periods": "amenorrhea",
+  "انقطاع الدورة": "amenorrhea"
+ },
+ "findings": {
+  "ovarian_cyst": {
+   "code": "N83.209",
+   "terms": [
+    "ovarian cyst",
+    "كيس مبيض"
+   ],
+   "integral": [
+    "pelvic_pain"
+   ]
   },
-  "findings": {
-    "ovarian_cyst": {
-      "code": "N83.209",
-      "terms": [
-        "ovarian cyst",
-        "كيس مبيض"
-      ],
-      "integral": [
-        "pelvic_pain"
-      ]
-    },
-    "uterine_fibroid": {
-      "code": "D25.9",
-      "terms": [
-        "fibroid",
-        "leiomyoma",
-        "ألياف رحمية"
-      ],
-      "integral": []
-    }
-  },
-  "normal": [
-    "normal",
-    "normal study",
-    "unremarkable",
-    "طبيعي",
-    "سليم",
-    "الصورة طبيعية"
-  ],
-  "partial_normal": {},
-  "negatable": [
-    "cyst",
-    "mass",
-    "fluid",
-    "تجمع سوائل"
-  ],
-  "lead_ins": [
-    "complains of",
-    "indication",
-    "clinical history",
-    "الشكوى",
-    "الأعراض",
-    "يشكو من"
-  ],
-  "review_status": "draft_for_coder_review"
+  "uterine_fibroid": {
+   "code": "D25.9",
+   "terms": [
+    "fibroid",
+    "leiomyoma",
+    "ألياف رحمية"
+   ],
+   "integral": []
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "unremarkable",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "cyst",
+  "mass",
+  "fluid",
+  "تجمع سوائل"
+ ],
+ "lead_ins": [
+  "complains of",
+  "indication",
+  "clinical history",
+  "الشكوى",
+  "الأعراض",
+  "يشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
 }

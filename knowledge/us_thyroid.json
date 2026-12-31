@@ -1,88 +1,100 @@
 {
-  "organ": "us_thyroid",
-  "cpt_by_views": {
-    "1": "76536",
-    "2": "76536",
-    "3": "76536"
+ "organ": "us_thyroid",
+ "cpt_by_views": {
+  "1": "76536",
+  "2": "76536",
+  "3": "76536"
+ },
+ "symptoms": {
+  "neck_mass": {
+   "code": "R22.1",
+   "ar": "كتلة بالرقبة"
   },
-  "symptoms": {
-    "neck_mass": {
-      "code": "R22.1",
-      "ar": "كتلة بالرقبة"
-    },
-    "goiter": {
-      "code": "E04.9",
-      "ar": "تضخم درقي"
-    }
+  "goiter": {
+   "code": "E04.9",
+   "ar": "تضخم درقي"
+  }
+ },
+ "exam": "thyroid (?:ultrasound|us|sonogram)|us thyroid|سونار غدة درقية",
+ "aliases": [
+  "thyroid ultrasound",
+  "thyroid us",
+  "us thyroid",
+  "سونار غدة درقية",
+  "سونار الدرقية"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "bilateral": 2,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2
+ },
+ "procedure_descriptions": {
+  "thyroid ultrasound": 1,
+  "us thyroid": 1,
+  "سونار غدة درقية": 1
+ },
+ "synonyms": {
+  "neck swelling": "neck_mass",
+  "thyroid nodule": "goiter",
+  "تضخم درقي": "goiter",
+  "كتلة رقبة": "neck_mass",
+  "neck lump": "neck_mass",
+  "neck mass": "neck_mass",
+  "goiter": "goiter",
+  "goitre": "goiter",
+  "enlarged thyroid": "goiter"
+ },
+ "findings": {
+  "thyroid_nodule": {
+   "code": "E04.1",
+   "terms": [
+    "thyroid nodule",
+    "عقدة درقية"
+   ],
+   "integral": [
+    "neck_mass"
+   ]
   },
-  "exam": "thyroid (?:ultrasound|us|sonogram)|us thyroid|سونار غدة درقية",
-  "aliases": [
-    "thyroid ultrasound",
-    "thyroid us",
-    "us thyroid",
-    "سونار غدة درقية",
-    "سونار الدرقية"
-  ],
-  "views": {
-    "1 view": 1,
-    "2 views": 2,
-    "bilateral": 2,
-    "وضعية واحدة": 1,
-    "وضعيتين": 2
-  },
-  "procedure_descriptions": {
-    "thyroid ultrasound": 1,
-    "us thyroid": 1,
-    "سونار غدة درقية": 1
-  },
-  "synonyms": {
-    "neck swelling": "neck_mass",
-    "thyroid nodule": "goiter",
-    "تضخم درقي": "goiter",
-    "كتلة رقبة": "neck_mass"
-  },
-  "findings": {
-    "thyroid_nodule": {
-      "code": "E04.1",
-      "terms": [
-        "thyroid nodule",
-        "عقدة درقية"
-      ],
-      "integral": [
-        "neck_mass"
-      ]
-    },
-    "thyroiditis": {
-      "code": "E06.9",
-      "terms": [
-        "thyroiditis",
-        "التهاب الغدة الدرقية"
-      ],
-      "integral": []
-    }
-  },
-  "normal": [
-    "normal",
-    "normal study",
-    "unremarkable",
-    "طبيعي",
-    "سليم",
-    "الصورة طبيعية"
-  ],
-  "partial_normal": {},
-  "negatable": [
-    "nodule",
-    "mass",
-    "calcification",
-    "عقد"
-  ],
-  "lead_ins": [
-    "complains of",
-    "indication",
-    "clinical history",
-    "الشكوى",
-    "الأعراض",
-    "يشكو من"
-  ],
-  "review_status": "draft_for_coder_review"
+  "thyroiditis": {
+   "code": "E06.9",
+   "terms": [
+    "thyroiditis",
+    "التهاب الغدة الدرقية"
+   ],
+   "integral": []
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "unremarkable",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "nodule",
+  "mass",
+  "calcification",
+  "عقد"
+ ],
+ "lead_ins": [
+  "complains of",
+  "indication",
+  "clinical history",
+  "الشكوى",
+  "الأعراض",
+  "يشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
 }

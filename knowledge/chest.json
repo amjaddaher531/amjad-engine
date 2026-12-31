@@ -595,7 +595,9 @@
   "normal chest radiograph study",
   "لا يوجد شي",
   "سليمه",
-  "الصوره سليمه"
+  "الصوره سليمه",
+  "the lungs are clear",
+  "no radiographic abnormality"
  ],
  "partial_normal": {
   "heart size is normal": [
@@ -629,7 +631,14 @@
   "bony thorax is intact": [],
   "visualized bones are intact": [],
   "bones are unremarkable": [],
-  "soft tissues are unremarkable": []
+  "soft tissues are unremarkable": [],
+  "heart is not enlarged": [
+   "cardiomegaly"
+  ],
+  "cardiomediastinal silhouette is within normal limits": [
+   "cardiomegaly"
+  ],
+  "osseous structures are intact": []
  },
  "negatable": [
   "consolidation",
