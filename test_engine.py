@@ -302,3 +302,16 @@ def test_non_section_files_excluded():
 
     assert read(["Impression: normal."], organ="billing_rules")["status"] == "unknown"
     assert read(["Impression: normal."], organ="coding_metadata")["status"] == "unknown"
+
+
+def test_day32_flexible_arabic_and_normalization():
+    from reader import read
+
+    r = read(
+        ["مريض يراجع بسبب ألم في الركبة. الانطباع: خشونة ركبة."],
+        descriptions=["knee x-ray 3 views"],
+        organ="knee_pelvis",
+    )
+    assert r["status"] == "coded"
+    assert r["cpt"][0]["code"] == "73562"
+    assert [c["code"] for c in r["icd10"]] == ["M17.9"]

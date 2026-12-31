@@ -9,6 +9,26 @@ PLACE = r"(?: (?:in|of|at) the (?:right|left|both)(?: (?:upper|middle|lower))?(?
 IGNORE = re.compile(r"^(?:patient|name|age|sex|gender|dob|mrn|file no|date) ?:")
 
 
+
+_AR_DIACRITICS = re.compile(r"[\u064b-\u065f\u0670]")
+_AR_HEADINGS = re.compile(r"(?:^|\b)(?:الانطباع|النتيجة|النتائج|الخلاصة|التوصية|الشكوى|الأعراض)\s*[:：]", re.UNICODE)
+
+
+def normalize_text(text: str) -> str:
+    t = _AR_DIACRITICS.sub("", text.lower())
+    t = t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ة", "ه").replace("ى", "ي")
+    t = _AR_HEADINGS.sub(lambda m: {
+        "الانطباع": "impression:",
+        "النتيجة": "findings:",
+        "النتائج": "findings:",
+        "الخلاصة": "conclusion:",
+        "التوصية": "impression:",
+        "الشكوى": "indication:",
+        "الأعراض": "indication:",
+    }.get(m.group(0).rstrip(":：").strip(), "impression:"), t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def alt(words):
     return "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True))
 
@@ -96,7 +116,7 @@ def read(texts, codes=(), descriptions=(), organ=None):
     partial = set()
 
     for desc in descriptions:
-        matched_views = _match_procedure_description(desc, ctx)
+        matched_views = _match_procedure_description(normalize_text(desc), ctx)
         if matched_views is None:
             res = unknown(f"procedure description not understood: {desc}")
             res["category"] = "unsupported_procedure"
@@ -104,7 +124,8 @@ def read(texts, codes=(), descriptions=(), organ=None):
         views.add(matched_views)
 
     for text in texts:
-        for part in sentences(text):
+        norm_text = normalize_text(text)
+        for part in sentences(norm_text):
             if not part or IGNORE.match(part):
                 continue
             if m := ctx["exam_re"].match(part):
