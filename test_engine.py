@@ -402,3 +402,30 @@ def test_new_sections():
 
     for desc in ["elbow x-ray 1 view", "bilateral hip x-ray 2 views", "ct sinus with contrast", "ct kub with contrast"]:
         assert read(["Impression: normal."], descriptions=[desc])["status"] == "unknown", desc
+
+
+def test_sample_report_wording():
+    from reader import read
+
+    for desc, text, icd in [
+        ("knee x-ray 2 views", "Knee pain. No obvious fracture. Impression: normal.", ["M25.569"]),
+        ("elbow x-ray 2 views", "Elbow pain. No obvious fracture or dislocation. Conclusion: normal.", ["M25.529"]),
+        ("ct kub", "Flank pain. Impression: 5 mm distal ureteric calculus.", ["N20.1"]),
+    ]:
+        r = read([text], descriptions=[desc])
+        assert r["status"] == "coded", (text, r)
+        assert [c["code"] for c in r["icd10"]] == icd, (text, r)
+
+
+def test_educational_findings():
+    from reader import read
+
+    for desc, symptom, finding, code in [
+        ("cxr 2v", "Shortness of breath", "congestive heart failure", "I50.9"),
+        ("abdominal ultrasound complete", "Abdominal pain", "cholecystitis", "K81.9"),
+        ("mri knee", "Knee pain", "acl tear", "S83.519A"),
+        ("wrist x-ray 3 views", "Wrist pain", "scaphoid fracture", "S62.009A"),
+    ]:
+        r = read([f"{symptom}. Impression: {finding}."], descriptions=[desc])
+        assert r["status"] == "coded", (finding, r)
+        assert [c["code"] for c in r["icd10"]] == [code], (finding, r)
