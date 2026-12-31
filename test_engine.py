@@ -365,3 +365,40 @@ def test_arabic_knee_osteoarthritis_wording():
         r = read(["ألم الركبة. الانطباع: " + term], descriptions=["knee x-ray 3 views"])
         assert r["status"] == "coded", term
         assert [c["code"] for c in r["icd10"]] == ["M17.9"]
+
+
+def test_common_indications_wording():
+    from reader import read
+
+    for desc, text, expected in [
+        ("knee x-ray 3 views", "Pain in the right knee. Impression: normal.", "M25.569"),
+        ("knee x-ray 3 views", "وجع الركبة اليمنى. الانطباع: طبيعي", "M25.569"),
+        ("lumbar spine 3 views", "Referred for LBP. Impression: normal.", "M54.50"),
+        ("abdominal ultrasound complete", "RUQ pain. Impression: gallstones.", "K80.20"),
+        ("abdominal ultrasound complete", "RUQ pain. Impression: normal.", "R10.11"),
+        ("pelvic ultrasound complete", "Heavy menstrual bleeding. Impression: normal.", "N92.0"),
+        ("mri brain without contrast", "Vertigo. Impression: normal.", "R42"),
+    ]:
+        r = read([text], descriptions=[desc])
+        assert r["status"] == "coded", (text, r)
+        assert [c["code"] for c in r["icd10"]] == [expected], (text, r)
+
+
+def test_new_sections():
+    from reader import read
+
+    for desc, text, cpt, icd in [
+        ("shoulder x-ray 2 views", "Shoulder pain. Impression: normal.", "73030", "M25.519"),
+        ("elbow x-ray 3 views", "Elbow pain. Impression: radial head fracture.", "73080", "S52.123A"),
+        ("hip x-ray 2 views", "Hip pain. Impression: hip osteoarthritis.", "73502", "M16.9"),
+        ("ct sinus", "Nasal congestion. Impression: chronic sinusitis.", "70486", "J32.9"),
+        ("ct kub", "Flank pain. Impression: ureteric stone.", "74176", "N20.1"),
+        ("أشعة كتف وضعيتين", "ألم الكتف. الانطباع: طبيعي", "73030", "M25.519"),
+    ]:
+        r = read([text], descriptions=[desc])
+        assert r["status"] == "coded", (desc, r)
+        assert r["cpt"][0]["code"] == cpt, (desc, r)
+        assert [c["code"] for c in r["icd10"]] == [icd], (desc, r)
+
+    for desc in ["elbow x-ray 1 view", "bilateral hip x-ray 2 views", "ct sinus with contrast", "ct kub with contrast"]:
+        assert read(["Impression: normal."], descriptions=[desc])["status"] == "unknown", desc
