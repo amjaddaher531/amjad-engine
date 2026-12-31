@@ -1,6 +1,22 @@
 {
  "rewrites": [
   [
+   "(?<!\\w)no evidence for ",
+   "no evidence of "
+  ],
+  [
+   "(?<!\\w)no (?:obvious|definite) ",
+   "no "
+  ],
+  [
+   "^(impression ?: ?|conclusion ?: ?)?no (.+?) or evidence of ",
+   "\\1no \\2 or "
+  ],
+  [
+   "(?<![\\w.])\\d+(?:\\.\\d+)? ?(?:mm|cm) (?=(?:(?:distal|proximal|mid) )?(?:ureteric|ureteral|renal) (?:calculus|stone))",
+   ""
+  ],
+  [
    "^(?:و )?(?:المريضه |المريض )?(?:عنده|عندها|عندو|يعاني من|تعاني من|يشكي من|بيشكي من) ",
    ""
   ],

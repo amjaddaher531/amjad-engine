@@ -64,6 +64,17 @@
     "التهاب الغدة الدرقية"
    ],
    "integral": []
+  },
+  "multinodular_goiter": {
+   "code": "E04.2",
+   "terms": [
+    "multinodular goiter",
+    "multinodular goitre"
+   ],
+   "integral": [
+    "neck_mass",
+    "goiter"
+   ]
   }
  },
  "normal": [

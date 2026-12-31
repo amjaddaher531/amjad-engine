@@ -79,6 +79,26 @@
    "integral": [
     "hand_pain"
    ]
+  },
+  "scaphoid_fracture": {
+   "code": "S62.009A",
+   "terms": [
+    "scaphoid fracture"
+   ],
+   "integral": [
+    "hand_pain",
+    "wrist_pain"
+   ]
+  },
+  "colles_fracture": {
+   "code": "S52.539A",
+   "terms": [
+    "colles fracture",
+    "colles' fracture"
+   ],
+   "integral": [
+    "wrist_pain"
+   ]
   }
  },
  "normal": [

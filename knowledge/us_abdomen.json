@@ -99,6 +99,40 @@
     "دهون على الكبد"
    ],
    "integral": []
+  },
+  "cholecystitis": {
+   "code": "K81.9",
+   "terms": [
+    "cholecystitis"
+   ],
+   "integral": [
+    "abdominal_pain",
+    "epigastric_pain",
+    "right_upper_quadrant_pain",
+    "right_lower_quadrant_pain",
+    "left_lower_quadrant_pain"
+   ]
+  },
+  "hepatomegaly": {
+   "code": "R16.0",
+   "terms": [
+    "hepatomegaly"
+   ],
+   "integral": []
+  },
+  "splenomegaly": {
+   "code": "R16.1",
+   "terms": [
+    "splenomegaly"
+   ],
+   "integral": []
+  },
+  "renal_cyst": {
+   "code": "N28.1",
+   "terms": [
+    "renal cyst"
+   ],
+   "integral": []
   }
  },
  "normal": [

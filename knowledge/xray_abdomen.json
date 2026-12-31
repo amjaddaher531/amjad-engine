@@ -105,6 +105,33 @@
     "renal stone"
    ],
    "integral": []
+  },
+  "intussusception": {
+   "code": "K56.1",
+   "terms": [
+    "intussusception"
+   ],
+   "integral": [
+    "abdominal_pain",
+    "epigastric_pain",
+    "right_upper_quadrant_pain",
+    "right_lower_quadrant_pain",
+    "left_lower_quadrant_pain"
+   ]
+  },
+  "constipation": {
+   "code": "K59.00",
+   "terms": [
+    "constipation"
+   ],
+   "integral": [
+    "abdominal_pain",
+    "constipation",
+    "epigastric_pain",
+    "right_upper_quadrant_pain",
+    "right_lower_quadrant_pain",
+    "left_lower_quadrant_pain"
+   ]
   }
  },
  "normal": [

@@ -553,6 +553,36 @@
     "scoliosis"
    ],
    "integral": []
+  },
+  "heart_failure": {
+   "code": "I50.9",
+   "terms": [
+    "congestive heart failure",
+    "heart failure"
+   ],
+   "integral": [
+    "shortness_of_breath",
+    "orthopnea"
+   ]
+  },
+  "ards": {
+   "code": "J80",
+   "terms": [
+    "acute respiratory distress syndrome",
+    "ards"
+   ],
+   "integral": [
+    "shortness_of_breath",
+    "hypoxemia"
+   ]
+  },
+  "ground_glass": {
+   "code": "R91.8",
+   "terms": [
+    "ground glass opacity",
+    "ground glass opacities"
+   ],
+   "integral": []
   }
  },
  "normal": [

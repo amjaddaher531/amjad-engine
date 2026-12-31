@@ -93,6 +93,19 @@
     "آفة كبدية"
    ],
    "integral": []
+  },
+  "diverticulitis": {
+   "code": "K57.92",
+   "terms": [
+    "diverticulitis"
+   ],
+   "integral": [
+    "abdominal_pain",
+    "epigastric_pain",
+    "right_upper_quadrant_pain",
+    "right_lower_quadrant_pain",
+    "left_lower_quadrant_pain"
+   ]
   }
  },
  "normal": [

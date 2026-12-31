@@ -67,6 +67,45 @@
     "قطع الكفة المدورة"
    ],
    "integral": []
+  },
+  "medial_meniscus_tear": {
+   "code": "S83.249A",
+   "terms": [
+    "medial meniscus tear",
+    "medial meniscal tear"
+   ],
+   "integral": [
+    "joint_pain"
+   ]
+  },
+  "lateral_meniscus_tear": {
+   "code": "S83.289A",
+   "terms": [
+    "lateral meniscus tear",
+    "lateral meniscal tear"
+   ],
+   "integral": [
+    "joint_pain"
+   ]
+  },
+  "acl_tear": {
+   "code": "S83.519A",
+   "terms": [
+    "acl tear",
+    "anterior cruciate ligament tear"
+   ],
+   "integral": [
+    "joint_pain",
+    "instability"
+   ]
+  },
+  "knee_effusion": {
+   "code": "M25.469",
+   "terms": [
+    "knee joint effusion",
+    "knee effusion"
+   ],
+   "integral": []
   }
  },
  "normal": [

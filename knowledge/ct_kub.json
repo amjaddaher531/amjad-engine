@@ -92,7 +92,11 @@
     "ureteric stone",
     "ureteral calculus",
     "ureteral stone",
-    "حصوة في الحالب"
+    "حصوة في الحالب",
+    "distal ureteric calculus",
+    "proximal ureteric calculus",
+    "distal ureteric stone",
+    "proximal ureteric stone"
    ],
    "integral": [
     "flank_pain",
@@ -112,6 +116,11 @@
   "calculus",
   "stone",
   "hydronephrosis",
-  "حصوة"
+  "حصوة",
+  "renal stone",
+  "renal calculus",
+  "obstruction",
+  "ureteric calculus",
+  "ureteric stone"
  ]
 }
