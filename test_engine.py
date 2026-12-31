@@ -34,3 +34,34 @@ def test_reader():
               "Chest X-ray 2 views. Trauma. Impression: rib fracture.", "Chest X-ray 2 views. Cough. Impression: no evidence of normal."]:
         assert icd(t) is None, t
     assert icd("Chest X-ray 2 views. Cough. Impression: normal.", codes=["71045"]) is None
+
+
+def test_knowledge_additions():
+    from reader import read
+
+    def icd(t):
+        r = read([t])
+        return [c["code"] for c in r["icd10"]] if r["status"] == "coded" else None
+
+    for text, expected in [
+        ("Chest X-ray, 1 view Solitary pulmonary nodule", ["R91.1"]),
+        ("CXR PA. Patient complains of cough for 3 days. Impression: normal.", ["R05.9"]),
+        ("Chest X-ray 2 views. Cough. Lungs are clear. Heart size is normal.", ["R05.9"]),
+        ("Chest X-ray 2 views. Cough. Impression: no active lung disease.", ["R05.9"]),
+        ("Chest X-ray 2 views. Pre-employment. Impression: normal.", ["Z02.1"]),
+        ("Chest X-ray 2 views. Shortness of breath. Impression: pulmonary fibrosis.", ["J84.10"]),
+        ("Chest X-ray 2 views. Cough. Impression: lobar pneumonia.", ["J18.1"]),
+        ("Chest X-ray 2 views. Cough. Impression: right lower lobe pneumonia.", ["J18.9"]),
+        ("Chest X-ray 2 views. History of fever for 2 days. Impression: normal.", ["R50.9"]),
+        ("صورة صدر وضعيتين. سعال وحمى. الصورة طبيعية", ["R05.9", "R50.9"]),
+    ]:
+        assert icd(text) == expected, text
+    for text in [
+        "Chest X-ray 2 views. Cough. Heart size is normal.",
+        "Chest X-ray 2 views. Cough. Heart size is normal. Impression: cardiomegaly.",
+        "Chest X-ray 2 views. Pre-employment. Impression: pneumonia.",
+        "Chest X-ray 2 views. History of tuberculosis. Impression: normal.",
+        "Chest X-ray 2 views. History of chest pain. Impression: normal.",
+        "Chest X-ray 2 views. Cough. Impression: normal except a rib fracture.",
+    ]:
+        assert icd(text) is None, text

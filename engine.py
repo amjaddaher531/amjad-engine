@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 
-DATA = json.loads((Path(__file__).parent / "chest.json").read_text(encoding="utf-8"))
-COUGHS = {"cough", "acute_cough", "chronic_cough"}
+DATA = json.loads((Path(__file__).parent / "knowledge" / "chest.json").read_text(encoding="utf-8"))
+COUGHS = {"cough", "acute_cough", "chronic_cough", "subacute_cough"}
 
 
 def unknown(reason: str) -> dict:
