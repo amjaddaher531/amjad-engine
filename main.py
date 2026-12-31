@@ -1,7 +1,7 @@
 import os, secrets
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
-from engine import DATA, code_chest
+from engine import DATA, code_chest, list_sections
 from reader import read
 
 app = FastAPI(title="Amjad Engine")
@@ -18,6 +18,11 @@ def health():
     return {"status": "ok"}
 
 
+@app.get("/sections")
+def sections():
+    return {"sections": list_sections()}
+
+
 @app.get("/symptoms")
 def symptoms():
     return DATA["symptoms"]
@@ -27,6 +32,7 @@ class ReadRequest(BaseModel):
     texts: list[str] = Field(max_length=20)
     procedure_codes: list[str] = Field(default_factory=list, max_length=20)
     procedure_descriptions: list[str] = Field(default_factory=list, max_length=20)
+    organ: str | None = None
 
 
 def check(x_api_key: str):
@@ -38,7 +44,12 @@ def check(x_api_key: str):
 @app.post("/read")
 def read_text(req: ReadRequest, x_api_key: str = Header("")):
     check(x_api_key)
-    return read([t[:5000] for t in req.texts], req.procedure_codes, req.procedure_descriptions)
+    return read(
+        [t[:5000] for t in req.texts],
+        req.procedure_codes,
+        req.procedure_descriptions,
+        organ=req.organ,
+    )
 
 
 @app.post("/code/chest")

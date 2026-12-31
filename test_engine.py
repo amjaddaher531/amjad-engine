@@ -65,3 +65,240 @@ def test_knowledge_additions():
         "Chest X-ray 2 views. Cough. Impression: normal except a rib fracture.",
     ]:
         assert icd(text) is None, text
+
+
+def test_day1_multi_section_and_descriptions():
+    from engine import list_sections
+    from reader import read
+
+    assert any(s["organ"] == "chest" for s in list_sections())
+
+    r1 = read(["Cough. Impression: normal."], descriptions=["CXR 2V"])
+    assert r1["status"] == "coded"
+    assert r1["organ"] == "chest"
+    assert r1["cpt"][0]["code"] == "71046"
+
+    r2 = read(["Cough. Impression: normal."], descriptions=["أشعة صدر وضعيتين"], organ="chest")
+    assert r2["status"] == "coded"
+    assert r2["cpt"][0]["code"] == "71046"
+
+    r3 = read(["Cough. Impression: normal."], organ="unknown_organ")
+    assert r3["status"] == "unknown"
+
+
+def test_day2_6_xray_sections():
+    from reader import read
+
+    r_hand = read(["Wrist pain. Impression: normal."], descriptions=["wrist x-ray 3 views"])
+    assert r_hand["status"] == "coded"
+    assert r_hand["organ"] == "hand_wrist"
+    assert r_hand["cpt"][0]["code"] == "73130"
+    assert [c["code"] for c in r_hand["icd10"]] == ["M25.53"]
+
+    r_foot = read(["Ankle pain. Impression: ankle fracture."], descriptions=["ankle x-ray 3 views"])
+    assert r_foot["status"] == "coded"
+    assert r_foot["organ"] == "foot_ankle"
+    assert [c["code"] for c in r_foot["icd10"]] == ["S82.899A"]
+
+    r_knee = read(["Knee pain. Impression: knee osteoarthritis."], descriptions=["knee x-ray 3 views"])
+    assert r_knee["status"] == "coded"
+    assert r_knee["organ"] == "knee_pelvis"
+    assert [c["code"] for c in r_knee["icd10"]] == ["M17.9"]
+
+    r_spine = read(["Low back pain. Impression: normal."], descriptions=["أشعة فقرات قطنية وضعيتين"])
+    assert r_spine["status"] == "coded"
+    assert r_spine["organ"] == "spine"
+    assert [c["code"] for c in r_spine["icd10"]] == ["M54.50"]
+
+    r_abd = read(["Abdominal pain. Impression: bowel obstruction."], descriptions=["abdomen x-ray 2 views"])
+    assert r_abd["status"] == "coded"
+    assert r_abd["organ"] == "abdomen"
+    assert [c["code"] for c in r_abd["icd10"]] == ["K56.7"]
+
+
+def test_day7_10_ultrasound_sections():
+    from reader import read
+
+    r1 = read(["Abdominal pain. Impression: gallstones."], descriptions=["abdominal ultrasound complete"])
+    assert r1["status"] == "coded" and r1["organ"] == "us_abdomen"
+    assert [c["code"] for c in r1["icd10"]] == ["K80.20"]
+
+    r2 = read(["Pelvic pain. Impression: normal."], descriptions=["pelvic ultrasound complete"])
+    assert r2["status"] == "coded" and r2["organ"] == "us_pelvis"
+    assert [c["code"] for c in r2["icd10"]] == ["R10.2"]
+
+    r3 = read(["Neck swelling. Impression: thyroid nodule."], descriptions=["thyroid ultrasound"])
+    assert r3["status"] == "coded" and r3["organ"] == "us_thyroid"
+    assert [c["code"] for c in r3["icd10"]] == ["E04.1"]
+
+    r4 = read(["Breast lump. Impression: breast cyst."], descriptions=["breast ultrasound complete"])
+    assert r4["status"] == "coded" and r4["organ"] == "us_breast"
+    assert [c["code"] for c in r4["icd10"]] == ["N63.0"]
+
+    r5 = read(["Leg swelling. Impression: dvt."], descriptions=["venous doppler bilateral"])
+    assert r5["status"] == "coded" and r5["organ"] == "us_doppler"
+    assert [c["code"] for c in r5["icd10"]] == ["I82.409"]
+
+
+def test_day11_15_ct_mri_sections():
+    from reader import read
+
+    r1 = read(["Headache. Impression: infarct."], descriptions=["mri brain without contrast"])
+    assert r1["status"] == "coded" and r1["organ"] == "ct_mri_head"
+    assert [c["code"] for c in r1["icd10"]] == ["I63.9"]
+
+    r2 = read(["Chest pain. Impression: normal."], descriptions=["ct chest with contrast"])
+    assert r2["status"] == "coded" and r2["organ"] == "ct_mri_chest"
+    assert [c["code"] for c in r2["icd10"]] == ["R07.9"]
+
+    r3 = read(["Abdominal pain. Impression: appendicitis."], descriptions=["mri abdomen"], organ="ct_mri_abdomen")
+    assert r3["status"] == "coded" and r3["organ"] == "ct_mri_abdomen"
+    assert [c["code"] for c in r3["icd10"]] == ["K37"]
+
+    r4 = read(["Back pain. Impression: disc herniation."], descriptions=["mri lumbar"])
+    assert r4["status"] == "coded" and r4["organ"] == "ct_mri_spine"
+    assert [c["code"] for c in r4["icd10"]] == ["M51.26"]
+
+    r5 = read(["Knee pain. Impression: meniscal tear."], descriptions=["mri knee"])
+    assert r5["status"] == "coded" and r5["organ"] == "ct_mri_joints"
+    assert [c["code"] for c in r5["icd10"]] == ["S83.209A"]
+
+
+def test_day16_17_mammo_dexa_sections():
+    from reader import read
+
+    r_mammo_scr = read(["Screening. Impression: normal."], descriptions=["screening mammogram"])
+    assert r_mammo_scr["status"] == "coded" and r_mammo_scr["organ"] == "mammogram"
+    assert r_mammo_scr["cpt"][0]["code"] == "77067"
+    assert [c["code"] for c in r_mammo_scr["icd10"]] == ["Z12.31"]
+
+    r_mammo_dx = read(["Breast lump. Impression: breast mass."], descriptions=["screening mammogram"], organ="mammogram")
+    assert r_mammo_dx["status"] == "coded" and [c["code"] for c in r_mammo_dx["icd10"]] == ["N63.0"]
+
+    r_dexa = read(["Bone pain. Impression: osteopenia."], descriptions=["dexa scan"])
+    assert r_dexa["status"] == "coded" and r_dexa["organ"] == "dexa"
+    assert r_dexa["cpt"][0]["code"] == "77080"
+    assert [c["code"] for c in r_dexa["icd10"]] == ["M85.80"]
+
+
+def test_day18_21_cardiology_sections():
+    from reader import read
+
+    r_ecg = read(["Palpitations. Impression: atrial fibrillation."], descriptions=["ecg"])
+    assert r_ecg["status"] == "coded" and r_ecg["organ"] == "cardiology"
+    assert r_ecg["cpt"][0]["code"] == "93000"
+    assert [c["code"] for c in r_ecg["icd10"]] == ["I48.91"]
+
+    r_echo = read(["Shortness of breath. Impression: normal echo."], descriptions=["echo"])
+    assert r_echo["status"] == "coded" and r_echo["cpt"][0]["code"] == "93306"
+
+    r_stress = read(["Chest pain. Impression: ischemia."], descriptions=["stress test"])
+    assert r_stress["status"] == "coded" and r_stress["cpt"][0]["code"] == "93015"
+
+    r_holter = read(["Palpitations. Impression: normal sinus rhythm."], descriptions=["holter"])
+    assert r_holter["status"] == "coded" and r_holter["cpt"][0]["code"] == "93224"
+
+
+def test_day22_26_clinic_general():
+    from reader import read
+
+    r_visit = read(["Sore throat. Impression: upper respiratory infection."], descriptions=["cbc lab"], organ="clinic_general")
+    assert r_visit["status"] == "coded" and r_visit["organ"] == "clinic_general"
+    assert [c["code"] for c in r_visit["icd10"]] == ["J06.9"]
+
+    r_lab = read(["Fatigue. Impression: normal."], descriptions=["cbc lab"])
+    assert r_lab["status"] == "coded" and r_lab["cpt"][0]["code"] == "85025"
+
+    r_inj = read(["Fever. Impression: stable."], descriptions=["im injection"])
+    assert r_inj["status"] == "coded" and r_inj["cpt"][0]["code"] == "96372"
+
+
+def test_day27_28_billing_rules():
+    from reader import read
+
+    r_ct = read(["Headache. Impression: infarct."], descriptions=["mri brain without contrast"])
+    assert r_ct["billing"]["prior_auth_advisory"] is True
+    assert r_ct["billing"]["suggested_modifiers"] == []
+
+    r_cxr = read(["Cough. Impression: normal."], descriptions=["CXR 2V"])
+    assert r_cxr["billing"]["prior_auth_advisory"] is False
+    assert r_cxr["billing"]["suggested_modifiers"] == []
+
+
+def test_day29_30_full_audit():
+    import json
+    from pathlib import Path
+    from engine import SECTIONS, list_sections
+    from reader import read
+
+    reg_path = Path(__file__).parent / "knowledge" / "sections.json"
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    enabled = [k for k, v in reg["sections"].items() if v.get("enabled", True)]
+    assert len(enabled) >= 18
+
+    loaded = {s["organ"] for s in list_sections()}
+    assert set(enabled).issubset(loaded)
+
+    required_keys = {"organ", "cpt_by_views", "symptoms", "findings", "views", "aliases", "procedure_descriptions"}
+    for organ in enabled:
+        sec = SECTIONS[organ]
+        missing = required_keys - set(sec.keys())
+        assert not missing, f"{organ} missing keys: {missing}"
+        assert sec["cpt_by_views"] and sec["symptoms"] and sec["findings"]
+
+    # Negative / unknown safety checks across sections
+    assert read(["Unknown complaint. Impression: normal."], organ="clinic_general")["status"] == "unknown"
+    assert read(["Cough. Impression: normal."], organ="nonexistent_section")["status"] == "unknown"
+
+
+def test_day30_review_fixes_and_anti_guessing():
+    from reader import read
+
+    # Exam regex with non-parenthesized patterns
+    r_knee = read(["Knee pain. Impression: normal."], descriptions=["knee x-ray 2 views"])
+    assert r_knee["status"] == "coded" and r_knee["cpt"][0]["code"] == "73560"
+
+    # Anti-guessing: vague visit/lab/EF should return unknown
+    assert read(["Impression: normal."], descriptions=["office visit"])["status"] == "unknown"
+    assert read(["Impression: normal."], descriptions=["labs"])["status"] == "unknown"
+    assert read(["Dyspnea. Impression: reduced ejection fraction."], descriptions=["echo"])["status"] == "unknown"
+
+    # Updated ICD-10 / CPT checks
+    r_rad = read(["Wrist pain. Impression: distal radius fracture."], descriptions=["wrist x-ray 3 views"])
+    assert [c["code"] for c in r_rad["icd10"]] == ["S52.509A"]
+
+
+def test_day31_clinical_coding_validation():
+    import json
+    from pathlib import Path
+    from reader import read
+
+    kdir = Path(__file__).parent / "knowledge"
+    assert (kdir / "coding_metadata.json").exists()
+    assert (kdir / "coder_validation_guide.csv").exists()
+
+    # Unsupported procedure returns unknown with explicit category (never guesses)
+    r_unsup = read(["Impression: normal."], descriptions=["ct abdomen with contrast"], organ="ct_mri_abdomen")
+    assert r_unsup["status"] == "unknown"
+    assert r_unsup.get("category") == "unsupported_procedure"
+
+    # Knee X-ray views check
+    for views_txt, expected_cpt in [("1 view", "73560"), ("2 views", "73560"), ("3 views", "73562"), ("4 views", "73564")]:
+        r = read(["Knee pain. Impression: normal."], descriptions=[f"knee x-ray {views_txt}"], organ="knee_pelvis")
+        assert r["status"] == "coded" and r["cpt"][0]["code"] == expected_cpt
+
+    # Billing payer_plan_required flag present
+    r_cxr = read(["Cough. Impression: normal."], descriptions=["CXR 2V"])
+    assert r_cxr["billing"]["payer_plan_required"] is True
+
+
+def test_non_section_files_excluded():
+    from engine import list_sections
+    from reader import read
+
+    organs = {s["organ"] for s in list_sections()}
+    assert "billing_rules" not in organs
+    assert "coding_metadata" not in organs
+
+    assert read(["Impression: normal."], organ="billing_rules")["status"] == "unknown"
+    assert read(["Impression: normal."], organ="coding_metadata")["status"] == "unknown"
