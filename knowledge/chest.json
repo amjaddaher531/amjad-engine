@@ -1,0 +1,632 @@
+{
+ "cpt_by_views": {
+  "1": "71045",
+  "2": "71046",
+  "3": "71047",
+  "4": "71048"
+ },
+ "symptoms": {
+  "cough": {
+   "code": "R05.9",
+   "ar": "سعال"
+  },
+  "acute_cough": {
+   "code": "R05.1",
+   "ar": "سعال حاد (مكتوب من الطبيب)"
+  },
+  "chronic_cough": {
+   "code": "R05.3",
+   "ar": "سعال مزمن (مكتوب من الطبيب)"
+  },
+  "fever": {
+   "code": "R50.9",
+   "ar": "حرارة"
+  },
+  "shortness_of_breath": {
+   "code": "R06.02",
+   "ar": "ضيق نفس"
+  },
+  "wheezing": {
+   "code": "R06.2",
+   "ar": "صفير"
+  },
+  "chest_pain": {
+   "code": "R07.9",
+   "ar": "ألم صدر"
+  },
+  "hemoptysis": {
+   "code": "R04.2",
+   "ar": "دم مع السعال"
+  },
+  "tb_screening": {
+   "code": "Z11.1",
+   "ar": "فحص تحري السل",
+   "alone": true
+  },
+  "subacute_cough": {
+   "code": "R05.2",
+   "ar": "سعال تحت الحاد"
+  },
+  "pleuritic_pain": {
+   "code": "R07.81",
+   "ar": "ألم جنبي"
+  },
+  "pain_on_breathing": {
+   "code": "R07.1",
+   "ar": "ألم صدر مع التنفس"
+  },
+  "precordial_pain": {
+   "code": "R07.2",
+   "ar": "ألم أمام القلب"
+  },
+  "other_chest_pain": {
+   "code": "R07.89",
+   "ar": "ألم أو ضيق آخر بالصدر"
+  },
+  "hypoxemia": {
+   "code": "R09.02",
+   "ar": "نقص أكسجة"
+  },
+  "orthopnea": {
+   "code": "R06.01",
+   "ar": "ضيق نفس بالاستلقاء"
+  },
+  "stridor": {
+   "code": "R06.1",
+   "ar": "صرير"
+  },
+  "tachypnea": {
+   "code": "R06.82",
+   "ar": "تسرع التنفس"
+  },
+  "tachycardia": {
+   "code": "R00.0",
+   "ar": "تسرع القلب"
+  },
+  "palpitations": {
+   "code": "R00.2",
+   "ar": "خفقان"
+  },
+  "heart_murmur": {
+   "code": "R01.1",
+   "ar": "نفخة قلبية"
+  },
+  "abnormal_sputum": {
+   "code": "R09.3",
+   "ar": "بلغم غير طبيعي"
+  },
+  "night_sweats": {
+   "code": "R61",
+   "ar": "تعرق ليلي"
+  },
+  "weight_loss": {
+   "code": "R63.4",
+   "ar": "نقص وزن"
+  },
+  "fatigue": {
+   "code": "R53.83",
+   "ar": "تعب"
+  },
+  "syncope": {
+   "code": "R55",
+   "ar": "إغماء"
+  },
+  "pre_employment": {
+   "code": "Z02.1",
+   "ar": "فحص ما قبل التوظيف",
+   "alone": true
+  },
+  "preop_respiratory": {
+   "code": "Z01.811",
+   "ar": "فحص تنفسي قبل العملية",
+   "alone": true
+  },
+  "tb_contact": {
+   "code": "Z20.1",
+   "ar": "مخالطة مريض سل",
+   "alone": true
+  }
+ },
+ "organ": "chest",
+ "exam": "(?:chest (?:x-?ray|radiograph)|x-?ray chest|cxr|صورة صدر(?: شعاعية)?|أشعة صدر)",
+ "views": {
+  "pa and lateral": 2,
+  "pa & lateral": 2,
+  "ap and lateral": 2,
+  "pa/lateral": 2,
+  "pa view": 1,
+  "ap view": 1,
+  "ap portable": 1,
+  "pa": 1,
+  "1 view": 1,
+  "one view": 1,
+  "single view": 1,
+  "2 views": 2,
+  "two views": 2,
+  "3 views": 3,
+  "three views": 3,
+  "4 views": 4,
+  "four views": 4,
+  "chest pa and lateral": 2,
+  "two view": 2,
+  "2-view": 2,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2
+ },
+ "synonyms": {
+  "cough": "cough",
+  "coughing": "cough",
+  "acute cough": "acute_cough",
+  "chronic cough": "chronic_cough",
+  "fever": "fever",
+  "shortness of breath": "shortness_of_breath",
+  "sob": "shortness_of_breath",
+  "dyspnea": "shortness_of_breath",
+  "difficulty breathing": "shortness_of_breath",
+  "wheezing": "wheezing",
+  "wheeze": "wheezing",
+  "chest pain": "chest_pain",
+  "hemoptysis": "hemoptysis",
+  "tb screening": "tb_screening",
+  "subacute cough": "subacute_cough",
+  "pleuritic chest pain": "pleuritic_pain",
+  "pleuritic pain": "pleuritic_pain",
+  "pleurodynia": "pleuritic_pain",
+  "chest pain on breathing": "pain_on_breathing",
+  "painful breathing": "pain_on_breathing",
+  "precordial pain": "precordial_pain",
+  "chest wall pain": "other_chest_pain",
+  "chest tightness": "other_chest_pain",
+  "chest discomfort": "other_chest_pain",
+  "hypoxemia": "hypoxemia",
+  "hypoxaemia": "hypoxemia",
+  "low oxygen saturation": "hypoxemia",
+  "desaturation": "hypoxemia",
+  "orthopnea": "orthopnea",
+  "stridor": "stridor",
+  "tachypnea": "tachypnea",
+  "tachycardia": "tachycardia",
+  "palpitations": "palpitations",
+  "heart murmur": "heart_murmur",
+  "cardiac murmur": "heart_murmur",
+  "abnormal sputum": "abnormal_sputum",
+  "purulent sputum": "abnormal_sputum",
+  "night sweats": "night_sweats",
+  "weight loss": "weight_loss",
+  "unintentional weight loss": "weight_loss",
+  "fatigue": "fatigue",
+  "syncope": "syncope",
+  "fainting": "syncope",
+  "pre-employment": "pre_employment",
+  "pre employment screening": "pre_employment",
+  "pre-employment examination": "pre_employment",
+  "pre-employment medical": "pre_employment",
+  "pre-operative assessment": "preop_respiratory",
+  "preoperative assessment": "preop_respiratory",
+  "pre-op": "preop_respiratory",
+  "preop": "preop_respiratory",
+  "pre-anesthesia assessment": "preop_respiratory",
+  "tb contact": "tb_contact",
+  "contact with tuberculosis": "tb_contact",
+  "haemoptysis": "hemoptysis",
+  "breathlessness": "shortness_of_breath",
+  "difficulty in breathing": "shortness_of_breath",
+  "coughing up blood": "hemoptysis",
+  "dry cough": "cough",
+  "productive cough": "cough",
+  "high temperature": "fever",
+  "سعال": "cough",
+  "كحة": "cough",
+  "حمى": "fever",
+  "حرارة": "fever",
+  "ضيق نفس": "shortness_of_breath",
+  "ضيق تنفس": "shortness_of_breath",
+  "ألم صدر": "chest_pain",
+  "ألم بالصدر": "chest_pain",
+  "صفير": "wheezing"
+ },
+ "findings": {
+  "pneumonia": {
+   "code": "J18.9",
+   "terms": [
+    "pneumonia"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "fever",
+    "shortness_of_breath",
+    "subacute_cough"
+   ]
+  },
+  "pleural effusion": {
+   "code": "J90",
+   "terms": [
+    "pleural effusion",
+    "effusion"
+   ],
+   "integral": [
+    "shortness_of_breath"
+   ]
+  },
+  "pneumothorax": {
+   "code": "J93.9",
+   "terms": [
+    "pneumothorax"
+   ],
+   "integral": [
+    "shortness_of_breath",
+    "chest_pain"
+   ]
+  },
+  "atelectasis": {
+   "code": "J98.11",
+   "terms": [
+    "atelectasis"
+   ],
+   "integral": []
+  },
+  "cardiomegaly": {
+   "code": "I51.7",
+   "terms": [
+    "cardiomegaly",
+    "enlarged heart"
+   ],
+   "integral": []
+  },
+  "pulmonary edema": {
+   "code": "J81.1",
+   "terms": [
+    "pulmonary edema"
+   ],
+   "integral": [
+    "shortness_of_breath"
+   ]
+  },
+  "solitary lung nodule": {
+   "code": "R91.1",
+   "terms": [
+    "solitary pulmonary nodule",
+    "lung nodule",
+    "pulmonary nodule"
+   ],
+   "integral": []
+  },
+  "lung opacity": {
+   "code": "R91.8",
+   "terms": [
+    "lung opacity",
+    "opacity",
+    "multiple lung nodules",
+    "pulmonary nodules",
+    "lung mass",
+    "pulmonary mass",
+    "lung opacities"
+   ],
+   "integral": []
+  },
+  "COPD": {
+   "code": "J44.9",
+   "terms": [
+    "copd"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "shortness_of_breath",
+    "wheezing",
+    "subacute_cough"
+   ]
+  },
+  "emphysema": {
+   "code": "J43.9",
+   "terms": [
+    "emphysema"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "shortness_of_breath",
+    "wheezing",
+    "subacute_cough"
+   ]
+  },
+  "bronchitis": {
+   "code": "J40",
+   "terms": [
+    "bronchitis"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "wheezing",
+    "subacute_cough"
+   ]
+  },
+  "lobar pneumonia": {
+   "code": "J18.1",
+   "terms": [
+    "lobar pneumonia"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "fever",
+    "shortness_of_breath",
+    "subacute_cough"
+   ]
+  },
+  "bronchopneumonia": {
+   "code": "J18.0",
+   "terms": [
+    "bronchopneumonia"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "fever",
+    "shortness_of_breath",
+    "subacute_cough"
+   ]
+  },
+  "acute bronchitis": {
+   "code": "J20.9",
+   "terms": [
+    "acute bronchitis"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "subacute_cough",
+    "wheezing"
+   ]
+  },
+  "acute pulmonary edema": {
+   "code": "J81.0",
+   "terms": [
+    "acute pulmonary edema"
+   ],
+   "integral": [
+    "shortness_of_breath",
+    "orthopnea"
+   ]
+  },
+  "tension pneumothorax": {
+   "code": "J93.0",
+   "terms": [
+    "tension pneumothorax"
+   ],
+   "integral": [
+    "shortness_of_breath",
+    "chest_pain"
+   ]
+  },
+  "hemothorax": {
+   "code": "J94.2",
+   "terms": [
+    "hemothorax"
+   ],
+   "integral": []
+  },
+  "empyema": {
+   "code": "J86.9",
+   "terms": [
+    "empyema"
+   ],
+   "integral": []
+  },
+  "lung abscess": {
+   "code": "J85.2",
+   "terms": [
+    "lung abscess"
+   ],
+   "integral": []
+  },
+  "pneumomediastinum": {
+   "code": "J98.2",
+   "terms": [
+    "pneumomediastinum"
+   ],
+   "integral": []
+  },
+  "pulmonary fibrosis": {
+   "code": "J84.10",
+   "terms": [
+    "pulmonary fibrosis",
+    "lung fibrosis"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "subacute_cough",
+    "shortness_of_breath"
+   ]
+  },
+  "interstitial lung disease": {
+   "code": "J84.9",
+   "terms": [
+    "interstitial lung disease"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "subacute_cough",
+    "shortness_of_breath"
+   ]
+  },
+  "bronchiectasis": {
+   "code": "J47.9",
+   "terms": [
+    "bronchiectasis"
+   ],
+   "integral": [
+    "cough",
+    "acute_cough",
+    "chronic_cough",
+    "subacute_cough"
+   ]
+  },
+  "pleural thickening": {
+   "code": "J92.9",
+   "terms": [
+    "pleural thickening",
+    "pleural plaque",
+    "pleural plaques"
+   ],
+   "integral": []
+  },
+  "elevated hemidiaphragm": {
+   "code": "J98.6",
+   "terms": [
+    "elevated hemidiaphragm",
+    "raised hemidiaphragm"
+   ],
+   "integral": []
+  },
+  "hiatal hernia": {
+   "code": "K44.9",
+   "terms": [
+    "hiatal hernia",
+    "hiatus hernia"
+   ],
+   "integral": []
+  },
+  "pericardial effusion": {
+   "code": "I31.39",
+   "terms": [
+    "pericardial effusion"
+   ],
+   "integral": []
+  },
+  "aortic atherosclerosis": {
+   "code": "I70.0",
+   "terms": [
+    "aortic atherosclerosis",
+    "atherosclerotic aorta",
+    "aortic calcification"
+   ],
+   "integral": []
+  },
+  "scoliosis": {
+   "code": "M41.9",
+   "terms": [
+    "scoliosis"
+   ],
+   "integral": []
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "normal chest",
+  "normal chest x-ray",
+  "normal chest radiograph",
+  "unremarkable",
+  "unremarkable chest",
+  "unremarkable study",
+  "clear lungs",
+  "lungs are clear",
+  "both lungs are clear",
+  "clear chest",
+  "no active lung disease",
+  "no active chest disease",
+  "no active disease",
+  "no abnormality detected",
+  "no significant abnormality",
+  "nad",
+  "no acute abnormality",
+  "no acute findings",
+  "no acute finding",
+  "no acute disease",
+  "no acute process",
+  "no acute cardiopulmonary abnormality",
+  "no acute cardiopulmonary findings",
+  "no acute cardiopulmonary disease",
+  "no acute cardiopulmonary process",
+  "no acute intrathoracic abnormality",
+  "طبيعي",
+  "طبيعية",
+  "الصورة طبيعية",
+  "صورة طبيعية"
+ ],
+ "partial_normal": {
+  "heart size is normal": [
+   "cardiomegaly"
+  ],
+  "heart size normal": [
+   "cardiomegaly"
+  ],
+  "normal heart size": [
+   "cardiomegaly"
+  ],
+  "cardiac size is normal": [
+   "cardiomegaly"
+  ],
+  "cardiac silhouette is normal": [
+   "cardiomegaly"
+  ],
+  "normal cardiac silhouette": [
+   "cardiomegaly"
+  ],
+  "cardiothoracic ratio is normal": [
+   "cardiomegaly"
+  ],
+  "mediastinum is normal": [],
+  "normal mediastinum": [],
+  "mediastinal contours are normal": [],
+  "hila are normal": [],
+  "trachea is central": [],
+  "costophrenic angles are clear": [],
+  "costophrenic angles are sharp": [],
+  "bony thorax is intact": [],
+  "visualized bones are intact": [],
+  "bones are unremarkable": [],
+  "soft tissues are unremarkable": []
+ },
+ "negatable": [
+  "consolidation",
+  "focal consolidation",
+  "fracture",
+  "rib fracture",
+  "mass",
+  "lung mass",
+  "lung lesion",
+  "active lung lesion",
+  "infiltrate",
+  "infiltrates",
+  "acute bony abnormality"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "patient complaining of",
+  "patient presents with",
+  "patient presented with",
+  "patient reports",
+  "patient has",
+  "complains of",
+  "complaining of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "clinical indication",
+  "indication",
+  "reason for exam",
+  "clinical history",
+  "symptoms",
+  "complaint",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من"
+ ]
+}

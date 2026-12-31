@@ -1,1 +1,13 @@
-ا
+# Amjad knowledge base
+
+One JSON file per organ. It is the only source the engine reads; `chest_review.csv` is a copy for a coder to check.
+
+Draft: codes are not yet verified against the 2024 code books. CPT codes are owned by the AMA.
+
+- `symptoms`: symptoms and exam reasons (`alone` = never mixed with symptoms)
+- `synonyms`: wording that means a symptom (English and Arabic)
+- `findings`: diagnoses in the report; `integral` symptoms are not coded with them
+- `normal`: the whole study is normal
+- `partial_normal`: one part is normal; the value lists findings it contradicts
+- `negatable`: things a report may deny
+- `lead_ins`: words dropped from the start of a sentence
