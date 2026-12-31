@@ -1,0 +1,21 @@
+organ,modality,file,label_ar,review_status
+chest,xray,chest.json,أشعة صدر,draft_for_coder_review
+hand_wrist,xray,xray_hand_wrist.json,أشعة يد ومعصم,draft_for_coder_review
+foot_ankle,xray,xray_foot_ankle.json,أشعة قدم وكاحل,draft_for_coder_review
+knee_pelvis,xray,xray_knee_pelvis.json,أشعة ركبة وحوض,draft_for_coder_review
+spine,xray,xray_spine.json,أشعة عمود فقري,draft_for_coder_review
+abdomen,xray,xray_abdomen.json,أشعة بطن,draft_for_coder_review
+us_abdomen,ultrasound,us_abdomen.json,سونار بطن,draft_for_coder_review
+us_pelvis,ultrasound,us_pelvis.json,سونار حوض,draft_for_coder_review
+us_thyroid,ultrasound,us_thyroid.json,سونار غدة درقية,draft_for_coder_review
+us_breast,ultrasound,us_breast.json,سونار ثدي,draft_for_coder_review
+us_doppler,ultrasound,us_doppler.json,سونار دوبلر,draft_for_coder_review
+ct_mri_head,ct_mri,ct_mri_head.json,أشعة مقطعية ورنين رأس,draft_for_coder_review
+ct_mri_chest,ct_mri,ct_mri_chest.json,أشعة مقطعية ورنين صدر,draft_for_coder_review
+ct_mri_abdomen,ct_mri,ct_mri_abdomen.json,أشعة مقطعية ورنين بطن,draft_for_coder_review
+ct_mri_spine,ct_mri,ct_mri_spine.json,أشعة مقطعية ورنين عمود فقري,draft_for_coder_review
+ct_mri_joints,ct_mri,ct_mri_joints.json,أشعة مقطعية ورنين مفاصل,draft_for_coder_review
+mammogram,mammography,mammogram.json,ماموغرام,draft_for_coder_review
+dexa,bone_densitometry,dexa.json,فحص كثافة العظام DEXA,draft_for_coder_review
+cardiology,cardiology,cardiology_heart.json,قلب (ECG، إيكو، اختبار الجهد، هولتر),draft_for_coder_review
+clinic_general,clinic,clinic_general.json,عيادات طب عام (كشفيات، تحاليل، حقن، تشخيصات),draft_for_coder_review

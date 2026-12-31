@@ -1,0 +1,146 @@
+{
+  "version": "1.6",
+  "default_organ": "chest",
+  "sections": {
+    "chest": {
+      "file": "chest.json",
+      "modality": "xray",
+      "label_en": "Chest X-Ray",
+      "label_ar": "أشعة صدر",
+      "enabled": true
+    },
+    "hand_wrist": {
+      "file": "xray_hand_wrist.json",
+      "modality": "xray",
+      "label_en": "Hand & Wrist X-Ray",
+      "label_ar": "أشعة يد ومعصم",
+      "enabled": true
+    },
+    "foot_ankle": {
+      "file": "xray_foot_ankle.json",
+      "modality": "xray",
+      "label_en": "Foot & Ankle X-Ray",
+      "label_ar": "أشعة قدم وكاحل",
+      "enabled": true
+    },
+    "knee_pelvis": {
+      "file": "xray_knee_pelvis.json",
+      "modality": "xray",
+      "label_en": "Knee & Pelvis X-Ray",
+      "label_ar": "أشعة ركبة وحوض",
+      "enabled": true
+    },
+    "spine": {
+      "file": "xray_spine.json",
+      "modality": "xray",
+      "label_en": "Spine X-Ray",
+      "label_ar": "أشعة عمود فقري",
+      "enabled": true
+    },
+    "abdomen": {
+      "file": "xray_abdomen.json",
+      "modality": "xray",
+      "label_en": "Abdomen X-Ray",
+      "label_ar": "أشعة بطن",
+      "enabled": true
+    },
+    "us_abdomen": {
+      "file": "us_abdomen.json",
+      "modality": "ultrasound",
+      "label_en": "Abdominal Ultrasound",
+      "label_ar": "سونار بطن",
+      "enabled": true
+    },
+    "us_pelvis": {
+      "file": "us_pelvis.json",
+      "modality": "ultrasound",
+      "label_en": "Pelvic Ultrasound",
+      "label_ar": "سونار حوض",
+      "enabled": true
+    },
+    "us_thyroid": {
+      "file": "us_thyroid.json",
+      "modality": "ultrasound",
+      "label_en": "Thyroid Ultrasound",
+      "label_ar": "سونار غدة درقية",
+      "enabled": true
+    },
+    "us_breast": {
+      "file": "us_breast.json",
+      "modality": "ultrasound",
+      "label_en": "Breast Ultrasound",
+      "label_ar": "سونار ثدي",
+      "enabled": true
+    },
+    "us_doppler": {
+      "file": "us_doppler.json",
+      "modality": "ultrasound",
+      "label_en": "Doppler Ultrasound",
+      "label_ar": "سونار دوبلر",
+      "enabled": true
+    },
+    "ct_mri_head": {
+      "file": "ct_mri_head.json",
+      "modality": "ct_mri",
+      "label_en": "Head CT / MRI",
+      "label_ar": "أشعة مقطعية ورنين رأس",
+      "enabled": true
+    },
+    "ct_mri_chest": {
+      "file": "ct_mri_chest.json",
+      "modality": "ct_mri",
+      "label_en": "Chest CT / MRI",
+      "label_ar": "أشعة مقطعية ورنين صدر",
+      "enabled": true
+    },
+    "ct_mri_abdomen": {
+      "file": "ct_mri_abdomen.json",
+      "modality": "ct_mri",
+      "label_en": "Abdomen CT / MRI",
+      "label_ar": "أشعة مقطعية ورنين بطن",
+      "enabled": true
+    },
+    "ct_mri_spine": {
+      "file": "ct_mri_spine.json",
+      "modality": "ct_mri",
+      "label_en": "Spine CT / MRI",
+      "label_ar": "أشعة مقطعية ورنين عمود فقري",
+      "enabled": true
+    },
+    "ct_mri_joints": {
+      "file": "ct_mri_joints.json",
+      "modality": "ct_mri",
+      "label_en": "Joints CT / MRI",
+      "label_ar": "أشعة مقطعية ورنين مفاصل",
+      "enabled": true
+    },
+    "mammogram": {
+      "file": "mammogram.json",
+      "modality": "mammography",
+      "label_en": "Mammography",
+      "label_ar": "ماموغرام",
+      "enabled": true
+    },
+    "dexa": {
+      "file": "dexa.json",
+      "modality": "bone_densitometry",
+      "label_en": "DEXA Scan",
+      "label_ar": "فحص كثافة العظام DEXA",
+      "enabled": true
+    },
+    "cardiology": {
+      "file": "cardiology_heart.json",
+      "modality": "cardiology",
+      "label_en": "Cardiology (ECG, Echo, Stress, Holter)",
+      "label_ar": "قلب (ECG، إيكو، اختبار الجهد، هولتر)",
+      "enabled": true
+    },
+    "clinic_general": {
+      "file": "clinic_general.json",
+      "modality": "clinic",
+      "label_en": "General Clinic (Visits, Labs, Injections, Diagnoses)",
+      "label_ar": "عيادات طب عام (كشفيات، تحاليل، حقن، تشخيصات)",
+      "enabled": true
+    }
+  }
+}

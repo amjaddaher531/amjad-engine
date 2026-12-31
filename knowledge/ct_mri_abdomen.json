@@ -1,0 +1,85 @@
+{
+  "organ": "ct_mri_abdomen",
+  "cpt_by_views": {
+    "1": "74150",
+    "2": "74160",
+    "3": "74170",
+    "4": "74181"
+  },
+  "symptoms": {
+    "abdominal_pain": {
+      "code": "R10.9",
+      "ar": "ألم بطن"
+    },
+    "hematuria": {
+      "code": "R31.9",
+      "ar": "دم في البول"
+    }
+  },
+  "exam": "(?:abdomen|abdominal) (?:ct|mri)|ct abdomen|mri abdomen|أشعة مقطعية بطن|رنين بطن",
+  "aliases": [
+    "ct abdomen",
+    "abdomen ct",
+    "mri abdomen",
+    "أشعة مقطعية بطن",
+    "رنين بطن"
+  ],
+  "views": {
+    "ct without contrast": 1,
+    "ct with contrast": 2,
+    "ct with and without": 3,
+    "mri abdomen": 4
+  },
+  "procedure_descriptions": {
+    "mri abdomen": 4
+  },
+  "synonyms": {
+    "abdominal pain": "abdominal_pain",
+    "ألم بطن": "abdominal_pain",
+    "hematuria": "hematuria"
+  },
+  "findings": {
+    "appendicitis": {
+      "code": "K37",
+      "terms": [
+        "appendicitis",
+        "التهاب الزائدة"
+      ],
+      "integral": [
+        "abdominal_pain"
+      ]
+    },
+    "liver_lesion": {
+      "code": "R93.2",
+      "terms": [
+        "hepatic lesion",
+        "آفة كبدية"
+      ],
+      "integral": []
+    }
+  },
+  "normal": [
+    "normal",
+    "normal study",
+    "unremarkable",
+    "no acute abnormality",
+    "طبيعي",
+    "سليم"
+  ],
+  "partial_normal": {},
+  "negatable": [
+    "appendicitis",
+    "stones",
+    "mass",
+    "التهاب"
+  ],
+  "lead_ins": [
+    "complains of",
+    "indication",
+    "clinical history",
+    "الشكوى",
+    "الأعراض",
+    "يشكو من"
+  ],
+  "review_status": "draft_for_coder_review"
+}

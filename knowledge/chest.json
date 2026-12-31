@@ -151,7 +151,16 @@
   "two view": 2,
   "2-view": 2,
   "وضعية واحدة": 1,
-  "وضعيتين": 2
+  "وضعيتين": 2,
+  "1v": 1,
+  "2v": 2,
+  "3v": 3,
+  "4v": 4,
+  "pa/lat": 2,
+  "pa & lat": 2,
+  "ap/lat": 2,
+  "ثلاث وضعيات": 3,
+  "أربع وضعيات": 4
  },
  "synonyms": {
   "cough": "cough",
@@ -628,5 +637,47 @@
   "الشكوى",
   "يشكو من",
   "تشكو من"
- ]
+ ],
+ "aliases": [
+  "chest",
+  "cxr",
+  "chest x-ray",
+  "chest xray",
+  "chest radiograph",
+  "xr chest",
+  "chest pa/lat",
+  "chest pa & lat",
+  "أشعة صدر",
+  "صورة صدر",
+  "تصوير الصدر",
+  "أشعة الصدر السينية"
+ ],
+ "procedure_descriptions": {
+  "chest x-ray 1 view": 1,
+  "chest x-ray single view": 1,
+  "cxr 1 view": 1,
+  "cxr 1v": 1,
+  "xr chest 1 view": 1,
+  "chest pa view": 1,
+  "chest ap view": 1,
+  "أشعة صدر وضعية واحدة": 1,
+  "صورة صدر وضعية واحدة": 1,
+  "chest x-ray 2 views": 2,
+  "chest x-ray two views": 2,
+  "cxr 2 views": 2,
+  "cxr 2v": 2,
+  "xr chest 2 views": 2,
+  "pa and lateral chest": 2,
+  "chest pa and lateral": 2,
+  "chest pa/lateral": 2,
+  "chest pa/lat": 2,
+  "أشعة صدر وضعيتين": 2,
+  "صورة صدر وضعيتين": 2,
+  "chest x-ray 3 views": 3,
+  "cxr 3 views": 3,
+  "cxr 3v": 3,
+  "chest x-ray 4 views": 4,
+  "cxr 4 views": 4,
+  "cxr 4v": 4
+ }
 }

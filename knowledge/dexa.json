@@ -1,0 +1,90 @@
+{
+  "organ": "dexa",
+  "cpt_by_views": {
+    "1": "77080",
+    "2": "77081",
+    "3": "77080"
+  },
+  "symptoms": {
+    "osteoporosis_screening": {
+      "code": "Z13.820",
+      "ar": "تحري هشاشة العظام",
+      "alone": true
+    },
+    "bone_pain": {
+      "code": "M89.8X9",
+      "ar": "ألم عظام"
+    }
+  },
+  "exam": "(?:dexa|dxa|bone density|bone densitometry)|ديكسا|كثافة العظام",
+  "aliases": [
+    "dexa",
+    "dxa",
+    "bone density",
+    "dexa scan",
+    "فحص كثافة العظام",
+    "ديكسا"
+  ],
+  "views": {
+    "axial": 1,
+    "appendicular": 2,
+    "screening": 1,
+    "diagnostic": 1,
+    "تحري": 1,
+    "تشخيصي": 1
+  },
+  "procedure_descriptions": {
+    "dexa scan": 1,
+    "bone density": 1,
+    "dexa screening": 1,
+    "dexa diagnostic": 1,
+    "فحص كثافة العظام": 1
+  },
+  "synonyms": {
+    "screening": "osteoporosis_screening",
+    "bone pain": "bone_pain",
+    "تحري هشاشة": "osteoporosis_screening"
+  },
+  "findings": {
+    "osteopenia": {
+      "code": "M85.80",
+      "terms": [
+        "osteopenia",
+        "low bone mass",
+        "نقص كثافة العظام"
+      ],
+      "integral": [
+        "bone_pain"
+      ]
+    },
+    "osteoporosis": {
+      "code": "M81.0",
+      "terms": [
+        "osteoporosis",
+        "هشاشة العظام"
+      ],
+      "integral": []
+    }
+  },
+  "normal": [
+    "normal",
+    "normal bone density",
+    "طبيعي",
+    "كثافة طبيعية"
+  ],
+  "partial_normal": {},
+  "negatable": [
+    "osteoporosis",
+    "fracture",
+    "هشاشة"
+  ],
+  "lead_ins": [
+    "complains of",
+    "indication",
+    "clinical history",
+    "الشكوى",
+    "الأعراض",
+    "يشكو من"
+  ],
+  "review_status": "draft_for_coder_review"
+}

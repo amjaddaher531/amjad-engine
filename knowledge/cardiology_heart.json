@@ -1,0 +1,130 @@
+{
+  "organ": "cardiology",
+  "cpt_by_views": {
+    "1": "93000",
+    "2": "93306",
+    "3": "93015",
+    "4": "93224"
+  },
+  "symptoms": {
+    "chest_pain": {
+      "code": "R07.9",
+      "ar": "ألم صدر"
+    },
+    "palpitations": {
+      "code": "R00.2",
+      "ar": "خفقان"
+    },
+    "syncope": {
+      "code": "R55",
+      "ar": "إغماء"
+    },
+    "dyspnea": {
+      "code": "R06.02",
+      "ar": "ضيق نفس"
+    }
+  },
+  "exam": "(?:ecg|ekg|electrocardiogram|echo|echocardiogram|stress test|holter)|تخطيط قلب|إيكو|اختبار الجهد|هولتر",
+  "aliases": [
+    "ecg",
+    "ekg",
+    "echo",
+    "echocardiogram",
+    "stress test",
+    "holter",
+    "تخطيط قلب",
+    "إيكو قلب",
+    "اختبار الجهد",
+    "هولتر"
+  ],
+  "views": {
+    "ecg": 1,
+    "echo": 2,
+    "stress": 3,
+    "holter": 4,
+    "تخطيط": 1,
+    "إيكو": 2,
+    "جهد": 3,
+    "هولتر": 4
+  },
+  "procedure_descriptions": {
+    "ecg": 1,
+    "12-lead ecg": 1,
+    "تخطيط قلب": 1,
+    "echo": 2,
+    "transthoracic echo": 2,
+    "إيكو قلب": 2,
+    "stress test": 3,
+    "exercise stress test": 3,
+    "اختبار الجهد": 3,
+    "holter": 4,
+    "holter monitor": 4,
+    "هولتر": 4
+  },
+  "synonyms": {
+    "chest pain": "chest_pain",
+    "palpitations": "palpitations",
+    "syncope": "syncope",
+    "shortness of breath": "dyspnea",
+    "ألم صدر": "chest_pain",
+    "خفقان": "palpitations"
+  },
+  "findings": {
+    "afib": {
+      "code": "I48.91",
+      "terms": [
+        "atrial fibrillation",
+        "afib",
+        "رجفان أذيني"
+      ],
+      "integral": [
+        "palpitations"
+      ]
+    },
+    "ischemia": {
+      "code": "I25.9",
+      "terms": [
+        "myocardial ischemia",
+        "ischemia",
+        "نقص تروية قلبية"
+      ],
+      "integral": [
+        "chest_pain"
+      ]
+    },
+    "heart_failure": {
+      "code": "I50.9",
+      "terms": [
+        "heart failure",
+        "هبوط قلب"
+      ],
+      "integral": [
+        "dyspnea"
+      ]
+    }
+  },
+  "normal": [
+    "normal",
+    "normal sinus rhythm",
+    "normal echo",
+    "طبيعي",
+    "تخطيط طبيعي"
+  ],
+  "partial_normal": {},
+  "negatable": [
+    "ischemia",
+    "arrhythmia",
+    "afib",
+    "murmur",
+    "رجفان"
+  ],
+  "lead_ins": [
+    "complains of",
+    "indication",
+    "clinical history",
+    "الشكوى",
+    "الأعراض",
+    "يشكو من"
+  ],
+  "review_status": "draft_for_coder_review"
+}

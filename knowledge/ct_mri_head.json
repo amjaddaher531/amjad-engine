@@ -1,0 +1,94 @@
+{
+  "organ": "ct_mri_head",
+  "cpt_by_views": {
+    "1": "70450",
+    "2": "70460",
+    "3": "70551",
+    "4": "70552"
+  },
+  "symptoms": {
+    "headache": {
+      "code": "R51.9",
+      "ar": "صداع"
+    },
+    "dizziness": {
+      "code": "R42",
+      "ar": "دوخة"
+    }
+  },
+  "exam": "(?:head|brain) (?:ct|mri)|ct head|mri brain|رنين مغناطيسي (?:للدماغ|للرأس)|أشعة مقطعية (?:للدماغ|للرأس)",
+  "aliases": [
+    "ct head",
+    "mri brain",
+    "head ct",
+    "brain mri",
+    "أشعة مقطعية رأس",
+    "رنين مغناطيسي دماغ"
+  ],
+  "views": {
+    "ct without contrast": 1,
+    "ct with contrast": 2,
+    "mri without contrast": 3,
+    "mri with contrast": 4,
+    "1 view": 1,
+    "2 views": 2
+  },
+  "procedure_descriptions": {
+    "ct head without contrast": 1,
+    "mri brain without contrast": 3,
+    "mri brain with contrast": 4,
+    "رنين مغناطيسي دماغ": 3
+  },
+  "synonyms": {
+    "headache": "headache",
+    "صداع": "headache",
+    "dizziness": "dizziness",
+    "دوخة": "dizziness"
+  },
+  "findings": {
+    "stroke": {
+      "code": "I63.9",
+      "terms": [
+        "infarct",
+        "ischemic stroke",
+        "جلطة دماغية"
+      ],
+      "integral": [
+        "headache"
+      ]
+    },
+    "hemorrhage": {
+      "code": "I62.9",
+      "terms": [
+        "intracranial hemorrhage",
+        "bleed",
+        "نزيف دماغي"
+      ],
+      "integral": []
+    }
+  },
+  "normal": [
+    "normal",
+    "normal study",
+    "unremarkable",
+    "no acute abnormality",
+    "طبيعي",
+    "سليم"
+  ],
+  "partial_normal": {},
+  "negatable": [
+    "hemorrhage",
+    "mass",
+    "infarct",
+    "نزيف"
+  ],
+  "lead_ins": [
+    "complains of",
+    "indication",
+    "clinical history",
+    "الشكوى",
+    "الأعراض",
+    "يشكو من"
+  ],
+  "review_status": "draft_for_coder_review"
+}

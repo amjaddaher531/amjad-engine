@@ -1,0 +1,88 @@
+{
+  "organ": "us_breast",
+  "cpt_by_views": {
+    "1": "76642",
+    "2": "76641",
+    "3": "76641"
+  },
+  "symptoms": {
+    "breast_lump": {
+      "code": "N63.0",
+      "ar": "كتلة بالثدي"
+    },
+    "breast_pain": {
+      "code": "N64.4",
+      "ar": "ألم بالثدي"
+    }
+  },
+  "exam": "breast (?:ultrasound|us|sonogram)|us breast|سونار ثدي",
+  "aliases": [
+    "breast ultrasound",
+    "breast us",
+    "us breast",
+    "سونار ثدي",
+    "أشعة تلفزيونية للثدي"
+  ],
+  "views": {
+    "unilateral": 1,
+    "bilateral": 2,
+    "1 view": 1,
+    "2 views": 2,
+    "جهة واحدة": 1,
+    "جهتين": 2
+  },
+  "procedure_descriptions": {
+    "breast ultrasound complete": 2,
+    "breast ultrasound limited": 1
+  },
+  "synonyms": {
+    "breast lump": "breast_lump",
+    "mastodynia": "breast_pain",
+    "ألم ثدي": "breast_pain",
+    "كتلة ثدي": "breast_lump"
+  },
+  "findings": {
+    "breast_cyst": {
+      "code": "N63.0",
+      "terms": [
+        "breast cyst",
+        "كيس بالثدي"
+      ],
+      "integral": [
+        "breast_lump"
+      ]
+    },
+    "fibroadenoma": {
+      "code": "D24.9",
+      "terms": [
+        "fibroadenoma",
+        "ورم ليفي حميد"
+      ],
+      "integral": []
+    }
+  },
+  "normal": [
+    "normal",
+    "normal study",
+    "unremarkable",
+    "طبيعي",
+    "سليم",
+    "الصورة طبيعية"
+  ],
+  "partial_normal": {},
+  "negatable": [
+    "mass",
+    "cyst",
+    "suspicious lesion",
+    "كتلة"
+  ],
+  "lead_ins": [
+    "complains of",
+    "indication",
+    "clinical history",
+    "الشكوى",
+    "الأعراض",
+    "يشكو من"
+  ],
+  "review_status": "draft_for_coder_review"
+}
