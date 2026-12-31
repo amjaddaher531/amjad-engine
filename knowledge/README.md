@@ -11,3 +11,6 @@ Draft: codes are not yet verified against the 2024 code books. CPT codes are own
 - `partial_normal`: one part is normal; the value lists findings it contradicts
 - `negatable`: things a report may deny
 - `lead_ins`: words dropped from the start of a sentence
+
+## Wording rules
+`knowledge/phrases.json` maps different wordings to one form (add new ones there, then a test). "consistent with / compatible with" count as uncertain.

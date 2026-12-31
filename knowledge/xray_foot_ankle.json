@@ -1,124 +1,134 @@
 {
-  "organ": "foot_ankle",
-  "cpt_by_views": {
-    "1": "73620",
+ "organ": "foot_ankle",
+ "cpt_by_views": {
+  "1": "73620",
+  "2": "73600",
+  "3": "73630",
+  "4": "73610"
+ },
+ "symptoms": {
+  "foot_pain": {
+   "code": "M79.673",
+   "ar": "ألم في القدم"
+  },
+  "ankle_pain": {
+   "code": "M25.579",
+   "ar": "ألم في الكاحل"
+  },
+  "ankle_swelling": {
+   "code": "R60.0",
+   "ar": "تورم الكاحل"
+  }
+ },
+ "exam": "(?:foot|ankle)(?: and (?:foot|ankle))? (?:x-?ray|radiograph)|xr (?:foot|ankle)|أشعة (?:قدم|كاحل)(?: و(?:كاحل|قدم))?",
+ "aliases": [
+  "foot x-ray",
+  "ankle x-ray",
+  "foot and ankle",
+  "xr foot",
+  "xr ankle",
+  "أشعة قدم",
+  "أشعة كاحل",
+  "أشعة قدم وكاحل"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "ap and lateral": 2,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3
+ },
+ "procedure_descriptions": {
+  "ankle x-ray 3 views": 3,
+  "foot x-ray 3 views": 3,
+  "أشعة قدم وكاحل ثلاث وضعيات": 3
+ },
+ "synonyms": {
+  "foot pain": "foot_pain",
+  "ألم قدم": "foot_pain",
+  "ألم في القدم": "foot_pain",
+  "ankle pain": "ankle_pain",
+  "ألم كاحل": "ankle_pain",
+  "ألم في الكاحل": "ankle_pain",
+  "swelling": "ankle_swelling",
+  "تورم": "ankle_swelling"
+ },
+ "findings": {
+  "ankle_fracture": {
+   "code": "S82.899A",
+   "terms": [
+    "ankle fracture",
+    "malleolar fracture",
+    "كسر كاحل"
+   ],
+   "integral": [
+    "ankle_pain"
+   ]
+  },
+  "foot_fracture": {
+   "code": "S92.309A",
+   "terms": [
+    "foot fracture",
+    "metatarsal fracture",
+    "كسر قدم"
+   ],
+   "integral": [
+    "foot_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "fracture",
+  "dislocation",
+  "كسر",
+  "خلع"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من"
+ ],
+ "review_status": "draft_for_coder_review",
+ "cpt_by_part": {
+  "ankle": {
+   "match": "ankle|كاحل",
+   "views": {
     "2": "73600",
-    "3": "73630",
+    "3": "73610",
     "4": "73610"
+   }
   },
-  "symptoms": {
-    "foot_pain": {
-      "code": "M79.671",
-      "ar": "ألم في القدم"
-    },
-    "ankle_pain": {
-      "code": "M25.571",
-      "ar": "ألم في الكاحل"
-    },
-    "ankle_swelling": {
-      "code": "R60.0",
-      "ar": "تورم الكاحل"
-    }
-  },
-  "exam": "(?:foot|ankle)(?: and (?:foot|ankle))? (?:x-?ray|radiograph)|xr (?:foot|ankle)|أشعة (?:قدم|كاحل)(?: و(?:كاحل|قدم))?",
-  "aliases": [
-    "foot x-ray",
-    "ankle x-ray",
-    "foot and ankle",
-    "xr foot",
-    "xr ankle",
-    "أشعة قدم",
-    "أشعة كاحل",
-    "أشعة قدم وكاحل"
-  ],
-  "views": {
-    "1 view": 1,
-    "2 views": 2,
-    "3 views": 3,
-    "4 views": 4,
-    "ap and lateral": 2,
-    "وضعية واحدة": 1,
-    "وضعيتين": 2,
-    "ثلاث وضعيات": 3
-  },
-  "procedure_descriptions": {
-    "ankle x-ray 3 views": 3,
-    "foot x-ray 3 views": 3,
-    "أشعة قدم وكاحل ثلاث وضعيات": 3
-  },
-  "synonyms": {
-    "foot pain": "foot_pain",
-    "ألم قدم": "foot_pain",
-    "ألم في القدم": "foot_pain",
-    "ankle pain": "ankle_pain",
-    "ألم كاحل": "ankle_pain",
-    "ألم في الكاحل": "ankle_pain",
-    "swelling": "ankle_swelling",
-    "تورم": "ankle_swelling"
-  },
-  "findings": {
-    "ankle_fracture": {
-      "code": "S82.899A",
-      "terms": [
-        "ankle fracture",
-        "malleolar fracture",
-        "كسر كاحل"
-      ],
-      "integral": [
-        "ankle_pain"
-      ]
-    },
-    "foot_fracture": {
-      "code": "S92.309A",
-      "terms": [
-        "foot fracture",
-        "metatarsal fracture",
-        "كسر قدم"
-      ],
-      "integral": [
-        "foot_pain"
-      ]
-    }
-  },
-  "normal": [
-    "normal",
-    "normal study",
-    "normal examination",
-    "unremarkable",
-    "no acute osseous abnormality",
-    "no acute fracture",
-    "طبيعي",
-    "سليم",
-    "الصورة طبيعية"
-  ],
-  "partial_normal": {},
-  "negatable": [
-    "fracture",
-    "dislocation",
-    "كسر",
-    "خلع"
-  ],
-  "lead_ins": [
-    "patient complains of",
-    "complains of",
-    "presented with",
-    "presents with",
-    "c/o",
-    "indication",
-    "clinical history",
-    "trauma",
-    "الأعراض",
-    "الشكوى",
-    "يشكو من",
-    "تشكو من",
-    "مريض يراجع بسبب",
-    "مريضة تراجع بسبب",
-    "يراجع بسبب",
-    "تراجع بسبب",
-    "يعاني من",
-    "تعاني من",
-    "السبب",
-    "التشخيص المبدئي"
-  ],
-  "review_status": "draft_for_coder_review"
+  "foot": {
+   "match": "\\bfoot\\b|قدم",
+   "views": {
+    "2": "73620",
+    "3": "73630",
+    "4": "73630"
+   }
+  }
+ }
 }
