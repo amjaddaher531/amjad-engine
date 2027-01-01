@@ -1,5 +1,7 @@
 """Reads short report sentences using a section knowledge file. A sentence it does not know means 'unknown'."""
+import json
 import re
+from pathlib import Path
 from engine import COUGHS, DATA, detect_section, evaluate_billing, get_section, unknown
 from phrases import fold, fold_section, rewrite
 
@@ -8,6 +10,22 @@ MODIFIER = (r"(?:(?:a|an|the|mild|moderate|severe|small|large|minimal|right|left
             r"lobe|zone|sided) )*")
 PLACE = r"(?: (?:in|of|at) the (?:right|left|both)(?: (?:upper|middle|lower))?(?: (?:lobe|lung|lungs|zone|base))?)?"
 IGNORE = re.compile(r"^(?:patient|name|age|sex|gender|dob|mrn|file no|date) ?:")
+
+
+LATERALITY = json.loads((Path(__file__).parent / "knowledge" / "laterality.json").read_text(encoding="utf-8"))
+SIDES = {
+    "right": re.compile(fold(r"(?<!\w)(?:right|rt|اليمنى|اليمين|الأيمن)(?!\w)")),
+    "left": re.compile(fold(r"(?<!\w)(?:left|lt|اليسرى|اليسار|الأيسر)(?!\w)")),
+    "bilateral": re.compile(fold(r"(?<!\w)(?:bilateral|both|الجهتين|الطرفين)(?!\w)")),
+}
+SIDE_WORDS = re.compile(fold(r"(?<!\w)(?:right|left|rt|lt|bilateral|both|اليمنى|اليسرى|اليمين|اليسار|الأيمن|الأيسر) ?"))
+# pairs that ICD-10-CM codes with one combination code or that exclude each other: a coder decides
+NEEDS_CODER = [{"K80", "K81"}, {"N20", "N13"}, {"I10", "I50"}, {"M47", "M51"}]
+LIMBS = {"hand_wrist", "foot_ankle", "knee_pelvis", "elbow", "shoulder", "hip", "forearm", "humerus", "tib_fib", "femur"}
+
+
+def sides_in(text: str) -> set:
+    return {side for side, pattern in SIDES.items() if pattern.search(text)}
 
 
 def alt(words):
@@ -71,7 +89,9 @@ def _match_procedure_description(desc: str, ctx: dict) -> int | None:
     return found.pop() if matched and len(found) == 1 and not rest else None
 
 
-def read(texts, codes=(), descriptions=(), organ=None):
+def read(texts, codes=(), descriptions=(), organ=None, encounter="initial"):
+    if encounter not in ("initial", "subsequent"):
+        return unknown("encounter must be initial or subsequent")
     texts = [fold(t) for t in texts]
     descriptions = [fold(d) for d in descriptions]
     target_organ = organ
@@ -96,17 +116,21 @@ def read(texts, codes=(), descriptions=(), organ=None):
             line = " ".join(line.split())
             line = ctx["title_re"].sub(lambda m: m.group(1) + "\n", line)
             for piece in ctx["heading_re"].sub("\n", line).split("\n"):
-                yield rewrite(piece)
+                yield piece, rewrite(piece)
 
     def symptom_list(part):
         part = ctx["lead_in_re"].sub("", part)
         part = re.sub(r"^history of (?=.* (?:for|x|since) ?\d+ ?(?:days?|weeks?|months?|d|w)$)", "", part)
         part = re.sub(r" (?:for|x|since) ?\d+ ?(?:days?|weeks?|months?|d|w)$", "", part)
         words = [w for w in re.split(fold(r" ?(?:,|،| and |&|\+) ?| و ?(?=(?:حمى|حرارة|سخونة|كحة|سعال|ضيق|ألم|وجع|صفير))"), part) if w]
+        words = [w if w in sec["synonyms"] else SIDE_WORDS.sub("", w).strip() for w in words]
         return [sec["synonyms"][w] for w in words] if words and all(w in sec["synonyms"] for w in words) else None
 
     views, symptoms, denied, sure, unsure, normal = set(), [], set(), [], [], False
     partial = set()
+    item_sides, exam_sides = {}, set()
+    for desc in descriptions:
+        exam_sides |= sides_in(desc)
 
     for desc in descriptions:
         matched_views = _match_procedure_description(desc, ctx)
@@ -117,10 +141,13 @@ def read(texts, codes=(), descriptions=(), organ=None):
         views.add(matched_views)
 
     for text in texts:
-        for part in sentences(text):
+        for raw, part in sentences(text):
+            side = sides_in(raw)
             if not part or IGNORE.match(part):
                 continue
-            if m := ctx["exam_re"].match(part):
+            m = ctx["exam_re"].match(part) or ctx["exam_re"].match(SIDE_WORDS.sub("", part).strip())
+            if m:
+                exam_sides |= side
                 v = m.group("a") or m.group("b")
                 if v:
                     views.add(views_map[v])
@@ -146,11 +173,16 @@ def read(texts, codes=(), descriptions=(), organ=None):
             if m := ctx["finding_re"].match(body):
                 name = terms[m.group("term")]
                 (unsure if m.group("pre") or m.group("post") else sure).append(name)
+                item_sides.setdefault(name, set()).update(side)
                 continue
             found = symptom_list(part) if body == part else None
             if found is None:
                 return unknown(f"sentence not understood: {part}")
+            if {"right", "left"} <= side and len(found) > 1:
+                return unknown("two sides and several complaints in one sentence")
             symptoms += found
+            for name in found:
+                item_sides.setdefault(name, set()).update(side)
 
     symptoms, sure = list(dict.fromkeys(symptoms)), list(dict.fromkeys(sure))
     if {sec["synonyms"].get(w) for w in denied} & set(symptoms) or {terms.get(w) for w in denied} & set(sure):
@@ -161,8 +193,13 @@ def read(texts, codes=(), descriptions=(), organ=None):
         return unknown("number of views missing or conflicting")
     if not (normal or sure or unsure):
         return unknown("no impression")
-    if len(sure) > 1 or (normal and sure):
-        return unknown("more than one finding, or normal and abnormal together")
+    if normal and sure:
+        return unknown("normal and abnormal together")
+    if len({sec["findings"][n]["code"][:3] for n in sure}) != len(sure):
+        return unknown("two findings in the same code category")
+    categories = {sec["findings"][n]["code"][:3] for n in sure}
+    if any(pair <= categories for pair in NEEDS_CODER):
+        return unknown("these findings need a combination code: needs a coder")
     if sec.get("organ") == "chest" and len(COUGHS & set(symptoms)) > 1:
         return unknown("more than one type of cough")
     alone = [s for s in symptoms if sec["symptoms"][s].get("alone")]
@@ -180,24 +217,44 @@ def read(texts, codes=(), descriptions=(), organ=None):
         return unknown("no procedure code for this body part and number of views")
     if len(codes) > 1 or any(c != cpt for c in codes):
         return unknown("procedure code does not match the number of views")
-    icd, keep = [], symptoms
-    if sure:
-        f = sec["findings"][sure[0]]
-        icd.append({"code": f["code"], "reason": sure[0]})
-        keep = [s for s in symptoms if s not in f["integral"]]
-    icd += [{"code": sec["symptoms"][s]["code"], "reason": s} for s in keep]
+    items = [(n, sec["findings"][n]["code"]) for n in sure]
+    integral = {s for n in sure for s in sec["findings"][n]["integral"]}
+    items += [(s, sec["symptoms"][s]["code"]) for s in symptoms if s not in integral]
+    icd = []
+    for name, code in items:
+        table = LATERALITY.get(code)
+        codes_for_item = [code]
+        if table:
+            own = item_sides.get(name, set())
+            if own and exam_sides and "bilateral" not in exam_sides and not own <= exam_sides:
+                return unknown("side in the text differs from the side of the exam")
+            side = own or exam_sides
+            if "bilateral" in side or {"right", "left"} <= side:
+                codes_for_item = [table["bilateral"]] if "bilateral" in table else [table["right"], table["left"]]
+            elif side:
+                codes_for_item = [table[side.pop() if len(side) > 1 else next(iter(side))]]
+        for c in codes_for_item:
+            if encounter == "subsequent" and c.startswith("S") and c.endswith("A"):
+                c = c[:-1] + "D"
+            icd.append({"code": c, "reason": name})
     if not icd:
         return unknown("nothing to code")
+    billing = evaluate_billing(sec, v, normal and not unsure, unsure, sure[0] if sure else None)
+    if len(sure) > 1:
+        billing["denial_flags"].append("multiple_findings_review")
+    if sec.get("organ") in LIMBS and len(exam_sides) == 1 and exam_sides <= {"right", "left"}:
+        billing["suggested_modifiers"] = ["RT" if "right" in exam_sides else "LT"]
     return {
         "status": "coded",
         "source": "engine",
         "organ": sec.get("organ", "chest"),
         "views": v,
+        "findings": sure,
         "normal": normal and not unsure,
         "uncertain": unsure,
         "finding": sure[0] if sure else None,
         "cpt": [{"code": cpt, "reason": f"{sec.get('_meta', {}).get('label_en', sec.get('organ', 'exam'))}, {v} view(s)"}],
-        "billing": evaluate_billing(sec, v, normal and not unsure, unsure, sure[0] if sure else None),
+        "billing": billing,
         "icd10": icd,
     }
 

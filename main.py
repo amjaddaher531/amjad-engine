@@ -1,5 +1,5 @@
 import os, secrets
-from typing import Annotated
+from typing import Annotated, Literal
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 from engine import DATA, code_chest, list_sections
@@ -34,6 +34,7 @@ class ReadRequest(BaseModel):
     procedure_codes: list[str] = Field(default_factory=list, max_length=20)
     procedure_descriptions: list[str] = Field(default_factory=list, max_length=20)
     organ: str | None = None
+    encounter: Literal["initial", "subsequent"] = "initial"
 
 
 def check(x_api_key: str):
@@ -50,6 +51,7 @@ def read_text(req: ReadRequest, x_api_key: str = Header("")):
         req.procedure_codes,
         req.procedure_descriptions,
         organ=req.organ,
+        encounter=req.encounter,
     )
 
 

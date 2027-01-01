@@ -23,7 +23,7 @@ def _load_sections() -> dict[str, dict]:
                 data["_meta"] = meta
                 sections[organ] = data
     # Fallback: discover only valid organ knowledge files (ignore config/metadata files)
-    ignored_files = {"sections.json", "billing_rules.json", "coding_metadata.json"}
+    ignored_files = {"sections.json", "billing_rules.json", "coding_metadata.json", "laterality.json"}
     required_section_keys = {"cpt_by_views", "symptoms", "findings"}
     for path in sorted(KNOWLEDGE_DIR.glob("*.json")):
         if path.name in ignored_files:

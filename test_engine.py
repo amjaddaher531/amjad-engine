@@ -113,7 +113,7 @@ def test_day2_6_xray_sections():
     r_abd = read(["Abdominal pain. Impression: bowel obstruction."], descriptions=["abdomen x-ray 2 views"])
     assert r_abd["status"] == "coded"
     assert r_abd["organ"] == "abdomen"
-    assert [c["code"] for c in r_abd["icd10"]] == ["K56.7"]
+    assert [c["code"] for c in r_abd["icd10"]] == ["K56.609"]
 
 
 def test_day7_10_ultrasound_sections():
@@ -125,7 +125,7 @@ def test_day7_10_ultrasound_sections():
 
     r2 = read(["Pelvic pain. Impression: normal."], descriptions=["pelvic ultrasound complete"])
     assert r2["status"] == "coded" and r2["organ"] == "us_pelvis"
-    assert [c["code"] for c in r2["icd10"]] == ["R10.2"]
+    assert [c["code"] for c in r2["icd10"]] == ["R10.20"]
 
     r3 = read(["Neck swelling. Impression: thyroid nodule."], descriptions=["thyroid ultrasound"])
     assert r3["status"] == "coded" and r3["organ"] == "us_thyroid"
@@ -371,8 +371,8 @@ def test_common_indications_wording():
     from reader import read
 
     for desc, text, expected in [
-        ("knee x-ray 3 views", "Pain in the right knee. Impression: normal.", "M25.569"),
-        ("knee x-ray 3 views", "وجع الركبة اليمنى. الانطباع: طبيعي", "M25.569"),
+        ("knee x-ray 3 views", "Pain in the right knee. Impression: normal.", "M25.561"),
+        ("knee x-ray 3 views", "وجع الركبة اليمنى. الانطباع: طبيعي", "M25.561"),
         ("lumbar spine 3 views", "Referred for LBP. Impression: normal.", "M54.50"),
         ("abdominal ultrasound complete", "RUQ pain. Impression: gallstones.", "K80.20"),
         ("abdominal ultrasound complete", "RUQ pain. Impression: normal.", "R10.11"),
@@ -437,3 +437,40 @@ def test_ct_exam_name_inside_text():
     r = read(["CT sinus. Headache. Impression: chronic sinusitis."])
     assert r["status"] == "coded" and r["cpt"][0]["code"] == "70486", r
     assert read(["CT sinus with contrast. Headache. Impression: chronic sinusitis."])["status"] == "unknown"
+
+
+def test_review_fixes_and_development():
+    from reader import read
+
+    def run(text, desc, **k):
+        r = read([text], descriptions=[desc], **k)
+        return [c["code"] for c in r["icd10"]] if r["status"] == "coded" else None
+
+    for text, desc, expected in [
+        ("Right knee pain. Impression: normal.", "mri knee", ["M25.561"]),
+        ("Shoulder pain. Impression: normal.", "mri shoulder", ["M25.519"]),
+        ("Back pain. Impression: normal.", "lumbar spine 2 views", ["M54.9"]),
+        ("Low back pain. Impression: lumbar spondylosis.", "lumbar spine 2 views", ["M47.816"]),
+        ("Cervical spine x-ray 3 views. Neck pain. Impression: normal.", "cervical spine 3 views", ["M54.2"]),
+        ("Thoracic spine x-ray 2 views. Back pain. Impression: normal.", "thoracic spine x-ray 2 views", ["M54.9"]),
+        ("Breast pain. Impression: normal.", "breast ultrasound complete", ["N64.4"]),
+        ("Bilateral knee pain. Impression: normal.", "knee x-ray 2 views", ["M25.561", "M25.562"]),
+        ("Left forearm pain. Impression: normal.", "forearm x-ray 2 views", ["M79.632"]),
+        ("Right thigh pain. Impression: femur fracture.", "femur x-ray 2 views", ["S72.90XA"]),
+        ("Thigh pain. Impression: right femur fracture.", "femur x-ray 2 views", ["S72.91XA"]),
+    ]:
+        assert run(text, desc) == expected, (text, run(text, desc))
+    assert run("Wrist pain. Impression: scaphoid fracture.", "wrist x-ray 3 views", encounter="subsequent") == ["S62.009D"]
+    # two findings are coded together; the same code category twice is refused
+    assert run("Cough. Impression: pneumonia. Cardiomegaly.", "chest x-ray 2 views") is not None
+    assert run("Headache. Impression: acute sinusitis. Deviated nasal septum.", "ct sinus") is not None
+    # conflicting sides are refused
+    assert run("Left knee pain. Impression: normal.", "right knee x-ray 2 views") is None
+    r = read(["Wrist pain. Impression: normal."], descriptions=["right wrist x-ray 2 views"])
+    assert r["billing"]["suggested_modifiers"] == ["RT"] and r["icd10"][0]["code"] == "M25.531", r
+
+
+def test_combination_findings_go_to_a_coder():
+    from reader import read
+    r = read(["Flank pain. Impression: renal stone. Hydronephrosis."], descriptions=["ct kub"])
+    assert r["status"] == "unknown", r
