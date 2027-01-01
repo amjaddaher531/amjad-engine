@@ -14,9 +14,13 @@
   "neck_pain": {
    "code": "M54.2",
    "ar": "ألم الرقبة"
+  },
+  "back_pain": {
+   "code": "M54.9",
+   "ar": "ألم الظهر"
   }
  },
- "exam": "(?:cervical|thoracic|lumbar|spine) (?:x-?ray|radiograph)|xr (?:cervical|lumbar|spine)|أشعة (?:عمود فقري|فقرات قطنية|فقرات عنقية|فقرات صدرية)",
+ "exam": "(?:(?:cervical|thoracic|lumbar) (?:spine )?|spine )(?:x-?ray|radiograph)|xr (?:cervical|thoracic|lumbar)(?: spine)?|xr spine|أشعة (?:عمود فقري|فقرات قطنية|فقرات عنقية|فقرات صدرية)",
  "aliases": [
   "spine x-ray",
   "lumbar spine",
@@ -44,8 +48,8 @@
  },
  "synonyms": {
   "low back pain": "low_back_pain",
-  "back pain": "low_back_pain",
-  "ألم ظهر": "low_back_pain",
+  "back pain": "back_pain",
+  "ألم ظهر": "back_pain",
   "ألم أسفل الظهر": "low_back_pain",
   "neck pain": "neck_pain",
   "ألم رقبة": "neck_pain",
@@ -53,7 +57,7 @@
   "lower back pain": "low_back_pain",
   "lbp": "low_back_pain",
   "lumbago": "low_back_pain",
-  "ألم بالظهر": "low_back_pain",
+  "ألم بالظهر": "back_pain",
   "cervicalgia": "neck_pain",
   "ألم بالرقبة": "neck_pain"
  },
@@ -62,14 +66,13 @@
    "code": "M47.819",
    "terms": [
     "spondylosis",
-    "degenerative disc disease",
-    "تآكل فقرات",
-    "lumbar spondylosis",
-    "degenerative spondylosis"
+    "degenerative spondylosis",
+    "تآكل فقرات"
    ],
    "integral": [
     "low_back_pain",
-    "neck_pain"
+    "neck_pain",
+    "back_pain"
    ]
   },
   "scoliosis": {
@@ -79,6 +82,39 @@
     "جنف"
    ],
    "integral": []
+  },
+  "lumbar_spondylosis": {
+   "code": "M47.816",
+   "terms": [
+    "lumbar spondylosis"
+   ],
+   "integral": [
+    "low_back_pain",
+    "neck_pain",
+    "back_pain"
+   ]
+  },
+  "cervical_spondylosis": {
+   "code": "M47.812",
+   "terms": [
+    "cervical spondylosis"
+   ],
+   "integral": [
+    "low_back_pain",
+    "neck_pain",
+    "back_pain"
+   ]
+  },
+  "thoracic_spondylosis": {
+   "code": "M47.814",
+   "terms": [
+    "thoracic spondylosis"
+   ],
+   "integral": [
+    "low_back_pain",
+    "neck_pain",
+    "back_pain"
+   ]
   }
  },
  "normal": [
@@ -95,7 +131,10 @@
  "partial_normal": {
   "vertebral body heights are maintained": [],
   "disc spaces are preserved": [
-   "spondylosis"
+   "spondylosis",
+   "lumbar_spondylosis",
+   "cervical_spondylosis",
+   "thoracic_spondylosis"
   ],
   "normal alignment": []
  },
@@ -148,6 +187,15 @@
     "2": "72040",
     "3": "72040",
     "4": "72050"
+   }
+  },
+  "thoracic": {
+   "match": "thoracic|صدري",
+   "views": {
+    "1": "72020",
+    "2": "72070",
+    "3": "72072",
+    "4": "72074"
    }
   }
  }

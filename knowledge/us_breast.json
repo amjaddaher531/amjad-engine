@@ -24,12 +24,10 @@
   "أشعة تلفزيونية للثدي"
  ],
  "views": {
-  "unilateral": 1,
-  "bilateral": 2,
-  "1 view": 1,
-  "2 views": 2,
-  "جهة واحدة": 1,
-  "جهتين": 2
+  "limited": 1,
+  "complete": 2,
+  "محدود": 1,
+  "كامل": 2
  },
  "procedure_descriptions": {
   "breast ultrasound complete": 2,
@@ -44,7 +42,8 @@
   "lump in breast": "breast_lump",
   "كتلة في الثدي": "breast_lump",
   "mastalgia": "breast_pain",
-  "ألم بالثدي": "breast_pain"
+  "ألم بالثدي": "breast_pain",
+  "breast pain": "breast_pain"
  },
  "findings": {
   "breast_cyst": {

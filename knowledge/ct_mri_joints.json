@@ -14,6 +14,14 @@
   "instability": {
    "code": "M25.30",
    "ar": "عدم ثبات المفصل"
+  },
+  "knee_pain": {
+   "code": "M25.569",
+   "ar": "ألم الركبة"
+  },
+  "shoulder_pain": {
+   "code": "M25.519",
+   "ar": "ألم الكتف"
   }
  },
  "exam": "(?:knee|shoulder|hip|joint) (?:ct|mri)|mri knee|mri shoulder|رنين (?:ركبة|كتف|مفصل)|أشعة مقطعية (?:ركبة|كتف|مفصل)",
@@ -37,16 +45,16 @@
   "رنين ركبة": 1
  },
  "synonyms": {
-  "knee pain": "joint_pain",
-  "shoulder pain": "joint_pain",
-  "ألم ركبة": "joint_pain",
-  "ألم كتف": "joint_pain",
-  "painful knee": "joint_pain",
-  "painful shoulder": "joint_pain",
-  "ألم الركبة": "joint_pain",
-  "ألم الكتف": "joint_pain",
-  "ألم في الركبة": "joint_pain",
-  "ألم في الكتف": "joint_pain"
+  "knee pain": "knee_pain",
+  "shoulder pain": "shoulder_pain",
+  "ألم ركبة": "knee_pain",
+  "ألم كتف": "shoulder_pain",
+  "painful knee": "knee_pain",
+  "painful shoulder": "shoulder_pain",
+  "ألم الركبة": "knee_pain",
+  "ألم الكتف": "shoulder_pain",
+  "ألم في الركبة": "knee_pain",
+  "ألم في الكتف": "shoulder_pain"
  },
  "findings": {
   "meniscal_tear": {
@@ -57,7 +65,9 @@
     "قطع غضروف"
    ],
    "integral": [
-    "joint_pain"
+    "joint_pain",
+    "knee_pain",
+    "shoulder_pain"
    ]
   },
   "rotator_cuff_tear": {
@@ -75,7 +85,9 @@
     "medial meniscal tear"
    ],
    "integral": [
-    "joint_pain"
+    "joint_pain",
+    "knee_pain",
+    "shoulder_pain"
    ]
   },
   "lateral_meniscus_tear": {
@@ -85,7 +97,9 @@
     "lateral meniscal tear"
    ],
    "integral": [
-    "joint_pain"
+    "joint_pain",
+    "knee_pain",
+    "shoulder_pain"
    ]
   },
   "acl_tear": {
@@ -96,7 +110,9 @@
    ],
    "integral": [
     "joint_pain",
-    "instability"
+    "instability",
+    "knee_pain",
+    "shoulder_pain"
    ]
   },
   "knee_effusion": {

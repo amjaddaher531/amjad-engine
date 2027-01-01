@@ -82,7 +82,7 @@
  },
  "findings": {
   "bowel_obstruction": {
-   "code": "K56.7",
+   "code": "K56.609",
    "terms": [
     "bowel obstruction",
     "ileus",

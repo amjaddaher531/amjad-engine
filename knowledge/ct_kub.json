@@ -52,7 +52,7 @@
  },
  "symptoms": {
   "flank_pain": {
-   "code": "R10.9",
+   "code": "R10.A0",
    "ar": "ألم الخاصرة"
   },
   "hematuria": {

@@ -7,7 +7,7 @@
  },
  "symptoms": {
   "pelvic_pain": {
-   "code": "R10.2",
+   "code": "R10.20",
    "ar": "ألم حوض"
   },
   "bleeding": {

@@ -1,0 +1,92 @@
+{
+ "organ": "femur",
+ "cpt_by_views": {
+  "1": "73551",
+  "2": "73552",
+  "3": "73552",
+  "4": "73552"
+ },
+ "symptoms": {
+  "thigh_pain": {
+   "code": "M79.659",
+   "ar": "ألم الفخذ"
+  }
+ },
+ "exam": "femur (?:x-?ray|radiograph)|xr femur|أشعة الفخذ",
+ "aliases": [
+  "femur x-ray",
+  "أشعة الفخذ"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3
+ },
+ "procedure_descriptions": {},
+ "synonyms": {
+  "thigh pain": "thigh_pain",
+  "ألم الفخذ": "thigh_pain",
+  "ألم بالفخذ": "thigh_pain"
+ },
+ "findings": {
+  "femur_fracture": {
+   "code": "S72.90XA",
+   "terms": [
+    "femur fracture",
+    "femoral fracture",
+    "كسر بالفخذ"
+   ],
+   "integral": [
+    "thigh_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "fracture",
+  "acute fracture",
+  "dislocation",
+  "acute bony abnormality",
+  "bony injury",
+  "كسر",
+  "خلع",
+  "joint effusion"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
+}

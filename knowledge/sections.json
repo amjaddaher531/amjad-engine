@@ -176,6 +176,34 @@
    "label_en": "CT KUB",
    "label_ar": "طبقي المسالك البولية",
    "enabled": true
+  },
+  "forearm": {
+   "file": "xray_forearm.json",
+   "modality": "xray",
+   "label_en": "Forearm X-ray",
+   "label_ar": "أشعة الساعد",
+   "enabled": true
+  },
+  "humerus": {
+   "file": "xray_humerus.json",
+   "modality": "xray",
+   "label_en": "Humerus X-ray",
+   "label_ar": "أشعة العضد",
+   "enabled": true
+  },
+  "tib_fib": {
+   "file": "xray_tib_fib.json",
+   "modality": "xray",
+   "label_en": "Tibia/Fibula X-ray",
+   "label_ar": "أشعة الساق",
+   "enabled": true
+  },
+  "femur": {
+   "file": "xray_femur.json",
+   "modality": "xray",
+   "label_en": "Femur X-ray",
+   "label_ar": "أشعة الفخذ",
+   "enabled": true
   }
  }
 }
