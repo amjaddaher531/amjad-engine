@@ -124,6 +124,8 @@ def read(texts, codes=(), descriptions=(), organ=None):
                 v = m.group("a") or m.group("b")
                 if v:
                     views.add(views_map[v])
+                elif not views_map:  # exams without view counts (CT sinus, CT KUB)
+                    views.add(1)
                 continue
             body = re.sub(fold(r"^(?:impression|conclusion|findings?|الانطباع|النتيجة|النتائج|الخلاصة|الشكوى|الأعراض)\s*[:：]?\s*"), "", part)
             body = rewrite(body)

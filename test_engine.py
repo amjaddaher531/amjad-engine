@@ -429,3 +429,11 @@ def test_educational_findings():
         r = read([f"{symptom}. Impression: {finding}."], descriptions=[desc])
         assert r["status"] == "coded", (finding, r)
         assert [c["code"] for c in r["icd10"]] == [code], (finding, r)
+
+
+def test_ct_exam_name_inside_text():
+    from reader import read
+
+    r = read(["CT sinus. Headache. Impression: chronic sinusitis."])
+    assert r["status"] == "coded" and r["cpt"][0]["code"] == "70486", r
+    assert read(["CT sinus with contrast. Headache. Impression: chronic sinusitis."])["status"] == "unknown"
