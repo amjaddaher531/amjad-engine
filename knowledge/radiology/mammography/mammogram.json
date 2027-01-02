@@ -39,7 +39,12 @@
  "procedure_descriptions": {
   "screening mammogram": 1,
   "mammogram screening": 1,
-  "ماموغرام تحري": 1
+  "ماموغرام تحري": 1,
+  "screening mammography": 1,
+  "screening mammography bilateral": 1,
+  "screening mammogram bilateral": 1,
+  "bilateral screening mammogram": 1,
+  "bilateral screening mammography": 1
  },
  "synonyms": {
   "screening": "screening_mammo",
