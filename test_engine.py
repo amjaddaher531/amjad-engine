@@ -244,7 +244,9 @@ def test_day29_30_full_audit():
         sec = SECTIONS[organ]
         missing = required_keys - set(sec.keys())
         assert not missing, f"{organ} missing keys: {missing}"
-        assert sec["cpt_by_views"] and sec["symptoms"] and sec["findings"]
+        assert sec["cpt_by_views"] and sec["symptoms"]
+        # obstetric findings need trimester-specific O codes: left to a coder
+        assert sec["findings"] or organ == "us_obstetric"
 
     # Negative / unknown safety checks across sections
     assert read(["Unknown complaint. Impression: normal."], organ="clinic_general")["status"] == "unknown"
@@ -456,7 +458,7 @@ def test_review_fixes_and_development():
         ("Breast pain. Impression: normal.", "breast ultrasound complete", ["N64.4"]),
         ("Bilateral knee pain. Impression: normal.", "knee x-ray 2 views", ["M25.561", "M25.562"]),
         ("Left forearm pain. Impression: normal.", "forearm x-ray 2 views", ["M79.632"]),
-        ("Right thigh pain. Impression: femur fracture.", "femur x-ray 2 views", ["S72.90XA"]),
+        ("Right thigh pain. Impression: femur fracture.", "femur x-ray 2 views", ["S72.91XA"]),
         ("Thigh pain. Impression: right femur fracture.", "femur x-ray 2 views", ["S72.91XA"]),
     ]:
         assert run(text, desc) == expected, (text, run(text, desc))
@@ -487,3 +489,21 @@ def test_ileus_is_not_obstruction():
     from reader import read
     r = read(["Abdominal pain. Impression: ileus."], descriptions=["abdomen x-ray 2 views"])
     assert r["status"] == "coded" and [c["code"] for c in r["icd10"]] == ["K56.7"], r
+
+
+def test_new_exams_causes_and_payer_rules():
+    import reader
+    from run_reports import run
+    new = {"xray_ribs", "xray_nasal", "xray_skull", "xray_sacrum", "us_renal", "us_scrotum",
+           "us_obstetric", "us_soft_tissue", "cta"}
+    bad = [row for row in run() if row[0] in new and row[4] != "match"]
+    assert not bad, bad
+    assert reader.check_payer("none", "71046", ["R05.9"]) == "no_payer_rule"
+    reader.PAYERS["T"] = {"71046": ["J"]}
+    try:
+        assert reader.check_payer("T", "71046", ["R05.9"]) == "diagnosis_does_not_support_procedure"
+        assert reader.check_payer("T", "71046", ["J18.9"]) is None
+    finally:
+        del reader.PAYERS["T"]
+    r = reader.read(["Chest X-ray 2 views. Cough."])
+    assert r["status"] == "unknown", r

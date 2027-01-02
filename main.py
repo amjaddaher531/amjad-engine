@@ -36,6 +36,7 @@ class ReadRequest(BaseModel):
     procedure_descriptions: list[str] = Field(default_factory=list, max_length=20)
     organ: str | None = None
     encounter: Literal["initial", "subsequent"] = "initial"
+    payer: str | None = Field(default=None, max_length=100)
 
 
 def check(x_api_key: str):
@@ -48,7 +49,7 @@ def check(x_api_key: str):
 def read_text(req: ReadRequest, x_api_key: str = Header("")):
     check(x_api_key)
     result = read(req.texts, req.procedure_codes, req.procedure_descriptions,
-                  organ=req.organ, encounter=req.encounter)
+                  organ=req.organ, encounter=req.encounter, payer=req.payer)
     cid = memory.case_id(req.texts, req.procedure_codes, req.procedure_descriptions, req.organ, req.encounter)
     return memory.apply(result, cid, req.organ)
 

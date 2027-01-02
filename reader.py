@@ -21,6 +21,25 @@ SIDES = {
 SIDE_WORDS = re.compile(fold(r"(?<!\w)(?:right|left|rt|lt|bilateral|both|اليمنى|اليسرى|اليمين|اليسار|الأيمن|الأيسر) ?"))
 # pairs that ICD-10-CM codes with one combination code or that exclude each other: a coder decides
 NEEDS_CODER = [{"K80", "K81"}, {"N20", "N13"}, {"I10", "I50"}, {"M47", "M51"}]
+CAUSES = [
+    (re.compile(fold(r"^(?:history of )?(?:a )?(?:fall(?: down)?(?: on (?:an )?outstretched hand)?|fell down|foosh|سقوط|وقعة)$")), "W19.XXXA"),
+    (re.compile(fold(r"^(?:history of )?(?:a )?twisting injury(?: (?:of|to) .+)?$|^التواء$")), "X50.1XXA"),
+    (re.compile(fold(r"^(?:history of )?(?:trauma|injury|إصابة|رض)$")), None),
+]
+NEGATIVE_RESULTS = {fold(w) for w in ("fracture", "acute fracture", "dislocation", "calculus", "stone", "كسر")}
+PAYERS = json.loads((Path(__file__).parent / "knowledge" / "payer_rules.json").read_text(encoding="utf-8"))["payers"]
+
+
+def check_payer(payer: str | None, cpt: str, icd: list[str]) -> str | None:
+    """A flag, never a code change. Rules come only from the payer's own policy."""
+    if not payer:
+        return None
+    allowed = PAYERS.get(payer, {}).get(cpt)
+    if allowed is None:
+        return "no_payer_rule"
+    return None if any(c.startswith(tuple(allowed)) for c in icd) else "diagnosis_does_not_support_procedure"
+
+
 LIMBS = {"hand_wrist", "foot_ankle", "knee_pelvis", "elbow", "shoulder", "hip", "forearm", "humerus", "tib_fib", "femur"}
 
 
@@ -89,7 +108,7 @@ def _match_procedure_description(desc: str, ctx: dict) -> int | None:
     return found.pop() if matched and len(found) == 1 and not rest else None
 
 
-def read(texts, codes=(), descriptions=(), organ=None, encounter="initial"):
+def read(texts, codes=(), descriptions=(), organ=None, encounter="initial", payer=None):
     if encounter not in ("initial", "subsequent"):
         return unknown("encounter must be initial or subsequent")
     texts = [fold(t) for t in texts]
@@ -129,11 +148,14 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial"):
     views, symptoms, denied, sure, unsure, normal = set(), [], set(), [], [], False
     partial = set()
     item_sides, exam_sides = {}, set()
+    causes, flags, gestation = [], [], None
     for desc in descriptions:
         exam_sides |= sides_in(desc)
 
     for desc in descriptions:
         matched_views = _match_procedure_description(desc, ctx)
+        if matched_views is None and ctx["exam_re"].match(SIDE_WORDS.sub("", desc).strip()):
+            matched_views = sec.get("default_views")
         if matched_views is None:
             res = unknown(f"procedure description not understood: {desc}")
             res["category"] = "unsupported_procedure"
@@ -151,11 +173,28 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial"):
                 v = m.group("a") or m.group("b")
                 if v:
                     views.add(views_map[v])
+                elif sec.get("default_views"):
+                    views.add(sec["default_views"])
                 elif not views_map:  # exams without view counts (CT sinus, CT KUB)
                     views.add(1)
                 continue
             body = re.sub(fold(r"^(?:impression|conclusion|findings?|الانطباع|النتيجة|النتائج|الخلاصة|الشكوى|الأعراض)\s*[:：]?\s*"), "", part)
             body = rewrite(body)
+            cause = next((c for c in CAUSES if c[0].match(body)), None)
+            if cause:
+                causes += [cause[1]] if cause[1] else []
+                continue
+            if sec.get("organ") == "us_obstetric" and (m := re.match(r"^(?:(?:ga|gestational age) ?:? ?)?(\d{1,2}) weeks?(?: gestation| pregnant)?$", body)):
+                gestation = int(m.group(1))
+                continue
+            study = " ".join(descriptions + texts)
+            joint = None
+            if sec.get("organ") == "knee_pelvis" and "knee" in study and "pelvi" not in study:
+                joint = "knee"
+            elif sec.get("organ") == "hip":
+                joint = "hip"
+            if joint:
+                body = re.sub(r"^((?:mild|moderate|severe) )?osteoarthritis$", rf"\g<1>{joint} osteoarthritis", body)
             if (m := re.match(r"^(.+?) without (.+)$", body)) and m.group(1) in sec["normal"] and m.group(2) in negatable:
                 denied.add(m.group(2))
                 body = m.group(1)
@@ -189,6 +228,9 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial"):
         return unknown("the text both reports and denies the same thing")
     if partial & set(sure):
         return unknown("the text both reports and denies the same thing")
+    if not (normal or sure or unsure) and symptoms and denied & NEGATIVE_RESULTS:
+        normal = True
+        flags.append("coded_from_negative_result_review")
     if len(views) != 1:
         return unknown("number of views missing or conflicting")
     if not (normal or sure or unsure):
@@ -229,6 +271,11 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial"):
             if own and exam_sides and "bilateral" not in exam_sides and not own <= exam_sides:
                 return unknown("side in the text differs from the side of the exam")
             side = own or exam_sides
+            if not side and name in sure:
+                history = set().union(*(item_sides.get(s, set()) for s in symptoms))
+                if history in ({"right"}, {"left"}):
+                    side = set(history)
+                    flags.append("side_taken_from_history_review")
             if "bilateral" in side or {"right", "left"} <= side:
                 codes_for_item = [table["bilateral"]] if "bilateral" in table else [table["right"], table["left"]]
             elif side:
@@ -237,9 +284,23 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial"):
             if encounter == "subsequent" and c.startswith("S") and c.endswith("A"):
                 c = c[:-1] + "D"
             icd.append({"code": c, "reason": name})
+    if icd and causes:
+        if any(i["code"].startswith("S") for i in icd):
+            for c in dict.fromkeys(causes):
+                icd.append({"code": c[:-1] + "D" if encounter == "subsequent" else c, "reason": "external cause"})
+        else:
+            flags.append("external_cause_not_coded_without_injury")
+    if icd and gestation is not None:
+        if not 8 <= gestation <= 42:
+            return unknown("gestational age outside 8 to 42 weeks: needs a coder")
+        icd.append({"code": f"Z3A.{gestation:02d}", "reason": "weeks of gestation"})
+    elif sec.get("organ") == "us_obstetric":
+        flags.append("add_weeks_of_gestation_code")
     if not icd:
         return unknown("nothing to code")
     billing = evaluate_billing(sec, v, normal and not unsure, unsure, sure[0] if sure else None)
+    flag = check_payer(payer, cpt, [i["code"] for i in icd])
+    billing["denial_flags"] += list(dict.fromkeys(flags)) + ([flag] if flag else [])
     if len(sure) > 1:
         billing["denial_flags"].append("multiple_findings_review")
     if sec.get("organ") in LIMBS and len(exam_sides) == 1 and exam_sides <= {"right", "left"}:

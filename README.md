@@ -18,3 +18,8 @@ The report is not stored. The failing sentence is, with numbers and e-mails remo
 Keep the database private and never commit it.
 
 Trial reports: `python run_reports.py`
+
+## Added for coder review (drafts)
+- Ribs, nasal bones, skull, sacrum/coccyx, renal, scrotal, obstetric, limb soft tissue ultrasound, CT angiography.
+- Flags `coded_from_negative_result_review` and `side_taken_from_history_review` need a coder's eye.
+- Payer rules: fill `knowledge/payer_rules.json`, then send `payer` to `/read`. It only flags, never changes codes.

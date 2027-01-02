@@ -1,7 +1,7 @@
 section,exam,report,expected
 chest,chest x-ray 2 views,Cough and fever. Impression: right lower lobe pneumonia.,J18.9
 chest,chest x-ray 2 views,Shortness of breath. No pneumothorax. Impression: normal.,R06.02
-hand_wrist,wrist x-ray 3 views,Fall on outstretched hand. Right wrist pain. Impression: distal radius fracture.,S52.501A
+hand_wrist,wrist x-ray 3 views,Fall on outstretched hand. Right wrist pain. Impression: distal radius fracture.,S52.501A W19.XXXA
 hand_wrist,hand x-ray 2 views,Left hand pain. No fracture or dislocation.,M79.642
 foot_ankle,ankle x-ray 3 views,Twisting injury. Left ankle pain. Impression: no acute fracture.,M25.572
 foot_ankle,foot x-ray 2 views,Right foot pain. Impression: normal.,M79.671
@@ -30,3 +30,13 @@ ct_sinus,ct sinus,Headache. Impression: chronic sinusitis.,J32.9
 ct_mri_spine,mri lumbar,Left sciatica. Impression: normal.,M54.32
 ct_mri_joints,mri knee,Right knee pain. Impression: medial meniscus tear.,S83.241A
 ct_mri_head,mri brain without contrast,Headache. Impression: no acute intracranial abnormality.,R51.9
+xray_ribs,Right ribs x-ray 2 views,Fall. Right rib pain. Impression: rib fracture.,S22.31XA W19.XXXA
+xray_nasal,nasal bones x-ray 3 views,Trauma. Nose pain. Impression: nasal bone fracture.,S02.2XXA
+xray_skull,skull x-ray 2 views,Headache. Impression: normal.,R51.9
+xray_sacrum,coccyx x-ray 2 views,Tailbone pain. Impression: no fracture.,M53.3
+us_renal,renal ultrasound complete,Left flank pain. Impression: renal cyst.,N28.1
+us_scrotum,scrotal ultrasound,Right testicular pain. Impression: normal.,N50.811
+us_obstetric,obstetric ultrasound second trimester,Anatomy scan. Gestational age 20 weeks. Impression: normal.,Z36.3 Z3A.20
+us_soft_tissue,arm soft tissue ultrasound,Right arm lump. Impression: lipoma.,D17.20
+cta,cta chest,Shortness of breath. Impression: pulmonary embolism.,I26.99
+cta,cta neck,Headache. Impression: normal.,R51.9
