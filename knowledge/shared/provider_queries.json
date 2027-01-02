@@ -1,0 +1,21 @@
+{
+ "_how_to": "Wording the engine must not code on its own. A match returns unknown with this question for the provider.",
+ "queries": [
+  [
+   "suspected|possible|probable|query|rule out|\\?",
+   "Diagnosis is not confirmed. Code the symptoms, or ask the provider to confirm."
+  ],
+  [
+   "degenerative disc|disc degeneration|disc desiccation|degenerative disc changes",
+   "Disc degeneration: is the back or leg pain caused by the disc? Needed for the 6th character (M51.36x/M51.37x)."
+  ],
+  [
+   "disc (?:protrusion|bulge|extrusion)",
+   "Disc protrusion or bulge: does the provider diagnose disc displacement, and at which region?"
+  ],
+  [
+   "radiating|radiation to",
+   "Radiating pain: is radiculopathy or sciatica confirmed, and on which side?"
+  ]
+ ]
+}
