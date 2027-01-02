@@ -1,8 +1,0 @@
-{
-  "stage": "day_31_clinical_coding_validation",
-  "reviewed_date": "2026-12-31",
-  "status": "draft_pending_certified_coder_and_dha_edition_check",
-  "cpt_licensing": "AMA CPT codes require commercial license",
-  "icd10_edition_note": "Verify against active UAE / DHA / payer ICD-10-CM edition before production",
-  "prior_auth_policy": "advisory_only_depends_on_payer_and_plan"
-}

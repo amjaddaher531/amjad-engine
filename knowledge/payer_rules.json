@@ -1,4 +1,0 @@
-{
- "_how_to": "Fill from each payer's written policy: payers -> name -> CPT -> allowed ICD-10 prefixes. Example: \"payers\": {\"PayerName\": {\"73560\": [\"M25.56\", \"M17\", \"S8\"]}}",
- "payers": {}
-}
