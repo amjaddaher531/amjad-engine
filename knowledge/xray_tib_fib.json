@@ -7,6 +7,10 @@
   "lower_leg_pain": {
    "code": "M79.669",
    "ar": "ألم الساق"
+  },
+  "leg_pain": {
+   "code": "M79.606",
+   "ar": "ألم الرجل"
   }
  },
  "exam": "(?:tibia(?: and |/| )fibula|tib(?: |/|-)?fib) (?:x-?ray|radiograph)|xr (?:tibia(?: and |/| )fibula|tib(?: |/|-)?fib)|أشعة الساق",
@@ -28,7 +32,8 @@
  "synonyms": {
   "lower leg pain": "lower_leg_pain",
   "ألم الساق": "lower_leg_pain",
-  "ألم بالساق": "lower_leg_pain"
+  "ألم بالساق": "lower_leg_pain",
+  "leg pain": "leg_pain"
  },
  "findings": {
   "tibia_fracture": {
@@ -39,7 +44,8 @@
     "كسر بالظنبوب"
    ],
    "integral": [
-    "lower_leg_pain"
+    "lower_leg_pain",
+    "leg_pain"
    ]
   }
  },

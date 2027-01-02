@@ -30,6 +30,10 @@
   "left_lower_quadrant_pain": {
    "code": "R10.32",
    "ar": "ألم الربع السفلي الأيسر"
+  },
+  "vomiting": {
+   "code": "R11.10",
+   "ar": "قيء"
   }
  },
  "exam": "(?:abdominal|abdomen|kub) (?:x-?ray|radiograph)|xr abdomen|أشعة بطن",
@@ -78,14 +82,14 @@
   "stomach ache": "abdominal_pain",
   "stomachache": "abdominal_pain",
   "ألم معدة": "abdominal_pain",
-  "ألم بالبطن": "abdominal_pain"
+  "ألم بالبطن": "abdominal_pain",
+  "vomiting": "vomiting"
  },
  "findings": {
   "bowel_obstruction": {
    "code": "K56.609",
    "terms": [
     "bowel obstruction",
-    "ileus",
     "انسداد معوي"
    ],
    "integral": [
@@ -93,7 +97,8 @@
     "epigastric_pain",
     "right_upper_quadrant_pain",
     "right_lower_quadrant_pain",
-    "left_lower_quadrant_pain"
+    "left_lower_quadrant_pain",
+    "vomiting"
    ]
   },
   "renal_calculus": {
@@ -132,6 +137,20 @@
     "right_lower_quadrant_pain",
     "left_lower_quadrant_pain"
    ]
+  },
+  "ileus": {
+   "code": "K56.7",
+   "terms": [
+    "ileus"
+   ],
+   "integral": [
+    "abdominal_pain",
+    "epigastric_pain",
+    "right_upper_quadrant_pain",
+    "right_lower_quadrant_pain",
+    "left_lower_quadrant_pain",
+    "vomiting"
+   ]
   }
  },
  "normal": [
@@ -147,7 +166,8 @@
  ],
  "partial_normal": {
   "nonobstructive bowel gas pattern": [
-   "bowel_obstruction"
+   "bowel_obstruction",
+   "ileus"
   ]
  },
  "negatable": [
