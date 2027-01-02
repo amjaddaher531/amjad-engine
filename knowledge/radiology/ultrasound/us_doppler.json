@@ -1,0 +1,106 @@
+{
+ "organ": "us_doppler",
+ "cpt_by_views": {
+  "1": "93971",
+  "2": "93970",
+  "3": "93880"
+ },
+ "symptoms": {
+  "leg_swelling": {
+   "code": "R60.0",
+   "ar": "تورم الساق"
+  },
+  "leg_pain": {
+   "code": "M79.606",
+   "ar": "ألم الساق"
+  }
+ },
+ "exam": "(?:doppler|duplex) (?:ultrasound|us)|us doppler|سونار دوبلر|دوبلر ملون",
+ "aliases": [
+  "doppler ultrasound",
+  "duplex us",
+  "us doppler",
+  "venous doppler",
+  "carotid doppler",
+  "سونار دوبلر",
+  "دوبلر أوردة"
+ ],
+ "views": {
+  "unilateral": 1,
+  "bilateral": 2,
+  "carotid": 3,
+  "1 view": 1,
+  "2 views": 2,
+  "جهة واحدة": 1,
+  "جهتين": 2
+ },
+ "procedure_descriptions": {
+  "venous doppler unilateral": 1,
+  "venous doppler bilateral": 2,
+  "carotid doppler": 3,
+  "سونار دوبلر جهاتين": 2
+ },
+ "synonyms": {
+  "leg swelling": "leg_swelling",
+  "calf pain": "leg_pain",
+  "تورم ساق": "leg_swelling",
+  "ألم ساق": "leg_pain",
+  "swollen leg": "leg_swelling",
+  "swelling of the leg": "leg_swelling",
+  "تورم الساق": "leg_swelling",
+  "leg pain": "leg_pain",
+  "ألم الساق": "leg_pain"
+ },
+ "findings": {
+  "dvt": {
+   "code": "I82.409",
+   "terms": [
+    "deep vein thrombosis",
+    "dvt",
+    "تخثر وريدي عميق"
+   ],
+   "integral": [
+    "leg_swelling"
+   ]
+  },
+  "carotid_stenosis": {
+   "code": "I65.29",
+   "terms": [
+    "carotid stenosis",
+    "تضيق الشريان السباتي"
+   ],
+   "integral": []
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "unremarkable",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "dvt",
+  "thrombosis",
+  "stenosis",
+  "تجلط"
+ ],
+ "lead_ins": [
+  "complains of",
+  "indication",
+  "clinical history",
+  "الشكوى",
+  "الأعراض",
+  "يشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
+}

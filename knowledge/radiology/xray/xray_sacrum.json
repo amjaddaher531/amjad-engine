@@ -1,0 +1,99 @@
+{
+ "organ": "xray_sacrum",
+ "cpt_by_views": {
+  "2": "72220",
+  "3": "72220"
+ },
+ "exam": "(?:sacrum(?: and coccyx)?|coccyx) (?:x-?ray|radiograph)|أشعة (?:العجز|العصعص|العجز والعصعص)",
+ "aliases": [
+  "sacrum x-ray",
+  "coccyx x-ray"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3,
+  "أربع وضعيات": 4
+ },
+ "procedure_descriptions": {},
+ "symptoms": {
+  "coccyx_pain": {
+   "code": "M53.3",
+   "ar": "ألم العصعص"
+  }
+ },
+ "synonyms": {
+  "tailbone pain": "coccyx_pain",
+  "coccyx pain": "coccyx_pain",
+  "coccydynia": "coccyx_pain",
+  "ألم العصعص": "coccyx_pain"
+ },
+ "findings": {
+  "sacrum_fracture": {
+   "code": "S32.10XA",
+   "terms": [
+    "sacral fracture",
+    "sacrum fracture"
+   ],
+   "integral": [
+    "coccyx_pain"
+   ]
+  },
+  "coccyx_fracture": {
+   "code": "S32.2XXA",
+   "terms": [
+    "coccyx fracture",
+    "كسر العصعص"
+   ],
+   "integral": [
+    "coccyx_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "fracture",
+  "dislocation",
+  "calculus",
+  "stone",
+  "mass",
+  "كسر"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
+}

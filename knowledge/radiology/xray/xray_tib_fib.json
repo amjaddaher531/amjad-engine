@@ -1,0 +1,96 @@
+{
+ "organ": "tib_fib",
+ "cpt_by_views": {
+  "2": "73590"
+ },
+ "symptoms": {
+  "lower_leg_pain": {
+   "code": "M79.669",
+   "ar": "ألم الساق"
+  },
+  "leg_pain": {
+   "code": "M79.606",
+   "ar": "ألم الرجل"
+  }
+ },
+ "exam": "(?:tibia(?: and |/| )fibula|tib(?: |/|-)?fib) (?:x-?ray|radiograph)|xr (?:tibia(?: and |/| )fibula|tib(?: |/|-)?fib)|أشعة الساق",
+ "aliases": [
+  "tibia fibula x-ray",
+  "tib fib x-ray",
+  "أشعة الساق"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3
+ },
+ "procedure_descriptions": {},
+ "synonyms": {
+  "lower leg pain": "lower_leg_pain",
+  "ألم الساق": "lower_leg_pain",
+  "ألم بالساق": "lower_leg_pain",
+  "leg pain": "leg_pain"
+ },
+ "findings": {
+  "tibia_fracture": {
+   "code": "S82.209A",
+   "terms": [
+    "tibia fracture",
+    "tibial fracture",
+    "كسر بالظنبوب"
+   ],
+   "integral": [
+    "lower_leg_pain",
+    "leg_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "fracture",
+  "acute fracture",
+  "dislocation",
+  "acute bony abnormality",
+  "bony injury",
+  "كسر",
+  "خلع",
+  "joint effusion"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
+}

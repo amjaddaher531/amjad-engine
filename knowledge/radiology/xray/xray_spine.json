@@ -1,0 +1,202 @@
+{
+ "organ": "spine",
+ "cpt_by_views": {
+  "1": "72020",
+  "2": "72100",
+  "3": "72040",
+  "4": "72110"
+ },
+ "symptoms": {
+  "low_back_pain": {
+   "code": "M54.50",
+   "ar": "ألم أسفل الظهر"
+  },
+  "neck_pain": {
+   "code": "M54.2",
+   "ar": "ألم الرقبة"
+  },
+  "back_pain": {
+   "code": "M54.9",
+   "ar": "ألم الظهر"
+  }
+ },
+ "exam": "(?:(?:cervical|thoracic|lumbar) (?:spine )?|spine )(?:x-?ray|radiograph)|xr (?:cervical|thoracic|lumbar)(?: spine)?|xr spine|أشعة (?:عمود فقري|فقرات قطنية|فقرات عنقية|فقرات صدرية)",
+ "aliases": [
+  "spine x-ray",
+  "lumbar spine",
+  "cervical spine",
+  "thoracic spine",
+  "xr spine",
+  "أشعة عمود فقري",
+  "أشعة فقرات قطنية",
+  "أشعة فقرات عنقية"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3,
+  "أربع وضعيات": 4
+ },
+ "procedure_descriptions": {
+  "lumbar spine 2 views": 2,
+  "cervical spine 3 views": 3,
+  "أشعة فقرات قطنية وضعيتين": 2
+ },
+ "synonyms": {
+  "low back pain": "low_back_pain",
+  "back pain": "back_pain",
+  "ألم ظهر": "back_pain",
+  "ألم أسفل الظهر": "low_back_pain",
+  "neck pain": "neck_pain",
+  "ألم رقبة": "neck_pain",
+  "ألم عنق": "neck_pain",
+  "lower back pain": "low_back_pain",
+  "lbp": "low_back_pain",
+  "lumbago": "low_back_pain",
+  "ألم بالظهر": "back_pain",
+  "cervicalgia": "neck_pain",
+  "ألم بالرقبة": "neck_pain"
+ },
+ "findings": {
+  "spondylosis": {
+   "code": "M47.819",
+   "terms": [
+    "spondylosis",
+    "degenerative spondylosis",
+    "تآكل فقرات"
+   ],
+   "integral": [
+    "low_back_pain",
+    "neck_pain",
+    "back_pain"
+   ]
+  },
+  "scoliosis": {
+   "code": "M41.9",
+   "terms": [
+    "scoliosis",
+    "جنف"
+   ],
+   "integral": []
+  },
+  "lumbar_spondylosis": {
+   "code": "M47.816",
+   "terms": [
+    "lumbar spondylosis"
+   ],
+   "integral": [
+    "low_back_pain",
+    "neck_pain",
+    "back_pain"
+   ]
+  },
+  "cervical_spondylosis": {
+   "code": "M47.812",
+   "terms": [
+    "cervical spondylosis"
+   ],
+   "integral": [
+    "low_back_pain",
+    "neck_pain",
+    "back_pain"
+   ]
+  },
+  "thoracic_spondylosis": {
+   "code": "M47.814",
+   "terms": [
+    "thoracic spondylosis"
+   ],
+   "integral": [
+    "low_back_pain",
+    "neck_pain",
+    "back_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {
+  "vertebral body heights are maintained": [],
+  "disc spaces are preserved": [
+   "spondylosis",
+   "lumbar_spondylosis",
+   "cervical_spondylosis",
+   "thoracic_spondylosis"
+  ],
+  "normal alignment": []
+ },
+ "negatable": [
+  "fracture",
+  "listhesis",
+  "كسر",
+  "acute fracture",
+  "dislocation",
+  "acute bony abnormality",
+  "bony injury",
+  "joint effusion"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review",
+ "cpt_by_part": {
+  "lumbar": {
+   "match": "lumbar|قطني",
+   "views": {
+    "1": "72020",
+    "2": "72100",
+    "3": "72100",
+    "4": "72110"
+   }
+  },
+  "cervical": {
+   "match": "cervical|عنقي",
+   "views": {
+    "1": "72020",
+    "2": "72040",
+    "3": "72040",
+    "4": "72050"
+   }
+  },
+  "thoracic": {
+   "match": "thoracic|صدري",
+   "views": {
+    "1": "72020",
+    "2": "72070",
+    "3": "72072",
+    "4": "72074"
+   }
+  }
+ }
+}

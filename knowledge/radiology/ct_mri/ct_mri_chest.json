@@ -1,0 +1,107 @@
+{
+ "organ": "ct_mri_chest",
+ "cpt_by_views": {
+  "1": "71250",
+  "2": "71260",
+  "3": "71270",
+  "4": "71550"
+ },
+ "symptoms": {
+  "dyspnea": {
+   "code": "R06.02",
+   "ar": "ضيق نفس"
+  },
+  "chest_pain": {
+   "code": "R07.9",
+   "ar": "ألم صدر"
+  }
+ },
+ "exam": "(?:chest|thorax) (?:ct|mri)|ct chest|hrct|رنين صدر|أشعة مقطعية صدر",
+ "aliases": [
+  "ct chest",
+  "chest ct",
+  "hrct",
+  "mri chest",
+  "أشعة مقطعية صدر",
+  "رنين صدر"
+ ],
+ "views": {
+  "ct without contrast": 1,
+  "ct with contrast": 2,
+  "ct with and without": 3,
+  "mri chest": 4
+ },
+ "procedure_descriptions": {
+  "ct chest without contrast": 1,
+  "ct chest with contrast": 2,
+  "hrct": 1
+ },
+ "synonyms": {
+  "shortness of breath": "dyspnea",
+  "chest pain": "chest_pain",
+  "ضيق نفس": "dyspnea",
+  "ألم صدر": "chest_pain"
+ },
+ "findings": {
+  "pulmonary_embolism": {
+   "code": "I26.99",
+   "terms": [
+    "pulmonary embolism",
+    "pe",
+    "جلطة رئوية"
+   ],
+   "integral": []
+  },
+  "nodule": {
+   "code": "R91.1",
+   "terms": [
+    "pulmonary nodule",
+    "عقدة رئوية"
+   ],
+   "integral": []
+  },
+  "pneumonia": {
+   "code": "J18.9",
+   "terms": [
+    "pneumonia"
+   ],
+   "integral": [
+    "dyspnea",
+    "chest_pain"
+   ]
+  },
+  "thoracic_aortic_aneurysm": {
+   "code": "I71.20",
+   "terms": [
+    "thoracic aortic aneurysm"
+   ],
+   "integral": [
+    "chest_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "unremarkable",
+  "no acute abnormality",
+  "طبيعي",
+  "سليم"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "pe",
+  "mass",
+  "effusion",
+  "جلطة"
+ ],
+ "lead_ins": [
+  "complains of",
+  "indication",
+  "clinical history",
+  "الشكوى",
+  "الأعراض",
+  "يشكو من"
+ ],
+ "review_status": "draft_for_coder_review"
+}

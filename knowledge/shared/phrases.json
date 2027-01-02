@@ -1,0 +1,104 @@
+{
+ "rewrites": [
+  [
+   "(?<!\\w)no evidence for ",
+   "no evidence of "
+  ],
+  [
+   "(?<!\\w)no (?:obvious|definite) ",
+   "no "
+  ],
+  [
+   "^(impression ?: ?|conclusion ?: ?)?no (.+?) or evidence of ",
+   "\\1no \\2 or "
+  ],
+  [
+   "(?<![\\w.])\\d+(?:\\.\\d+)? ?(?:mm|cm) (?=(?:(?:distal|proximal|mid) )?(?:ureteric|ureteral|renal) (?:calculus|stone))",
+   ""
+  ],
+  [
+   "^(?:و )?(?:المريضه |المريض )?(?:عنده|عندها|عندو|يعاني من|تعاني من|يشكي من|بيشكي من) ",
+   ""
+  ],
+  [
+   " (?:من|منذ|صرلو|صرلها|لمده) (?:\\d+ )?(?:يوم|يومين|ايام|اسبوع|اسبوعين|اسابيع|شهر|شهرين|اشهر)$",
+   ""
+  ],
+  [
+   " (?:x|for|since) ?\\d+ ?/ ?(?:7|52|12)$",
+   ""
+  ],
+  [
+   " for the (?:past|last) (?=\\d)",
+   " for "
+  ],
+  [
+   " of (\\d+ (?:days?|weeks?|months?)) duration$",
+   " for \\1"
+  ],
+  [
+   "^(?:لا يوجد|لا توجد|ما في|مافي|بدون) ",
+   "no "
+  ],
+  [
+   "^there (?:is|are) no ",
+   "no "
+  ],
+  [
+   "^no (?:radiographic |definite )?(?:evidence|signs?) of ",
+   "no "
+  ],
+  [
+   "^(no .+?) (?:(?:is|are) )?(?:seen|noted|identified|detected|demonstrated|present)$",
+   "\\1"
+  ],
+  [
+   "^(?!no )(.+?) (?:is |are )?not (?:seen|identified|detected|demonstrated)$",
+   "no \\1"
+  ],
+  [
+   " not excluded$",
+   " cannot be excluded"
+  ],
+  [
+   "^(impression ?: ?|conclusion ?: ?|findings? ?: ?)?(?:(?:the )?(?:findings?|features|appearances) (?:are |is )?)?(?:consistent with|compatible with|in keeping with|may represent|could represent|suspicion of|suggesting|suggests|questionable|query) ",
+   "\\1possible "
+  ],
+  [
+   "^(impression ?: ?|conclusion ?: ?|findings? ?: ?)?(?:(?:the )?(?:findings?|features|appearances) (?:are |is )?)(?=suggestive of )",
+   "\\1"
+  ],
+  [
+   "^(impression ?: ?|conclusion ?: ?|findings? ?: ?)?(?:احتمال|اشتباه(?: ب)?|يشتبه ب) ?",
+   "\\1possible "
+  ],
+  [
+   "^(impression ?: ?|conclusion ?: ?|findings? ?: ?)?(?:there (?:is|are) )(?!no )",
+   "\\1"
+  ],
+  [
+   "^(?!no )(.+?) (?:is )?(?:seen|noted|identified)$",
+   "\\1"
+  ],
+  [
+   "(?<![\\w.])\\d+(?:\\.\\d+)? ?(?:mm|cm) (?=(?:(?:right|left|upper|lower|middle|lobe) )*(?:(?:solitary )?(?:pulmonary |lung )?nodule|(?:pulmonary |lung )?mass))",
+   ""
+  ],
+  [
+   "(?<!\\w)وجع(?!\\w)",
+   "الم"
+  ],
+  [
+   "(?<!\\w)pain (?:in|of) (?:the )?(?:(?:right|left|rt|lt) )?(knee|hip|shoulder|wrist|hand|ankle|foot|neck|breast|leg)(?!\\w)",
+   "\\1 pain"
+  ],
+  [
+   "(?<!\\w)(?:right|left|rt|lt|bilateral|both) (knee|hip|shoulder|wrist|hand|ankle|foot|leg|breast) (?=pain|swelling|lump|arthralgia)",
+   "\\1 "
+  ],
+  [
+   " (?:اليمنى|اليسرى|اليمين|اليسار|الأيمن|الأيسر)(?= |$)",
+   ""
+  ]
+ ]
+}

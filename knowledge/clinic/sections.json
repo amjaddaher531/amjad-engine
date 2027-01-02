@@ -1,0 +1,13 @@
+{
+ "version": "1.6",
+ "default_organ": "chest",
+ "sections": {
+  "clinic_general": {
+   "file": "clinic_general.json",
+   "modality": "clinic",
+   "label_en": "General Clinic (Visits, Labs, Injections, Diagnoses)",
+   "label_ar": "عيادات طب عام (كشفيات، تحاليل، حقن، تشخيصات)",
+   "enabled": true
+  }
+ }
+}

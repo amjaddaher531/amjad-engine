@@ -1,0 +1,166 @@
+{
+ "organ": "knee_pelvis",
+ "cpt_by_views": {
+  "1": "73560",
+  "2": "73560",
+  "3": "73562",
+  "4": "73564"
+ },
+ "symptoms": {
+  "knee_pain": {
+   "code": "M25.569",
+   "ar": "ألم في الركبة"
+  },
+  "hip_pain": {
+   "code": "M25.559",
+   "ar": "ألم حوض غير محدد"
+  },
+  "pelvic_pain": {
+   "code": "R10.20",
+   "ar": "ألم حوض"
+  }
+ },
+ "exam": "(?:knee|pelvis) (?:x-?ray|radiograph)|xr (?:knee|pelvis)|أشعة (?:ركبة|حوض)",
+ "aliases": [
+  "knee x-ray",
+  "pelvis x-ray",
+  "xr knee",
+  "xr pelvis",
+  "أشعة ركبة",
+  "أشعة حوض"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "ap pelvis": 1,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3
+ },
+ "procedure_descriptions": {
+  "knee x-ray 3 views": 3,
+  "pelvis x-ray 1 view": 1,
+  "أشعة ركبة ثلاث وضعيات": 3,
+  "أشعة حوض وضعية واحدة": 1
+ },
+ "synonyms": {
+  "knee pain": "knee_pain",
+  "ألم ركبة": "knee_pain",
+  "ألم في الركبة": "knee_pain",
+  "hip pain": "hip_pain",
+  "pelvic pain": "pelvic_pain",
+  "ألم حوض": "pelvic_pain",
+  "ألم ورك": "hip_pain",
+  "ألم الركبة": "knee_pain",
+  "الم الركبة": "knee_pain",
+  "الم في الركبة": "knee_pain",
+  "painful knee": "knee_pain",
+  "knee arthralgia": "knee_pain",
+  "painful hip": "hip_pain"
+ },
+ "findings": {
+  "knee_osteoarthritis": {
+   "code": "M17.9",
+   "terms": [
+    "knee osteoarthritis",
+    "osteoarthritis of knee",
+    "خشونة ركبة",
+    "خشونة ركبة",
+    "خشونة في الركبة",
+    "خشونة الركبة",
+    "خشونة مفصل الركبة",
+    "التهاب مفصل الركبة التنكسي",
+    "التهاب المفصل التنكسي في الركبة",
+    "التهاب مفاصل الركبة التنكسي",
+    "الفصال العظمي في الركبة",
+    "تنكس مفصل الركبة",
+    "oa knee",
+    "tricompartmental osteoarthritis"
+   ],
+   "integral": [
+    "knee_pain"
+   ]
+  },
+  "pelvic_fracture": {
+   "code": "S32.9XXA",
+   "terms": [
+    "pelvic fracture",
+    "fracture of pelvis",
+    "كسر حوض"
+   ],
+   "integral": [
+    "hip_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {
+  "joint spaces are preserved": [
+   "knee_osteoarthritis"
+  ]
+ },
+ "negatable": [
+  "fracture",
+  "effusion",
+  "كسر",
+  "acute fracture",
+  "dislocation",
+  "acute bony abnormality",
+  "bony injury",
+  "joint effusion"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review",
+ "cpt_by_part": {
+  "knee": {
+   "match": "knee|ركبه",
+   "views": {
+    "1": "73560",
+    "2": "73560",
+    "3": "73562",
+    "4": "73564"
+   }
+  },
+  "pelvis": {
+   "match": "pelvi|حوض",
+   "views": {
+    "1": "72170",
+    "2": "72170",
+    "3": "72190",
+    "4": "72190"
+   }
+  }
+ }
+}

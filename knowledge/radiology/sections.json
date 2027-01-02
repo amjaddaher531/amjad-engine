@@ -1,0 +1,258 @@
+{
+ "version": "1.6",
+ "default_organ": "chest",
+ "sections": {
+  "chest": {
+   "file": "xray/chest.json",
+   "modality": "xray",
+   "label_en": "Chest X-Ray",
+   "label_ar": "أشعة صدر",
+   "enabled": true
+  },
+  "hand_wrist": {
+   "file": "xray/xray_hand_wrist.json",
+   "modality": "xray",
+   "label_en": "Hand & Wrist X-Ray",
+   "label_ar": "أشعة يد ومعصم",
+   "enabled": true
+  },
+  "foot_ankle": {
+   "file": "xray/xray_foot_ankle.json",
+   "modality": "xray",
+   "label_en": "Foot & Ankle X-Ray",
+   "label_ar": "أشعة قدم وكاحل",
+   "enabled": true
+  },
+  "knee_pelvis": {
+   "file": "xray/xray_knee_pelvis.json",
+   "modality": "xray",
+   "label_en": "Knee & Pelvis X-Ray",
+   "label_ar": "أشعة ركبة وحوض",
+   "enabled": true
+  },
+  "spine": {
+   "file": "xray/xray_spine.json",
+   "modality": "xray",
+   "label_en": "Spine X-Ray",
+   "label_ar": "أشعة عمود فقري",
+   "enabled": true
+  },
+  "abdomen": {
+   "file": "xray/xray_abdomen.json",
+   "modality": "xray",
+   "label_en": "Abdomen X-Ray",
+   "label_ar": "أشعة بطن",
+   "enabled": true
+  },
+  "us_abdomen": {
+   "file": "ultrasound/us_abdomen.json",
+   "modality": "ultrasound",
+   "label_en": "Abdominal Ultrasound",
+   "label_ar": "سونار بطن",
+   "enabled": true
+  },
+  "us_pelvis": {
+   "file": "ultrasound/us_pelvis.json",
+   "modality": "ultrasound",
+   "label_en": "Pelvic Ultrasound",
+   "label_ar": "سونار حوض",
+   "enabled": true
+  },
+  "us_thyroid": {
+   "file": "ultrasound/us_thyroid.json",
+   "modality": "ultrasound",
+   "label_en": "Thyroid Ultrasound",
+   "label_ar": "سونار غدة درقية",
+   "enabled": true
+  },
+  "us_breast": {
+   "file": "ultrasound/us_breast.json",
+   "modality": "ultrasound",
+   "label_en": "Breast Ultrasound",
+   "label_ar": "سونار ثدي",
+   "enabled": true
+  },
+  "us_doppler": {
+   "file": "ultrasound/us_doppler.json",
+   "modality": "ultrasound",
+   "label_en": "Doppler Ultrasound",
+   "label_ar": "سونار دوبلر",
+   "enabled": true
+  },
+  "ct_mri_head": {
+   "file": "ct_mri/ct_mri_head.json",
+   "modality": "ct_mri",
+   "label_en": "Head CT / MRI",
+   "label_ar": "أشعة مقطعية ورنين رأس",
+   "enabled": true
+  },
+  "ct_mri_chest": {
+   "file": "ct_mri/ct_mri_chest.json",
+   "modality": "ct_mri",
+   "label_en": "Chest CT / MRI",
+   "label_ar": "أشعة مقطعية ورنين صدر",
+   "enabled": true
+  },
+  "ct_mri_abdomen": {
+   "file": "ct_mri/ct_mri_abdomen.json",
+   "modality": "ct_mri",
+   "label_en": "Abdomen CT / MRI",
+   "label_ar": "أشعة مقطعية ورنين بطن",
+   "enabled": true
+  },
+  "ct_mri_spine": {
+   "file": "ct_mri/ct_mri_spine.json",
+   "modality": "ct_mri",
+   "label_en": "Spine CT / MRI",
+   "label_ar": "أشعة مقطعية ورنين عمود فقري",
+   "enabled": true
+  },
+  "ct_mri_joints": {
+   "file": "ct_mri/ct_mri_joints.json",
+   "modality": "ct_mri",
+   "label_en": "Joints CT / MRI",
+   "label_ar": "أشعة مقطعية ورنين مفاصل",
+   "enabled": true
+  },
+  "mammogram": {
+   "file": "mammography/mammogram.json",
+   "modality": "mammography",
+   "label_en": "Mammography",
+   "label_ar": "ماموغرام",
+   "enabled": true
+  },
+  "dexa": {
+   "file": "dexa/dexa.json",
+   "modality": "bone_densitometry",
+   "label_en": "DEXA Scan",
+   "label_ar": "فحص كثافة العظام DEXA",
+   "enabled": true
+  },
+  "xray_shoulder": {
+   "file": "xray/xray_shoulder.json",
+   "modality": "xray",
+   "label_en": "shoulder X-ray",
+   "label_ar": "أشعة كتف",
+   "enabled": true
+  },
+  "xray_elbow": {
+   "file": "xray/xray_elbow.json",
+   "modality": "xray",
+   "label_en": "elbow X-ray",
+   "label_ar": "أشعة كوع",
+   "enabled": true
+  },
+  "xray_hip": {
+   "file": "xray/xray_hip.json",
+   "modality": "xray",
+   "label_en": "hip X-ray",
+   "label_ar": "أشعة ورك",
+   "enabled": true
+  },
+  "ct_sinus": {
+   "file": "ct_mri/ct_sinus.json",
+   "modality": "ct_mri",
+   "label_en": "CT sinuses",
+   "label_ar": "طبقي الجيوب",
+   "enabled": true
+  },
+  "ct_kub": {
+   "file": "ct_mri/ct_kub.json",
+   "modality": "ct_mri",
+   "label_en": "CT KUB",
+   "label_ar": "طبقي المسالك البولية",
+   "enabled": true
+  },
+  "forearm": {
+   "file": "xray/xray_forearm.json",
+   "modality": "xray",
+   "label_en": "Forearm X-ray",
+   "label_ar": "أشعة الساعد",
+   "enabled": true
+  },
+  "humerus": {
+   "file": "xray/xray_humerus.json",
+   "modality": "xray",
+   "label_en": "Humerus X-ray",
+   "label_ar": "أشعة العضد",
+   "enabled": true
+  },
+  "tib_fib": {
+   "file": "xray/xray_tib_fib.json",
+   "modality": "xray",
+   "label_en": "Tibia/Fibula X-ray",
+   "label_ar": "أشعة الساق",
+   "enabled": true
+  },
+  "femur": {
+   "file": "xray/xray_femur.json",
+   "modality": "xray",
+   "label_en": "Femur X-ray",
+   "label_ar": "أشعة الفخذ",
+   "enabled": true
+  },
+  "xray_ribs": {
+   "file": "xray/xray_ribs.json",
+   "modality": "xray",
+   "label_en": "Ribs X-ray",
+   "label_ar": "أشعة الأضلاع",
+   "enabled": true
+  },
+  "xray_nasal": {
+   "file": "xray/xray_nasal.json",
+   "modality": "xray",
+   "label_en": "Nasal bones X-ray",
+   "label_ar": "أشعة عظام الأنف",
+   "enabled": true
+  },
+  "xray_skull": {
+   "file": "xray/xray_skull.json",
+   "modality": "xray",
+   "label_en": "Skull X-ray",
+   "label_ar": "أشعة الجمجمة",
+   "enabled": true
+  },
+  "xray_sacrum": {
+   "file": "xray/xray_sacrum.json",
+   "modality": "xray",
+   "label_en": "Sacrum/Coccyx X-ray",
+   "label_ar": "أشعة العجز والعصعص",
+   "enabled": true
+  },
+  "us_renal": {
+   "file": "ultrasound/us_renal.json",
+   "modality": "ultrasound",
+   "label_en": "Renal ultrasound",
+   "label_ar": "سونار الكلى",
+   "enabled": true
+  },
+  "us_scrotum": {
+   "file": "ultrasound/us_scrotum.json",
+   "modality": "ultrasound",
+   "label_en": "Scrotal ultrasound",
+   "label_ar": "سونار الخصية",
+   "enabled": true
+  },
+  "us_obstetric": {
+   "file": "ultrasound/us_obstetric.json",
+   "modality": "ultrasound",
+   "label_en": "Obstetric ultrasound",
+   "label_ar": "سونار الحمل",
+   "enabled": true
+  },
+  "us_soft_tissue": {
+   "file": "ultrasound/us_soft_tissue.json",
+   "modality": "ultrasound",
+   "label_en": "Limb soft tissue ultrasound",
+   "label_ar": "سونار أنسجة رخوة للأطراف",
+   "enabled": true
+  },
+  "cta": {
+   "file": "ct_mri/cta.json",
+   "modality": "ct_mri",
+   "label_en": "CT angiography",
+   "label_ar": "طبقي شرايين",
+   "enabled": true
+  }
+ }
+}

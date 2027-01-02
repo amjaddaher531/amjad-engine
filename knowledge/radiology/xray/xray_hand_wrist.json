@@ -1,0 +1,159 @@
+{
+ "organ": "hand_wrist",
+ "cpt_by_views": {
+  "1": "73100",
+  "2": "73120",
+  "3": "73130",
+  "4": "73110"
+ },
+ "symptoms": {
+  "hand_pain": {
+   "code": "M79.643",
+   "ar": "ألم في اليد"
+  },
+  "wrist_pain": {
+   "code": "M25.539",
+   "ar": "ألم في المعصم"
+  },
+  "joint_swelling": {
+   "code": "R22.30",
+   "ar": "تورم مفصلي"
+  }
+ },
+ "exam": "(?:hand|wrist)(?: and (?:hand|wrist))? (?:x-?ray|radiograph)|xr (?:hand|wrist)|أشعة (?:يد|معصم)(?: و(?:معصم|يد))?",
+ "aliases": [
+  "hand x-ray",
+  "wrist x-ray",
+  "hand and wrist",
+  "xr hand",
+  "xr wrist",
+  "أشعة يد",
+  "أشعة معصم",
+  "أشعة يد ومعصم"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "pa and lateral": 2,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3
+ },
+ "procedure_descriptions": {
+  "hand x-ray 3 views": 3,
+  "wrist x-ray 3 views": 3,
+  "أشعة يد ومعصم ثلاث وضعيات": 3
+ },
+ "synonyms": {
+  "hand pain": "hand_pain",
+  "ألم يد": "hand_pain",
+  "ألم في اليد": "hand_pain",
+  "wrist pain": "wrist_pain",
+  "ألم معصم": "wrist_pain",
+  "ألم في المعصم": "wrist_pain",
+  "swelling": "joint_swelling",
+  "تورم": "joint_swelling"
+ },
+ "findings": {
+  "wrist_fracture": {
+   "code": "S52.509A",
+   "terms": [
+    "distal radius fracture",
+    "wrist fracture",
+    "كسر معصم",
+    "fracture of the distal radius"
+   ],
+   "integral": [
+    "wrist_pain"
+   ]
+  },
+  "hand_fracture": {
+   "code": "S62.309A",
+   "terms": [
+    "hand fracture",
+    "metacarpal fracture",
+    "كسر يد"
+   ],
+   "integral": [
+    "hand_pain"
+   ]
+  },
+  "scaphoid_fracture": {
+   "code": "S62.009A",
+   "terms": [
+    "scaphoid fracture"
+   ],
+   "integral": [
+    "hand_pain",
+    "wrist_pain"
+   ]
+  },
+  "colles_fracture": {
+   "code": "S52.539A",
+   "terms": [
+    "colles fracture",
+    "colles' fracture"
+   ],
+   "integral": [
+    "wrist_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "fracture",
+  "dislocation",
+  "كسر",
+  "خلع",
+  "acute fracture",
+  "acute bony abnormality",
+  "bony injury",
+  "joint effusion"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من"
+ ],
+ "review_status": "draft_for_coder_review",
+ "cpt_by_part": {
+  "wrist": {
+   "match": "wrist|معصم",
+   "views": {
+    "2": "73100",
+    "3": "73110",
+    "4": "73110"
+   }
+  },
+  "hand": {
+   "match": "\\bhand\\b|يد(?!\\w)",
+   "views": {
+    "2": "73120",
+    "3": "73130",
+    "4": "73130"
+   }
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "organ": "xray_hip",
+ "exam": "(?:hip (?:x-?ray|radiograph)|x-?ray hip|xr hip|أشعة ورك)",
+ "aliases": [
+  "hip x-ray",
+  "xr hip",
+  "x-ray hip",
+  "أشعة ورك"
+ ],
+ "cpt_by_views": {
+  "1": "73501",
+  "2": "73502",
+  "3": "73502",
+  "4": "73503"
+ },
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "ap pelvis": 1,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3
+ },
+ "procedure_descriptions": {},
+ "symptoms": {
+  "hip_pain": {
+   "code": "M25.559",
+   "ar": "ألم ورك"
+  }
+ },
+ "synonyms": {
+  "hip pain": "hip_pain",
+  "painful hip": "hip_pain",
+  "ألم ورك": "hip_pain",
+  "ألم الورك": "hip_pain",
+  "ألم في الورك": "hip_pain"
+ },
+ "findings": {
+  "hip_osteoarthritis": {
+   "code": "M16.9",
+   "terms": [
+    "hip osteoarthritis",
+    "osteoarthritis of hip",
+    "خشونة الورك"
+   ],
+   "integral": [
+    "hip_pain"
+   ]
+  },
+  "femoral_neck_fracture": {
+   "code": "S72.009A",
+   "terms": [
+    "femoral neck fracture",
+    "fracture of neck of femur",
+    "كسر عنق الفخذ"
+   ],
+   "integral": [
+    "hip_pain"
+   ]
+  },
+  "avascular_necrosis": {
+   "code": "M87.059",
+   "terms": [
+    "avascular necrosis",
+    "avascular necrosis of femoral head"
+   ],
+   "integral": [
+    "hip_pain"
+   ]
+  }
+ },
+ "negatable": [
+  "fracture",
+  "acute fracture",
+  "dislocation",
+  "acute bony abnormality",
+  "bony injury",
+  "كسر",
+  "خلع"
+ ]
+}

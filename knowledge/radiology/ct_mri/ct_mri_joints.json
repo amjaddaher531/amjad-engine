@@ -1,0 +1,158 @@
+{
+ "organ": "ct_mri_joints",
+ "cpt_by_views": {
+  "1": "73721",
+  "2": "73221",
+  "3": "73700",
+  "4": "73200"
+ },
+ "symptoms": {
+  "joint_pain": {
+   "code": "M25.50",
+   "ar": "ألم مفصل"
+  },
+  "instability": {
+   "code": "M25.30",
+   "ar": "عدم ثبات المفصل"
+  },
+  "knee_pain": {
+   "code": "M25.569",
+   "ar": "ألم الركبة"
+  },
+  "shoulder_pain": {
+   "code": "M25.519",
+   "ar": "ألم الكتف"
+  }
+ },
+ "exam": "(?:knee|shoulder|hip|joint) (?:ct|mri)|mri knee|mri shoulder|رنين (?:ركبة|كتف|مفصل)|أشعة مقطعية (?:ركبة|كتف|مفصل)",
+ "aliases": [
+  "mri knee",
+  "mri shoulder",
+  "ct joint",
+  "joint mri",
+  "رنين ركبة",
+  "رنين كتف"
+ ],
+ "views": {
+  "mri knee": 1,
+  "mri shoulder": 2,
+  "ct lower joint": 3,
+  "ct upper joint": 4
+ },
+ "procedure_descriptions": {
+  "mri knee": 1,
+  "mri shoulder": 2,
+  "رنين ركبة": 1
+ },
+ "synonyms": {
+  "knee pain": "knee_pain",
+  "shoulder pain": "shoulder_pain",
+  "ألم ركبة": "knee_pain",
+  "ألم كتف": "shoulder_pain",
+  "painful knee": "knee_pain",
+  "painful shoulder": "shoulder_pain",
+  "ألم الركبة": "knee_pain",
+  "ألم الكتف": "shoulder_pain",
+  "ألم في الركبة": "knee_pain",
+  "ألم في الكتف": "shoulder_pain"
+ },
+ "findings": {
+  "meniscal_tear": {
+   "code": "S83.209A",
+   "terms": [
+    "meniscal tear",
+    "meniscus tear",
+    "قطع غضروف"
+   ],
+   "integral": [
+    "joint_pain",
+    "knee_pain",
+    "shoulder_pain"
+   ]
+  },
+  "rotator_cuff_tear": {
+   "code": "M75.100",
+   "terms": [
+    "rotator cuff tear",
+    "قطع الكفة المدورة"
+   ],
+   "integral": []
+  },
+  "medial_meniscus_tear": {
+   "code": "S83.249A",
+   "terms": [
+    "medial meniscus tear",
+    "medial meniscal tear"
+   ],
+   "integral": [
+    "joint_pain",
+    "knee_pain",
+    "shoulder_pain"
+   ]
+  },
+  "lateral_meniscus_tear": {
+   "code": "S83.289A",
+   "terms": [
+    "lateral meniscus tear",
+    "lateral meniscal tear"
+   ],
+   "integral": [
+    "joint_pain",
+    "knee_pain",
+    "shoulder_pain"
+   ]
+  },
+  "acl_tear": {
+   "code": "S83.519A",
+   "terms": [
+    "acl tear",
+    "anterior cruciate ligament tear"
+   ],
+   "integral": [
+    "joint_pain",
+    "instability",
+    "knee_pain",
+    "shoulder_pain"
+   ]
+  },
+  "knee_effusion": {
+   "code": "M25.469",
+   "terms": [
+    "knee joint effusion",
+    "knee effusion"
+   ],
+   "integral": []
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "unremarkable",
+  "no acute abnormality",
+  "طبيعي",
+  "سليم"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "tear",
+  "fracture",
+  "effusion",
+  "قطع"
+ ],
+ "lead_ins": [
+  "complains of",
+  "indication",
+  "clinical history",
+  "الشكوى",
+  "الأعراض",
+  "يشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
+}

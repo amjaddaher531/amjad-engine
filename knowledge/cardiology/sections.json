@@ -1,0 +1,13 @@
+{
+ "version": "1.6",
+ "default_organ": "chest",
+ "sections": {
+  "cardiology": {
+   "file": "cardiology_heart.json",
+   "modality": "cardiology",
+   "label_en": "Cardiology (ECG, Echo, Stress, Holter)",
+   "label_ar": "قلب (ECG، إيكو، اختبار الجهد، هولتر)",
+   "enabled": true
+  }
+ }
+}

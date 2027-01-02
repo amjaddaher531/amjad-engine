@@ -1,0 +1,126 @@
+{
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "organ": "ct_kub",
+ "exam": "(?:ct kub|ct urinary tract|طبقي محوري للمسالك|أشعة مقطعية للمسالك)",
+ "aliases": [
+  "ct kub",
+  "ct urinary tract",
+  "طبقي محوري للمسالك",
+  "أشعة مقطعية للمسالك"
+ ],
+ "cpt_by_views": {
+  "1": "74176"
+ },
+ "views": {},
+ "procedure_descriptions": {
+  "ct kub": 1,
+  "ct kub without contrast": 1,
+  "non contrast ct kub": 1,
+  "أشعة مقطعية للمسالك": 1
+ },
+ "symptoms": {
+  "flank_pain": {
+   "code": "R10.A0",
+   "ar": "ألم الخاصرة"
+  },
+  "hematuria": {
+   "code": "R31.9",
+   "ar": "دم بالبول"
+  }
+ },
+ "synonyms": {
+  "flank pain": "flank_pain",
+  "loin pain": "flank_pain",
+  "ألم الخاصرة": "flank_pain",
+  "ألم خاصرة": "flank_pain",
+  "hematuria": "hematuria",
+  "haematuria": "hematuria",
+  "blood in urine": "hematuria",
+  "دم في البول": "hematuria"
+ },
+ "findings": {
+  "renal_calculus": {
+   "code": "N20.0",
+   "terms": [
+    "renal calculus",
+    "renal stone",
+    "kidney stone",
+    "حصوة كلى",
+    "حصوة في الكلية"
+   ],
+   "integral": [
+    "flank_pain",
+    "hematuria"
+   ]
+  },
+  "ureteric_calculus": {
+   "code": "N20.1",
+   "terms": [
+    "ureteric calculus",
+    "ureteric stone",
+    "ureteral calculus",
+    "ureteral stone",
+    "حصوة في الحالب",
+    "distal ureteric calculus",
+    "proximal ureteric calculus",
+    "distal ureteric stone",
+    "proximal ureteric stone"
+   ],
+   "integral": [
+    "flank_pain",
+    "hematuria"
+   ]
+  },
+  "hydronephrosis": {
+   "code": "N13.30",
+   "terms": [
+    "hydronephrosis",
+    "استسقاء الكلية"
+   ],
+   "integral": []
+  }
+ },
+ "negatable": [
+  "calculus",
+  "stone",
+  "hydronephrosis",
+  "حصوة",
+  "renal stone",
+  "renal calculus",
+  "obstruction",
+  "ureteric calculus",
+  "ureteric stone"
+ ]
+}
