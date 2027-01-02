@@ -2,6 +2,7 @@ import os, secrets
 from typing import Annotated, Literal
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
+import memory
 from engine import DATA, code_chest, list_sections
 from reader import read
 
@@ -46,13 +47,58 @@ def check(x_api_key: str):
 @app.post("/read")
 def read_text(req: ReadRequest, x_api_key: str = Header("")):
     check(x_api_key)
-    return read(
-        req.texts,
-        req.procedure_codes,
-        req.procedure_descriptions,
-        organ=req.organ,
-        encounter=req.encounter,
-    )
+    result = read(req.texts, req.procedure_codes, req.procedure_descriptions,
+                  organ=req.organ, encounter=req.encounter)
+    cid = memory.case_id(req.texts, req.procedure_codes, req.procedure_descriptions, req.organ, req.encounter)
+    return memory.apply(result, cid, req.organ)
+
+
+class AnswerRequest(BaseModel):
+    case_id: str = Field(max_length=64)
+    cpt: list[str] = Field(default_factory=list, max_length=20)
+    icd10: list[str] = Field(max_length=20)
+
+
+class ApproveRequest(BaseModel):
+    case_id: str = Field(max_length=64)
+    reviewer: str = Field(min_length=2, max_length=100)
+
+
+def need_memory():
+    if not memory.enabled():
+        raise HTTPException(503, "memory is off: set AMJAD_MEMORY_DB")
+
+
+def check_reviewer(x_reviewer_key: str):
+    """A separate key, so the program that sends AI answers cannot approve them."""
+    key = os.getenv("REVIEWER_KEY", "")
+    if not key or key == os.getenv("ENGINE_KEY", "") or not secrets.compare_digest(x_reviewer_key.encode(), key.encode()):
+        raise HTTPException(401, "bad or missing reviewer key")
+
+
+@app.post("/memory/answer")
+def ai_answer(req: AnswerRequest, x_api_key: str = Header("")):
+    check(x_api_key)
+    need_memory()
+    if not memory.save_ai_answer(req.case_id, req.cpt, req.icd10):
+        raise HTTPException(400, "unknown case, bad code format, or already approved")
+    return {"status": "pending_coder_review"}
+
+
+@app.post("/memory/approve")
+def approve(req: ApproveRequest, x_reviewer_key: str = Header("")):
+    check_reviewer(x_reviewer_key)
+    need_memory()
+    if not memory.approve(req.case_id, req.reviewer):
+        raise HTTPException(404, "no answer stored for this case")
+    return {"status": "approved"}
+
+
+@app.get("/memory")
+def memory_report(x_reviewer_key: str = Header("")):
+    check_reviewer(x_reviewer_key)
+    need_memory()
+    return memory.report()
 
 
 @app.post("/code/chest")

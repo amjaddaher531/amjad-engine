@@ -481,3 +481,9 @@ def test_sciatica_side():
     for text, expected in [("Sciatica. Impression: normal.", "M54.30"), ("Left sciatica. Impression: normal.", "M54.32")]:
         r = read([text], descriptions=[next(iter(__import__("engine").SECTIONS["ct_mri_spine"]["procedure_descriptions"]))])
         assert r["status"] == "coded" and [c["code"] for c in r["icd10"]] == [expected], (text, r)
+
+
+def test_ileus_is_not_obstruction():
+    from reader import read
+    r = read(["Abdominal pain. Impression: ileus."], descriptions=["abdomen x-ray 2 views"])
+    assert r["status"] == "coded" and [c["code"] for c in r["icd10"]] == ["K56.7"], r
