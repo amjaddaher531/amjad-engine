@@ -1,0 +1,113 @@
+{
+ "organ": "xray_ribs",
+ "cpt_by_views": {
+  "2": "71100",
+  "3": "71110"
+ },
+ "exam": "(?:ribs?) (?:x-?ray|radiograph)|أشعة (?:الأضلاع|أضلاع)",
+ "aliases": [
+  "ribs x-ray",
+  "rib x-ray",
+  "أشعة أضلاع"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3,
+  "أربع وضعيات": 4
+ },
+ "procedure_descriptions": {},
+ "symptoms": {
+  "rib_pain": {
+   "code": "R07.81",
+   "ar": "ألم الأضلاع"
+  }
+ },
+ "synonyms": {
+  "rib pain": "rib_pain",
+  "ألم أضلاع": "rib_pain",
+  "ألم بالأضلاع": "rib_pain"
+ },
+ "findings": {
+  "rib_fracture": {
+   "code": "S22.39XA",
+   "terms": [
+    "rib fracture",
+    "كسر ضلع"
+   ],
+   "integral": [
+    "rib_pain"
+   ]
+  },
+  "multiple_rib_fractures": {
+   "code": "S22.49XA",
+   "terms": [
+    "multiple rib fractures",
+    "كسور أضلاع"
+   ],
+   "integral": [
+    "rib_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "fracture",
+  "dislocation",
+  "calculus",
+  "stone",
+  "mass",
+  "كسر"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review",
+ "cpt_by_part": {
+  "unilateral": {
+   "match": "\\b(?:right|left|rt|lt)\\b|اليمنى|اليسرى",
+   "views": {
+    "2": "71100"
+   }
+  },
+  "bilateral": {
+   "match": "\\bbilateral\\b|\\bboth\\b|الجهتين",
+   "views": {
+    "3": "71110"
+   }
+  }
+ }
+}

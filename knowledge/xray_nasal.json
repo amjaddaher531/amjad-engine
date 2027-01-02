@@ -1,0 +1,88 @@
+{
+ "organ": "xray_nasal",
+ "cpt_by_views": {
+  "3": "70160"
+ },
+ "exam": "nasal bones? (?:x-?ray|radiograph)|أشعة (?:عظام )?الأنف",
+ "aliases": [
+  "nasal bone x-ray",
+  "nasal bones x-ray"
+ ],
+ "views": {
+  "1 view": 1,
+  "2 views": 2,
+  "3 views": 3,
+  "4 views": 4,
+  "وضعية واحدة": 1,
+  "وضعيتين": 2,
+  "ثلاث وضعيات": 3,
+  "أربع وضعيات": 4
+ },
+ "procedure_descriptions": {},
+ "symptoms": {
+  "nose_pain": {
+   "code": "J34.89",
+   "ar": "ألم الأنف"
+  }
+ },
+ "synonyms": {
+  "nose pain": "nose_pain",
+  "nasal pain": "nose_pain",
+  "ألم الأنف": "nose_pain"
+ },
+ "findings": {
+  "nasal_fracture": {
+   "code": "S02.2XXA",
+   "terms": [
+    "nasal bone fracture",
+    "nasal fracture",
+    "كسر بالأنف"
+   ],
+   "integral": [
+    "nose_pain"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "fracture",
+  "dislocation",
+  "calculus",
+  "stone",
+  "mass",
+  "كسر"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review"
+}

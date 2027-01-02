@@ -1,0 +1,173 @@
+{
+ "organ": "cta",
+ "cpt_by_views": {
+  "1": "71275"
+ },
+ "exam": "(?:cta|ct angiography|ct angiogram)(?: of)?(?: the)? (?:head|brain|neck|chest|abdomen and pelvis|abdomen|lower extremity|upper extremity)",
+ "aliases": [
+  "ct angiography",
+  "cta"
+ ],
+ "views": {
+  "with contrast": 1
+ },
+ "procedure_descriptions": {},
+ "symptoms": {
+  "headache": {
+   "code": "R51.9",
+   "ar": "صداع"
+  },
+  "chest_pain": {
+   "code": "R07.9",
+   "ar": "ألم صدر"
+  },
+  "dyspnea": {
+   "code": "R06.02",
+   "ar": "ضيق نفس"
+  }
+ },
+ "synonyms": {
+  "headache": "headache",
+  "صداع": "headache",
+  "chest pain": "chest_pain",
+  "ألم بالصدر": "chest_pain",
+  "shortness of breath": "dyspnea",
+  "sob": "dyspnea",
+  "dyspnea": "dyspnea",
+  "ضيق نفس": "dyspnea"
+ },
+ "findings": {
+  "pulmonary_embolism": {
+   "code": "I26.99",
+   "terms": [
+    "pulmonary embolism"
+   ],
+   "integral": [
+    "headache",
+    "chest_pain",
+    "dyspnea"
+   ]
+  },
+  "cerebral_aneurysm": {
+   "code": "I67.1",
+   "terms": [
+    "cerebral aneurysm"
+   ],
+   "integral": [
+    "headache",
+    "chest_pain",
+    "dyspnea"
+   ]
+  },
+  "abdominal_aortic_aneurysm": {
+   "code": "I71.40",
+   "terms": [
+    "abdominal aortic aneurysm"
+   ],
+   "integral": [
+    "headache",
+    "chest_pain",
+    "dyspnea"
+   ]
+  },
+  "carotid_stenosis": {
+   "code": "I65.29",
+   "terms": [
+    "carotid stenosis",
+    "carotid artery stenosis"
+   ],
+   "integral": [
+    "headache",
+    "chest_pain",
+    "dyspnea"
+   ]
+  }
+ },
+ "normal": [
+  "normal",
+  "normal study",
+  "normal examination",
+  "unremarkable",
+  "no acute osseous abnormality",
+  "no acute fracture",
+  "طبيعي",
+  "سليم",
+  "الصورة طبيعية"
+ ],
+ "partial_normal": {},
+ "negatable": [
+  "fracture",
+  "dislocation",
+  "calculus",
+  "stone",
+  "mass",
+  "كسر"
+ ],
+ "lead_ins": [
+  "patient complains of",
+  "complains of",
+  "presented with",
+  "presents with",
+  "c/o",
+  "indication",
+  "clinical history",
+  "trauma",
+  "الأعراض",
+  "الشكوى",
+  "يشكو من",
+  "تشكو من",
+  "referred for",
+  "referred with",
+  "known case with",
+  "pt c/o",
+  "c/o of",
+  "يعاني من",
+  "تعاني من"
+ ],
+ "review_status": "draft_for_coder_review",
+ "default_views": 1,
+ "cpt_by_part": {
+  "head": {
+   "match": "\\b(?:head|brain)\\b",
+   "views": {
+    "1": "70496"
+   }
+  },
+  "neck": {
+   "match": "\\bneck\\b",
+   "views": {
+    "1": "70498"
+   }
+  },
+  "chest": {
+   "match": "\\bchest\\b",
+   "views": {
+    "1": "71275"
+   }
+  },
+  "abdomen_pelvis": {
+   "match": "abdomen and pelvis",
+   "views": {
+    "1": "74174"
+   }
+  },
+  "abdomen": {
+   "match": "abdomen(?! and pelvis)",
+   "views": {
+    "1": "74175"
+   }
+  },
+  "lower": {
+   "match": "lower extremity",
+   "views": {
+    "1": "73706"
+   }
+  },
+  "upper": {
+   "match": "upper extremity",
+   "views": {
+    "1": "73206"
+   }
+  }
+ }
+}

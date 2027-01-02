@@ -124,5 +124,33 @@
  "M79.603": {
   "right": "M79.601",
   "left": "M79.602"
+ },
+ "S22.39XA": {
+  "right": "S22.31XA",
+  "left": "S22.32XA"
+ },
+ "S22.49XA": {
+  "right": "S22.41XA",
+  "left": "S22.42XA",
+  "bilateral": "S22.43XA"
+ },
+ "N50.819": {
+  "right": "N50.811",
+  "left": "N50.812"
+ },
+ "R22.30": {
+  "right": "R22.31",
+  "left": "R22.32",
+  "bilateral": "R22.33"
+ },
+ "R22.40": {
+  "right": "R22.41",
+  "left": "R22.42",
+  "bilateral": "R22.43"
+ },
+ "I65.29": {
+  "right": "I65.21",
+  "left": "I65.22",
+  "bilateral": "I65.23"
  }
 }
