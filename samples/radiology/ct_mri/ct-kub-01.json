@@ -1,0 +1,10 @@
+{
+ "id": "ct-kub-01",
+ "note": "fictional training sample",
+ "exam": "CT KUB",
+ "clinical_indication": "Right flank pain.",
+ "technique": "Non-contrast.",
+ "findings": "4 mm calculus in the distal ureter.",
+ "impression": "Distal ureteric calculus.",
+ "expected": "N20.1"
+}

@@ -1,0 +1,10 @@
+{
+ "id": "xr-chest-01",
+ "note": "fictional training sample",
+ "exam": "Chest x-ray 2 views",
+ "clinical_indication": "Cough and fever.",
+ "technique": "PA and lateral views.",
+ "findings": "Right lower lobe opacity. No effusion.",
+ "impression": "Right lower lobe pneumonia.",
+ "expected": "J18.9"
+}

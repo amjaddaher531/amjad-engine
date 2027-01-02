@@ -1,0 +1,10 @@
+{
+ "id": "mri-spine-01",
+ "note": "fictional training sample",
+ "exam": "MRI lumbar spine without contrast",
+ "clinical_indication": "Lower back pain.",
+ "technique": "Multiplanar.",
+ "findings": "Normal discs.",
+ "impression": "Normal study.",
+ "expected": "M54.50"
+}

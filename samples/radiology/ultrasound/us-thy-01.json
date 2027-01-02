@@ -1,0 +1,10 @@
+{
+ "id": "us-thy-01",
+ "note": "fictional training sample",
+ "exam": "Thyroid ultrasound",
+ "clinical_indication": "Neck swelling.",
+ "technique": "Grayscale and Doppler.",
+ "findings": "Solid nodule.",
+ "impression": "Thyroid nodule.",
+ "expected": "E04.1"
+}

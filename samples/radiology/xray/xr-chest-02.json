@@ -1,0 +1,10 @@
+{
+ "id": "xr-chest-02",
+ "note": "fictional training sample",
+ "exam": "Chest x-ray 2 views",
+ "clinical_indication": "Shortness of breath.",
+ "technique": "PA and lateral views.",
+ "findings": "Lungs are clear.",
+ "impression": "Normal study.",
+ "expected": "R06.02"
+}

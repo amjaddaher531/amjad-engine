@@ -1,0 +1,10 @@
+{
+ "id": "us-abd-01",
+ "note": "fictional training sample",
+ "exam": "Abdominal ultrasound complete",
+ "clinical_indication": "RUQ pain.",
+ "technique": "Grayscale.",
+ "findings": "Mobile echogenic foci in the gallbladder.",
+ "impression": "Gallstones.",
+ "expected": "K80.20"
+}

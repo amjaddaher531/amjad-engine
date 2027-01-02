@@ -1,0 +1,10 @@
+{
+ "id": "ct-sinus-01",
+ "note": "fictional training sample",
+ "exam": "CT sinus",
+ "clinical_indication": "Headache.",
+ "technique": "Non-contrast.",
+ "findings": "Mucosal thickening.",
+ "impression": "Chronic sinusitis.",
+ "expected": "J32.9"
+}

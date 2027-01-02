@@ -1,0 +1,10 @@
+{
+ "id": "mg-01",
+ "note": "fictional training sample",
+ "exam": "Screening mammography bilateral",
+ "clinical_indication": "Screening.",
+ "technique": "CC and MLO.",
+ "findings": "No mass.",
+ "impression": "Normal.",
+ "expected": "Z12.31"
+}

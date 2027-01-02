@@ -1,0 +1,10 @@
+{
+ "id": "us-renal-01",
+ "note": "fictional training sample",
+ "exam": "Renal ultrasound complete",
+ "clinical_indication": "Left flank pain.",
+ "technique": "Grayscale.",
+ "findings": "Anechoic cortical lesion.",
+ "impression": "Renal cyst.",
+ "expected": "N28.1"
+}

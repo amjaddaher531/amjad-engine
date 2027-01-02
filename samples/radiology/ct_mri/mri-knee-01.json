@@ -1,0 +1,10 @@
+{
+ "id": "mri-knee-01",
+ "note": "fictional training sample",
+ "exam": "MRI knee",
+ "clinical_indication": "Right knee pain. Twisting injury.",
+ "technique": "Multiplanar.",
+ "findings": "Tear of the medial meniscus.",
+ "impression": "Medial meniscus tear.",
+ "expected": "S83.241A X50.1XXA"
+}

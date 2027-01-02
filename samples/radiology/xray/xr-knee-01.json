@@ -1,0 +1,10 @@
+{
+ "id": "xr-knee-01",
+ "note": "fictional training sample",
+ "exam": "Right knee x-ray 2 views",
+ "clinical_indication": "Knee pain.",
+ "technique": "AP and lateral.",
+ "findings": "Joint space narrowing.",
+ "impression": "Osteoarthritis.",
+ "expected": "M17.9"
+}

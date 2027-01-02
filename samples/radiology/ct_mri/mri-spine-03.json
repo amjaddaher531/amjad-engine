@@ -1,0 +1,10 @@
+{
+ "id": "mri-spine-03",
+ "note": "fictional training sample",
+ "exam": "MRI, lumbar spine, without contrast material",
+ "clinical_indication": "Persistent lower back pain with symptoms radiating to the right lower extremity. Suspected lumbar radiculopathy.",
+ "technique": "Multiplanar.",
+ "findings": "Disc desiccation and bulge at L4-L5. Protrusion at L5-S1.",
+ "impression": "(1) L4-L5 degenerative disc changes with mild bilateral neural foraminal narrowing. (2) Small posterior disc protrusion at L5-S1. (3) No significant central spinal canal stenosis.",
+ "expected": "query"
+}

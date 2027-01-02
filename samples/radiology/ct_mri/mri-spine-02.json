@@ -1,0 +1,10 @@
+{
+ "id": "mri-spine-02",
+ "note": "fictional training sample",
+ "exam": "MRI lumbar spine without contrast",
+ "clinical_indication": "Lumbar radiculopathy.",
+ "technique": "Multiplanar.",
+ "findings": "L4-L5 herniation.",
+ "impression": "Disc herniation.",
+ "expected": "M51.16"
+}

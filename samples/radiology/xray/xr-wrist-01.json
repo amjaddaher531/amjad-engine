@@ -1,0 +1,10 @@
+{
+ "id": "xr-wrist-01",
+ "note": "fictional training sample",
+ "exam": "Right wrist x-ray 3 views",
+ "clinical_indication": "Fall on outstretched hand. Wrist pain.",
+ "technique": "PA, lateral and oblique.",
+ "findings": "Fracture line through the distal radius.",
+ "impression": "Distal radius fracture.",
+ "expected": "S52.501A W19.XXXA"
+}

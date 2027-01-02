@@ -1,0 +1,10 @@
+{
+ "id": "xr-ankle-01",
+ "note": "fictional training sample",
+ "exam": "Left ankle x-ray 3 views",
+ "clinical_indication": "Twisting injury. Ankle pain.",
+ "technique": "AP, lateral and mortise.",
+ "findings": "No fracture line.",
+ "impression": "No acute fracture.",
+ "expected": "M25.572"
+}

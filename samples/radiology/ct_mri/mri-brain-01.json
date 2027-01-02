@@ -1,0 +1,10 @@
+{
+ "id": "mri-brain-01",
+ "note": "fictional training sample",
+ "exam": "MRI brain without contrast",
+ "clinical_indication": "Headache.",
+ "technique": "Multiplanar.",
+ "findings": "No lesion.",
+ "impression": "No acute intracranial abnormality.",
+ "expected": "R51.9"
+}

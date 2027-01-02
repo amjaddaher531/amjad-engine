@@ -1,0 +1,10 @@
+{
+ "id": "xr-lumbar-01",
+ "note": "fictional training sample",
+ "exam": "Lumbar spine x-ray 2 views",
+ "clinical_indication": "Low back pain.",
+ "technique": "AP and lateral.",
+ "findings": "Osteophytes.",
+ "impression": "Lumbar spondylosis.",
+ "expected": "M47.816"
+}

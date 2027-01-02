@@ -1,0 +1,10 @@
+{
+ "id": "us-breast-01",
+ "note": "fictional training sample",
+ "exam": "Breast ultrasound limited",
+ "clinical_indication": "Breast lump.",
+ "technique": "Targeted scan.",
+ "findings": "Anechoic lesion.",
+ "impression": "Simple cyst.",
+ "expected": "N60.09"
+}
