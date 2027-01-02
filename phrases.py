@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-RULES = json.loads((Path(__file__).parent / "knowledge" / "phrases.json").read_text(encoding="utf-8"))
+RULES = json.loads((Path(__file__).parent / "knowledge" / "shared" / "phrases.json").read_text(encoding="utf-8"))
 
 
 def fold(text: str) -> str:

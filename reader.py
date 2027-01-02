@@ -12,7 +12,7 @@ PLACE = r"(?: (?:in|of|at) the (?:right|left|both)(?: (?:upper|middle|lower))?(?
 IGNORE = re.compile(r"^(?:patient|name|age|sex|gender|dob|mrn|file no|date) ?:")
 
 
-LATERALITY = json.loads((Path(__file__).parent / "knowledge" / "laterality.json").read_text(encoding="utf-8"))
+LATERALITY = json.loads((Path(__file__).parent / "knowledge" / "shared" / "laterality.json").read_text(encoding="utf-8"))
 SIDES = {
     "right": re.compile(fold(r"(?<!\w)(?:right|rt|اليمنى|اليمين|الأيمن)(?!\w)")),
     "left": re.compile(fold(r"(?<!\w)(?:left|lt|اليسرى|اليسار|الأيسر)(?!\w)")),
@@ -27,7 +27,7 @@ CAUSES = [
     (re.compile(fold(r"^(?:history of )?(?:trauma|injury|إصابة|رض)$")), None),
 ]
 NEGATIVE_RESULTS = {fold(w) for w in ("fracture", "acute fracture", "dislocation", "calculus", "stone", "كسر")}
-PAYERS = json.loads((Path(__file__).parent / "knowledge" / "payer_rules.json").read_text(encoding="utf-8"))["payers"]
+PAYERS = json.loads((Path(__file__).parent / "knowledge" / "shared" / "payer_rules.json").read_text(encoding="utf-8"))["payers"]
 
 
 def check_payer(payer: str | None, cpt: str, icd: list[str]) -> str | None:

@@ -9,31 +9,19 @@ COUGHS = {"cough", "acute_cough", "chronic_cough", "subacute_cough"}
 
 
 def _load_sections() -> dict[str, dict]:
-    registry_path = KNOWLEDGE_DIR / "sections.json"
+    """Every department folder in knowledge/ lists its own sections in its sections.json."""
     sections: dict[str, dict] = {}
-    if registry_path.exists():
+    for registry_path in sorted(KNOWLEDGE_DIR.glob("*/sections.json")):
+        department = registry_path.parent.name
         registry = json.loads(registry_path.read_text(encoding="utf-8"))
         for organ, meta in registry.get("sections", {}).items():
             if not meta.get("enabled", True):
                 continue
-            file_path = KNOWLEDGE_DIR / meta["file"]
-            if file_path.exists():
-                data = json.loads(file_path.read_text(encoding="utf-8"))
-                data.setdefault("organ", organ)
-                data["_meta"] = meta
-                sections[organ] = data
-    # Fallback: discover only valid organ knowledge files (ignore config/metadata files)
-    ignored_files = {"sections.json", "billing_rules.json", "coding_metadata.json", "laterality.json"}
-    required_section_keys = {"cpt_by_views", "symptoms", "findings"}
-    for path in sorted(KNOWLEDGE_DIR.glob("*.json")):
-        if path.name in ignored_files:
-            continue
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if not required_section_keys.issubset(data.keys()):
-            continue
-        organ = data.get("organ") or path.stem
-        if organ not in sections:
+            if organ in sections:
+                raise ValueError(f"section {organ} is registered twice")
+            data = json.loads((registry_path.parent / meta["file"]).read_text(encoding="utf-8"))
             data.setdefault("organ", organ)
+            data["_meta"] = {**meta, "department": department}
             sections[organ] = data
     return sections
 
@@ -59,6 +47,7 @@ def list_sections() -> list[dict]:
     return [
         {
             "organ": organ,
+            "department": sec.get("_meta", {}).get("department"),
             "modality": sec.get("_meta", {}).get("modality"),
             "label_en": sec.get("_meta", {}).get("label_en"),
             "label_ar": sec.get("_meta", {}).get("label_ar"),
@@ -97,7 +86,7 @@ def detect_section(texts: list[str], descriptions: list[str] | tuple[str, ...] =
 
 
 
-BILLING_RULES: dict = json.loads((KNOWLEDGE_DIR / "billing_rules.json").read_text(encoding="utf-8")) if (KNOWLEDGE_DIR / "billing_rules.json").exists() else {}
+BILLING_RULES: dict = json.loads((KNOWLEDGE_DIR / "shared" / "billing_rules.json").read_text(encoding="utf-8")) if (KNOWLEDGE_DIR / "shared" / "billing_rules.json").exists() else {}
 
 
 def evaluate_billing(sec: dict, views: int, normal: bool, uncertain: list[str], finding: str | None) -> dict:

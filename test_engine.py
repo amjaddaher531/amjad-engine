@@ -231,9 +231,9 @@ def test_day29_30_full_audit():
     from engine import SECTIONS, list_sections
     from reader import read
 
-    reg_path = Path(__file__).parent / "knowledge" / "sections.json"
-    reg = json.loads(reg_path.read_text(encoding="utf-8"))
-    enabled = [k for k, v in reg["sections"].items() if v.get("enabled", True)]
+    registries = sorted((Path(__file__).parent / "knowledge").glob("*/sections.json"))
+    enabled = [k for p in registries for k, v in json.loads(p.read_text(encoding="utf-8"))["sections"].items()
+               if v.get("enabled", True)]
     assert len(enabled) >= 18
 
     loaded = {s["organ"] for s in list_sections()}
@@ -276,8 +276,8 @@ def test_day31_clinical_coding_validation():
     from reader import read
 
     kdir = Path(__file__).parent / "knowledge"
-    assert (kdir / "coding_metadata.json").exists()
-    assert (kdir / "coder_validation_guide.csv").exists()
+    assert (kdir / "shared" / "coding_metadata.json").exists()
+    assert (kdir / "review" / "coder_validation_guide.csv").exists()
 
     # Unsupported procedure returns unknown with explicit category (never guesses)
     r_unsup = read(["Impression: normal."], descriptions=["ct abdomen with contrast"], organ="ct_mri_abdomen")
