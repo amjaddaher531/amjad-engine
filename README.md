@@ -23,3 +23,7 @@ Trial reports: `python run_reports.py`
 - Ribs, nasal bones, skull, sacrum/coccyx, renal, scrotal, obstetric, limb soft tissue ultrasound, CT angiography.
 - Flags `coded_from_negative_result_review` and `side_taken_from_history_review` need a coder's eye.
 - Payer rules: fill `knowledge/payer_rules.json`, then send `payer` to `/read`. It only flags, never changes codes.
+
+## Fictional sample reports
+`samples/radiology/<modality>/*.json`, run with `python run_samples.py`. Expected codes are drafts for coder review.
+`knowledge/shared/provider_queries.json`: wording that returns a question for the provider instead of a code.

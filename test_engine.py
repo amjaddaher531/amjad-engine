@@ -507,3 +507,15 @@ def test_new_exams_causes_and_payer_rules():
         del reader.PAYERS["T"]
     r = reader.read(["Chest X-ray 2 views. Cough."])
     assert r["status"] == "unknown", r
+
+
+def test_spine_titles_queries_and_disc_radiculopathy():
+    from reader import read
+    r = read(["Lower back pain. Impression: normal."], descriptions=["MRI, lumbar spine, without contrast material"])
+    assert [c["code"] for c in r["cpt"]] == ["72148"], r
+    r = read(["Lower back pain. Impression: normal."], descriptions=["mri lumbar spine with contrast"])
+    assert [c["code"] for c in r["cpt"]] == ["72149"], r
+    r = read(["Lumbar radiculopathy. Impression: disc herniation."], descriptions=["mri lumbar"])
+    assert [c["code"] for c in r["icd10"]] == ["M51.16"], r
+    r = read(["Impression: (1) degenerative disc changes. (2) disc protrusion."], descriptions=["mri lumbar"])
+    assert r["status"] == "unknown" and len(r["queries"]) == 2, r

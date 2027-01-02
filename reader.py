@@ -40,6 +40,16 @@ def check_payer(payer: str | None, cpt: str, icd: list[str]) -> str | None:
     return None if any(c.startswith(tuple(allowed)) for c in icd) else "diagnosis_does_not_support_procedure"
 
 
+QUERIES = [(re.compile(fold(p)), q) for p, q in json.loads(
+    (Path(__file__).parent / "knowledge" / "shared" / "provider_queries.json").read_text(encoding="utf-8"))["queries"]]
+
+
+def queries_for(sentence: str) -> list[str]:
+    if re.match(r"^(?:no|without|denies) ", sentence):
+        return []
+    return [q for pattern, q in QUERIES if pattern.search(sentence)]
+
+
 LIMBS = {"hand_wrist", "foot_ankle", "knee_pelvis", "elbow", "shoulder", "hip", "forearm", "humerus", "tib_fib", "femur"}
 
 
@@ -56,7 +66,7 @@ def _build_section_context(sec: dict) -> dict:
     terms = {t: name for name, f in sec["findings"].items() for t in f["terms"]}
     negatable = set(terms) | set(sec["synonyms"]) | set(sec["negatable"])
     views_map = {k.lower(): v for k, v in sec["views"].items()}
-    proc_desc_map = {k.lower(): v for k, v in sec.get("procedure_descriptions", {}).items()}
+    proc_desc_map = {re.sub(r"[\s,]+", " ", k.lower()).strip(): v for k, v in sec.get("procedure_descriptions", {}).items()}
     exam_re = re.compile(
         rf"^(?:(?P<a>{alt(views_map)})[, ]*)?(?:{sec['exam']})[, ]*\(?(?P<b>{alt(views_map)})?\)?(?: view)?$"
     )
@@ -83,7 +93,7 @@ def _build_section_context(sec: dict) -> dict:
 
 
 def _match_procedure_description(desc: str, ctx: dict) -> int | None:
-    norm = re.sub(r"\s+", " ", desc.lower().strip(" ."))
+    norm = re.sub(r"[\s,]+", " ", desc.lower()).strip(" .")
     if not norm:
         return None
     if norm in ctx["proc_desc_map"]:
@@ -135,6 +145,9 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial", paye
             line = " ".join(line.split())
             line = ctx["title_re"].sub(lambda m: m.group(1) + "\n", line)
             for piece in ctx["heading_re"].sub("\n", line).split("\n"):
+                piece = re.sub(r"^((?:impression|conclusion|findings) ?: ?)?\(?\d{1,2}\) *", r"\1", piece)
+                if piece.isdigit():
+                    continue
                 yield piece, rewrite(piece)
 
     def symptom_list(part):
@@ -149,6 +162,7 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial", paye
     partial = set()
     item_sides, exam_sides = {}, set()
     causes, flags, gestation = [], [], None
+    open_queries, not_understood = [], None
     for desc in descriptions:
         exam_sides |= sides_in(desc)
 
@@ -216,13 +230,26 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial", paye
                 continue
             found = symptom_list(part) if body == part else None
             if found is None:
-                return unknown(f"sentence not understood: {part}")
+                asked = queries_for(body)
+                if asked:
+                    open_queries += asked
+                else:
+                    not_understood = not_understood or part
+                continue
             if {"right", "left"} <= side and len(found) > 1:
                 return unknown("two sides and several complaints in one sentence")
             symptoms += found
             for name in found:
                 item_sides.setdefault(name, set()).update(side)
 
+    if open_queries:
+        res = unknown("needs provider query")
+        res["queries"] = list(dict.fromkeys(open_queries))
+        if not_understood:
+            res["also_not_understood"] = not_understood
+        return res
+    if not_understood:
+        return unknown(f"sentence not understood: {not_understood}")
     symptoms, sure = list(dict.fromkeys(symptoms)), list(dict.fromkeys(sure))
     if {sec["synonyms"].get(w) for w in denied} & set(symptoms) or {terms.get(w) for w in denied} & set(sure):
         return unknown("the text both reports and denies the same thing")
@@ -262,6 +289,11 @@ def read(texts, codes=(), descriptions=(), organ=None, encounter="initial", paye
     items = [(n, sec["findings"][n]["code"]) for n in sure]
     integral = {s for n in sure for s in sec["findings"][n]["integral"]}
     items += [(s, sec["symptoms"][s]["code"]) for s in symptoms if s not in integral]
+    # ICD-10-CM has one combination code for lumbar disc displacement with radiculopathy
+    if "disc_herniation" in sure and "radiculopathy" in symptoms:
+        if "lumbar" not in " ".join(descriptions or texts):
+            return unknown("disc disorder with radiculopathy outside the lumbar region: needs a coder")
+        items = [(n, "M51.16" if n == "disc_herniation" else c) for n, c in items]
     icd = []
     for name, code in items:
         table = LATERALITY.get(code)

@@ -58,7 +58,7 @@ def list_sections() -> list[dict]:
 
 def detect_section(texts: list[str], descriptions: list[str] | tuple[str, ...] = ()) -> str | None:
     import re
-    desc_hay = fold(" ".join(descriptions or ()))
+    desc_hay = " ".join(fold(" ".join(descriptions or ())).replace(",", " ").split())
     text_hay = fold(" ".join(texts or ()))
     scored: list[tuple[int, str]] = []
     for organ, sec in SECTIONS.items():
